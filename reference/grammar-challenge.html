@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U3＋U4 文法綜合複習挑戰</title>
+<style>
+:root{--bg1:#1d2b53;--bg2:#3b2f6b;--card:#fff;--ink:#1f2328;--muted:#6b6f76;--line:#e5e2ea;--accent:#5b4bdb;--ok:#18a058;--okbg:#e6f7ee;--bad:#e5484d;--badbg:#fdecec;--gold:#f5b301}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.wrap{max-width:680px;margin:0 auto;padding:20px 14px 48px;position:relative;z-index:1}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+h1{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+.tag{display:inline-block;font-size:.8rem;color:var(--accent);background:#eeebff;border-radius:999px;padding:2px 10px;margin-bottom:10px;font-weight:600}
+.topbar{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:12px;font-weight:600;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+.mute{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:999px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.bar{height:100%;background:linear-gradient(90deg,#7b6cf6,#4fc3f7);width:0;transition:width .4s}
+.tbar{height:6px;background:#f0eef5;border-radius:3px;overflow:hidden;margin:10px 0 4px}
+.tfill{height:100%;background:var(--ok);width:100%;transition:width .25s linear,background .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+.prompt{font-size:1.12rem;font-weight:600;margin:14px 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;font:inherit;font-size:1rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink);transition:transform .1s,border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt b{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#f0eef5;color:var(--muted);margin-right:10px;font-size:.85rem}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:14px;border-radius:12px;display:none;animation:pop .25s}
+.fb.ok{display:block;background:var(--okbg)}.fb.bad{display:block;background:var(--badbg)}
+.fb strong{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:inherit;padding:11px 20px;border-radius:12px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-weight:700;box-shadow:0 4px 0 #3f31b5;transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #3f31b5}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{margin-top:12px;color:#7a5b00;background:#fff7dc;border-radius:10px;padding:10px 12px;font-size:.92rem;display:none}
+input[type=text]{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0 4px}
+.modes{display:flex;gap:10px;margin:6px 0 4px;flex-wrap:wrap}
+.mode{flex:1;min-width:140px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;background:#fff;text-align:left}
+.mode.on{border-color:var(--accent);background:#f3f1ff}
+.mode span{display:block;color:var(--muted);font-size:.85rem}
+ul.rules{padding-left:20px;margin:6px 0 16px}
+.streak{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font-size:2rem;font-weight:800;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.4);pointer-events:none;z-index:5;opacity:0}
+.streak.show{animation:streak 1s ease forwards}
+@keyframes streak{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+.plus{color:var(--ok);font-weight:700;margin-left:6px;animation:pop .3s}
+.score{font-size:3rem;font-weight:800;color:var(--accent);margin:4px 0 0}
+.stars{font-size:2.2rem;letter-spacing:6px;margin:4px 0}
+.stars i{font-style:normal;display:inline-block;opacity:.25;transform:scale(.5);transition:all .4s}
+.stars i.on{opacity:1;transform:scale(1);color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.stat{background:#f6f5fb;border-radius:12px;padding:10px 12px}
+.stat div{color:var(--muted);font-size:.82rem}.stat b{font-size:1.2rem}
+.secs{margin:10px 0}.secrow{display:flex;justify-content:space-between;font-size:.9rem;padding:4px 0;border-bottom:1px dashed var(--line)}
+.review{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.ri{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.ri .q{font-weight:600}.ri .you{color:var(--bad)}.ri .ans{color:var(--ok)}.ri .ex{color:var(--muted)}
+.hidden{display:none}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:4}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="streak" id="streak"></div>
+<div class="wrap">
+  <div class="card" id="start">
+    <span class="tag">Unit 3 ＋ Unit 4 綜合複習</span>
+    <h1>文法綜合挑戰 ⚡</h1>
+    <p class="sub">One / Another / The other ⇄ Some / Others / Still others<br>間接問句 wh- + S + V ⇄ 簡化 wh- + to V</p>
+    <ul class="rules">
+      <li>共 24 題，分成 4 關</li>
+      <li>答對可得 100 分，答得越快加分越多，連續答對還有連擊加分</li>
+      <li>提示可以用，但該題的加分會減半</li>
+      <li>完成後請截圖成績頁面交給老師</li>
+    </ul>
+    <label><b>姓名／座號（選填）</b></label>
+    <input type="text" id="name" placeholder="例如：15 王小明" maxlength="30">
+    <div style="margin-top:12px"><b>計時模式</b></div>
+    <div class="modes">
+      <button class="mode on" data-t="30">⏱️ 挑戰模式<span>每題限時 30 秒，越快分數越高</span></button>
+      <button class="mode" data-t="0">🐢 練習模式<span>不限時，只記錄總時間</span></button>
+    </div>
+    <div class="row"><button class="btn" id="go">開始挑戰</button></div>
+  </div>
+
+  <div id="quizWrap" class="hidden">
+    <div class="topbar">
+      <span class="pill">⏳ <span id="total">00:00</span></span>
+      <span class="pill">🔥 <span id="combo">0</span></span>
+      <span class="pill">⭐ <span id="pts">0</span></span>
+      <button class="mute" id="mute" title="音效開關">🔊</button>
+    </div>
+    <div class="card" id="quiz">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="meta"><span id="count"></span><span id="sec"></span></div>
+      <div class="tbar" id="tbarWrap"><div class="tfill" id="tfill"></div></div>
+      <div class="meta" id="tleftRow"><span></span><span id="tleft"></span></div>
+      <p class="prompt" id="prompt"></p>
+      <div class="opts" id="opts"></div>
+      <div class="hint" id="hint"></div>
+      <div class="fb" id="fb"></div>
+      <div class="row">
+        <button class="btn ghost" id="hintBtn">💡 提示</button>
+        <button class="btn" id="next" disabled>下一題</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result">
+    <span class="tag">挑戰完成 🎉</span>
+    <h1 id="rname"></h1>
+    <div class="stars" id="stars"><i>★</i><i>★</i><i>★</i></div>
+    <p class="score" id="score"></p>
+    <p class="sub" id="rmsg"></p>
+    <div class="stats">
+      <div class="stat"><div>答對題數</div><b id="sCorrect"></b></div>
+      <div class="stat"><div>總時間</div><b id="sTime"></b></div>
+      <div class="stat"><div>最高連擊</div><b id="sCombo"></b></div>
+      <div class="stat"><div>模式</div><b id="sMode"></b></div>
+    </div>
+    <div class="secs" id="secs"></div>
+    <p class="sub" id="rdate"></p>
+    <div class="row">
+      <button class="btn" id="retry">重新挑戰</button>
+      <button class="btn ghost" id="retryWrong">只練錯的題目</button>
+    </div>
+    <div class="review" id="review"></div>
+  </div>
+</div>
+
+<script>
+const S1="第 1 關｜One / Another / The other vs. Some / Others",S2="第 2 關｜間接問句",S3="第 3 關｜wh- + to V",S4="第 4 關｜綜合挑戰";
+const Q=[
+{s:S1,p:"There are three boys in the picture. One is tall. Another is short. ______ is thin.",o:["The other","Others","Another","Still others"],a:0,h:"限定的「三個」，這是最後一個。",e:"限定三者用 One → Another → The other，最後一個用 The other（單數）。"},
+{s:S1,p:"There are many students in the classroom. Some are reading. ______ are sleeping.",o:["Another","The other","Others","Other"],a:2,h:"「很多」學生，而且動詞是 are。",e:"從很多人裡任意分組時用 Some… Others…（複數）。Other 後面要接名詞才能用。"},
+{s:S1,p:"Many people like sports. Some like basketball. Others like baseball. ______ like swimming.",o:["The other","Still others","Another","Still other"],a:1,h:"第三組要用哪個詞？",e:"第三組用 Still others。Still other 後面必須接複數名詞，例如 Still other people。"},
+{s:S1,p:"There are many T-shirts in the store. Some T-shirts are yellow. ______ T-shirts are orange.",o:["Others","Other","Another","The other"],a:1,h:"空格後面已經有名詞 T-shirts。",e:"後面有複數名詞時用 Other + 複數名詞，不能寫成 Others T-shirts。"},
+{s:S1,p:"I have three sisters. ______ is May. Another is Mary. The other is Mandy.",o:["Some","Other","The one","One"],a:3,h:"限定三者的第一個。",e:"限定三者的第一個用 One（單數，搭配 is）。Some 是複數，要搭配 are。"},
+{s:S1,p:"Many visitors came to the museum. Some came from Japan. ______ came from Korea. Still others came from India.",o:["Another","Others","The other","One"],a:1,h:"很多遊客，分成三組。",e:"Some → Others → Still others，用來表示很多人裡的三組。"},
+{s:S1,p:"下列哪一句是正確的？",o:["There are three dogs. One is white. Others are black.","There are many dogs. Some are white. Others are black.","There are many dogs. One are white. Another are black.","There are three dogs. Some is white. Another is black."],a:1,h:"比對「數量」和「單複數」。",e:"很多隻狗用 Some… Others…（複數）；如果是三隻狗，要用 One… Another… The other…（單數）。"},
+{s:S1,p:"Jerry put three things in his backpack. ______ is a book. ______ is a wallet. ______ is a pen.",o:["Some / Others / Still others","One / The other / Another","One / Another / The other","Some / Another / The other"],a:2,h:"三樣東西，而且都搭配 is。",e:"限定三樣東西、搭配 is → One / Another / The other。"},
+{s:S2,p:"Who will I meet this evening? → Can you tell me ______ this evening?",o:["who will I meet","who I will meet","who do I meet","who meet I"],a:1,h:"間接問句不倒裝。",e:"間接問句的語序是 wh- + S + Aux + V：who I will meet。"},
+{s:S2,p:"What will the museum display? → People are asking what ______.",o:["will the museum display","does the museum display","the museum will display","the museum display will"],a:2,h:"助動詞放在主詞後面。",e:"把 will 放回主詞後面：what the museum will display。"},
+{s:S2,p:"Where does Bill live? → I wonder where ______.",o:["does Bill live","Bill live","Bill does live","Bill lives"],a:3,h:"拿掉 does 以後要怎麼辦？",e:"拿掉 does 以後，動詞要跟主詞一致（第三人稱單數），所以用 lives。"},
+{s:S2,p:"Excuse me. Could you tell me ______?",o:["how much does this bag cost","how much this bag costs","how much costs this bag","how much this bag cost"],a:1,h:"有禮貌的問法，後面接不倒裝的子句。",e:"Could you tell me + how much this bag costs，主詞是第三人稱單數，所以 cost 要加 -s。"},
+{s:S2,p:"Why were they angry? → I don't know why ______.",o:["they were angry","were they angry","they angry were","did they angry"],a:0,h:"be 動詞放在主詞後面。",e:"be 動詞放回主詞後面：why they were angry。"},
+{s:S2,p:"Who broke the window? → Nobody knows who ______ the window.",o:["did break","he broke","broke","does break"],a:2,h:"疑問詞 who 本身就是主詞。",e:"who 是主詞，所以語序本來就不需要改：who broke the window。"},
+{s:S3,p:"Carol is wondering when she should finish the work. = Carol is wondering when ______ the work.",o:["finish","to finish","finishing","she to finish"],a:1,h:"刪掉主詞 she 和 should，把 V 改成 to V。",e:"子句有「應該」的意思，而且主詞相同，就可以簡化成 when to finish。"},
+{s:S3,p:"The man asked the clerk where he could find the T-shirt. = The man asked the clerk where ______ the T-shirt.",o:["he to find","find","to find","finding"],a:2,h:"could 表示「可以」。",e:"刪掉 he could，把 find 改成 to find：where to find the T-shirt。"},
+{s:S3,p:"Keith has decided what he will eat in Chiayi. = Keith has decided what ______ in Chiayi.",o:["to eat","eat","eating","he eat"],a:0,h:"wh- + to V",e:"簡化後是 what to eat，「要吃什麼」。"},
+{s:S3,p:"下列哪一句「不能」簡化成 wh- + to V？",o:["I don't know where I can sit.","She wonders how she should cook the fish.","I don't know where he lives.","We are thinking what we should buy."],a:2,h:"簡化要有兩個條件：主詞相同，而且有「應該／可以」的意思。",e:"where he lives 的主詞（he）和主要子句的主詞（I）不同，也沒有「應該／可以」的意思，所以不能簡化。"},
+{s:S3,p:"I just bought a new camera, but I don't know how ______ it.",o:["use","using","I use","to use"],a:3,h:"how + to V",e:"how to use it，「怎麼使用」。"},
+{s:S3,p:"Emma does not know where she can sit. 正確的簡化是：",o:["Emma does not know where sit.","Emma does not know where she to sit.","Emma does not know where to sit.","Emma does not know to where sit."],a:2,h:"三個步驟：找出相同的主詞和助動詞 → 刪掉 → 把 V 改成 to V。",e:"刪掉 she can，把 sit 改成 to sit：where to sit。"},
+{s:S4,p:"Excuse me. Could you tell me ______ the train station?",o:["how get to","how can I get to","how to get to","how to getting to"],a:2,h:"wh- + to V，to 後面接原形動詞。",e:"how to get to the train station，「怎麼去火車站」。"},
+{s:S4,p:"中翻英：公園裡有很多人。有些在慢跑，有些在遛狗。",o:["There are many people in the park. One is jogging. The other is walking a dog.","There are many people in the park. Some are jogging. Others are walking their dogs.","There are many people in the park. Some are jogging. Other are walking their dogs.","There are many people in the park. Some is jogging. Others is walking their dogs."],a:1,h:"「很多人」→ 複數分組。",e:"很多人裡的兩組用 Some… Others…，動詞用 are。Other 單獨使用時要加 s。"},
+{s:S4,p:"中翻英：我不確定該穿什麼。",o:["I'm not sure what wear.","I'm not sure what should I wear.","I'm not sure what wearing.","I'm not sure what to wear."],a:3,h:"「該」→ should → 可以簡化。",e:"what I should wear 可以簡化成 what to wear。B 倒裝了，所以是錯的。"},
+{s:S4,p:"【找錯】下列哪一句有文法錯誤？",o:["I wonder which one is the best.","Some students like math. Others like English.","I have three pens. One is red. Another is blue. The others is green.","She doesn't know what to say."],a:2,h:"三枝筆，最後剩一枝。",e:"三枝筆中的最後一枝要用單數的 The other，不能用 The others。"}
+];
+/* ---------- sound ---------- */
+let AC=null,muted=false;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;}
+function tone(f,d,type="sine",vol=.18,delay=0){const c=ac();if(!c||muted)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;const t=c.currentTime+delay;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const sfx={
+ click(){tone(600,.06,"triangle",.12)},
+ ok(){tone(659,.12,"triangle");tone(880,.12,"triangle",.18,.1);tone(1175,.25,"triangle",.18,.2)},
+ combo(){[784,988,1175,1568].forEach((f,i)=>tone(f,.15,"square",.08,i*.07))},
+ bad(){tone(220,.18,"sawtooth",.12);tone(165,.3,"sawtooth",.12,.15)},
+ tick(){tone(1000,.04,"square",.06)},
+ timeup(){tone(300,.15,"square",.12);tone(200,.35,"square",.12,.15)},
+ win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.22,"triangle",.16,i*.13))},
+ start(){[392,523,659].forEach((f,i)=>tone(f,.15,"triangle",.14,i*.09))}
+};
+/* ---------- confetti ---------- */
+const cv=document.getElementById("fx"),cx=cv.getContext("2d");let parts=[],raf=null;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener("resize",rs);rs();
+function confetti(n,x,y){const cols=["#7b6cf6","#4fc3f7","#f5b301","#18a058","#ff6b9a"];for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=4+Math.random()*7;parts.push({x:x??cv.width/2,y:y??cv.height/3,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:4+Math.random()*5,c:cols[k%cols.length],life:70+Math.random()*40,rot:Math.random()*6})}if(!raf)loop();}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.vy+=.25;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.life--;p.rot+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=Math.min(1,p.life/30);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);cx.restore();});if(parts.length)raf=requestAnimationFrame(loop);else{raf=null;cx.clearRect(0,0,cv.width,cv.height);}}
+/* ---------- quiz ---------- */
+const $=id=>document.getElementById(id);
+const OK=["答對了！","很好！","正確！","沒錯！","太棒了！"],BAD=["再想想看。","差一點！","不太對喔。","小心陷阱！"];
+let limit=30,set=[],i=0,correct=0,wrong=[],answered=false,pts=0,combo=0,best=0,usedHint=false,order=[];
+let tStart=0,totalTimer=null,qTimer=null,qLeft=0,secStat={};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("on"));b.classList.add("on");limit=+b.dataset.t;sfx.click();});
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+function start(list){
+  sfx.start();set=list;i=0;correct=0;wrong=[];pts=0;combo=0;best=0;secStat={};
+  $("start").classList.add("hidden");$("result").classList.add("hidden");$("quizWrap").classList.remove("hidden");
+  $("pts").textContent=0;$("combo").textContent=0;
+  $("tbarWrap").style.display=limit?"":"none";$("tleftRow").style.display=limit?"":"none";
+  tStart=Date.now();clearInterval(totalTimer);totalTimer=setInterval(()=>$("total").textContent=fmt(Math.floor((Date.now()-tStart)/1000)),500);$("total").textContent="00:00";
+  show();scrollTo(0,0);
+}
+function show(){
+  const q=Q[set[i]];answered=false;usedHint=false;order=shuffle([0,1,2,3]);
+  const card=$("quiz");card.style.animation="none";card.offsetHeight;card.style.animation="";
+  $("bar").style.width=(i/set.length*100)+"%";
+  $("count").textContent=`第 ${i+1} / ${set.length} 題`;$("sec").textContent=q.s.split("｜")[0];
+  $("prompt").textContent=q.p;$("opts").innerHTML="";
+  order.forEach((orig,k)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<b>${"ABCD"[k]}</b>`;b.appendChild(document.createTextNode(q.o[orig]));b.onclick=()=>pick(orig,b);$("opts").appendChild(b);});
+  $("hint").style.display="none";$("hint").textContent="💡 "+q.h;$("hintBtn").disabled=false;
+  $("fb").className="fb";$("fb").innerHTML="";$("next").disabled=true;$("next").textContent=i===set.length-1?"看成績 🏁":"下一題 →";
+  if(!secStat[q.s])secStat[q.s]={c:0,n:0};
+  clearInterval(qTimer);qStart=Date.now();
+  if(limit){qLeft=limit;updT();qTimer=setInterval(()=>{qLeft=Math.max(0,limit-(Date.now()-qStart)/1000);updT();const s=Math.ceil(qLeft);if(s<=5&&s>0&&s!==lastTick){lastTick=s;sfx.tick();}if(qLeft<=0){clearInterval(qTimer);timeUp();}},100);}
+}
+let qStart=0,lastTick=0;
+function updT(){const p=qLeft/limit*100;$("tfill").style.width=p+"%";$("tfill").style.background=p>50?"var(--ok)":p>20?"var(--gold)":"var(--bad)";$("tleft").textContent=Math.ceil(qLeft)+" 秒";}
+function mark(orig){const q=Q[set[i]];const bs=$("opts").children;for(const x of bs)x.disabled=true;bs[order.indexOf(q.a)].classList.add("ok");}
+function pick(orig,b){
+  if(answered)return;answered=true;clearInterval(qTimer);lastTick=0;
+  const q=Q[set[i]];mark();secStat[q.s].n++;
+  const r=orig===q.a;const fb=$("fb");
+  if(r){
+    correct++;combo++;best=Math.max(best,combo);secStat[q.s].c++;
+    let speed=limit?Math.round(50*qLeft/limit):0;if(usedHint)speed=Math.round(speed/2);
+    const cb=combo>=3?Math.min(combo,6)*10:0;const gain=100+speed+cb;pts+=gain;
+    fb.className="fb ok";fb.innerHTML=`<strong>${OK[Math.floor(Math.random()*OK.length)]}<span class="plus">+${gain}</span></strong>`;
+    const rc=b.getBoundingClientRect();confetti(combo>=3?60:28,rc.left+rc.width/2,rc.top+rc.height/2);
+    if(combo>=3){sfx.combo();flash(`🔥 ${combo} 連擊！`);}else sfx.ok();
+  }else{
+    combo=0;wrong.push({n:set[i],k:orig});b.classList.add("bad");sfx.bad();
+    const card=$("quiz");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    fb.className="fb bad";fb.innerHTML=`<strong>${BAD[Math.floor(Math.random()*BAD.length)]} 正確答案是 ${"ABCD"[order.indexOf(q.a)]}</strong>`;
+  }
+  fb.appendChild(document.createTextNode(q.e));
+  $("pts").textContent=pts;$("combo").textContent=combo;$("next").disabled=false;$("hintBtn").disabled=true;
+}
+function timeUp(){
+  if(answered)return;answered=true;const q=Q[set[i]];mark();secStat[q.s].n++;combo=0;wrong.push({n:set[i],k:-1});sfx.timeup();
+  const card=$("quiz");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+  const fb=$("fb");fb.className="fb bad";fb.innerHTML=`<strong>⏰ 時間到！正確答案是 ${"ABCD"[order.indexOf(q.a)]}</strong>`;fb.appendChild(document.createTextNode(q.e));
+  $("combo").textContent=0;$("next").disabled=false;$("hintBtn").disabled=true;
+}
+function flash(t){const s=$("streak");s.textContent=t;s.classList.remove("show");void s.offsetWidth;s.classList.add("show");}
+function finish(){
+  clearInterval(totalTimer);clearInterval(qTimer);const secs=Math.floor((Date.now()-tStart)/1000);
+  $("quizWrap").classList.add("hidden");$("result").classList.remove("hidden");scrollTo(0,0);
+  const nm=$("name").value.trim();$("rname").textContent=nm?nm+" 的成績":"你的成績";
+  const pct=correct/set.length;const st=pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
+  [...$("stars").children].forEach((s,k)=>{s.classList.remove("on");setTimeout(()=>{if(k<st){s.classList.add("on");tone(880+k*220,.15,"triangle",.15);}},500+k*350);});
+  let n=0;const target=pts;const iv=setInterval(()=>{n=Math.min(target,n+Math.ceil(target/40)||1);$("score").textContent=n+" 分";if(n>=target)clearInterval(iv);},30);if(!target)$("score").textContent="0 分";
+  $("sCorrect").textContent=`${correct} / ${set.length}`;$("sTime").textContent=fmt(secs);$("sCombo").textContent=best+" 🔥";$("sMode").textContent=limit?"挑戰":"練習";
+  $("rmsg").textContent=pct===1?"全部答對，文法大師！":pct>=.8?"表現很好！看一下錯題就更完美了。":pct>=.6?"有基礎了，建議再練一次錯的題目。":"再複習一下 U3 p.66–71 和 U4 p.92–97，然後重新挑戰！";
+  $("secs").innerHTML="<b>各關答對率</b>";Object.keys(secStat).forEach(k=>{const d=document.createElement("div");d.className="secrow";d.innerHTML=`<span></span><span></span>`;d.children[0].textContent=k;d.children[1].textContent=`${secStat[k].c} / ${secStat[k].n}`;$("secs").appendChild(d);});
+  const d=new Date();$("rdate").textContent=`完成時間：${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`+(set.length<Q.length?"（錯題練習）":"");
+  $("retryWrong").style.display=wrong.length?"":"none";
+  const rv=$("review");rv.innerHTML=wrong.length?"<b>錯題檢討</b>":"";
+  wrong.forEach(w=>{const q=Q[w.n];const e=document.createElement("div");e.className="ri";e.innerHTML=`<div class="q"></div><div class="you"></div><div class="ans"></div><div class="ex"></div>`;
+    e.children[0].textContent=`第 ${w.n+1} 題：${q.p}`;e.children[1].textContent="你的答案："+(w.k<0?"（時間到，未作答）":q.o[w.k]);e.children[2].textContent="正確答案："+q.o[q.a];e.children[3].textContent=q.e;rv.appendChild(e);});
+  sfx.win();if(pct>=.7){confetti(150);setTimeout(()=>confetti(120,cv.width*.25,cv.height*.3),400);setTimeout(()=>confetti(120,cv.width*.75,cv.height*.3),800);}
+}
+$("go").onclick=()=>{ac();start(Q.map((_,k)=>k));};
+$("hintBtn").onclick=()=>{if(answered)return;usedHint=true;sfx.click();$("hint").style.display="block";$("hintBtn").disabled=true;};
+$("next").onclick=()=>{if(!answered)return;sfx.click();i++;if(i<set.length){show();scrollTo(0,0);}else finish();};
+$("retry").onclick=()=>start(Q.map((_,k)=>k));
+$("retryWrong").onclick=()=>start(wrong.map(w=>w.n));
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊";if(!muted)sfx.click();};
+</script>
+</body>
+</html>

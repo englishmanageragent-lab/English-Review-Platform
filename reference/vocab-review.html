@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U3＋U4 單字複習</title>
+<style>
+:root{--bg1:#0f4c5c;--bg2:#1b7a8c;--card:#fff;--ink:#1f2328;--muted:#6b6f76;--line:#e3e8ea;--accent:#0f8b8d;--accent2:#ec9a29;--ok:#18a058;--okbg:#e6f7ee;--bad:#e5484d;--badbg:#fdecec;--gold:#f5b301;--hl:#fff1c2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 48px;position:relative;z-index:1}
+header{color:#fff;margin-bottom:12px}
+header h1{margin:0;font-size:1.4rem}
+header p{margin:2px 0 0;opacity:.85;font-size:.9rem}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.15);padding:5px;border-radius:14px;margin-bottom:10px}
+.tab{flex:1;border:none;background:transparent;color:#fff;font:inherit;font-weight:700;padding:9px 6px;border-radius:10px;cursor:pointer}
+.tab.on{background:#fff;color:var(--accent)}
+.filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;font-size:.9rem;padding:4px 12px;border-radius:999px;cursor:pointer}
+.chip.on{background:#fff;color:var(--accent);border-color:#fff}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px;font-weight:700}
+.loc{display:inline-block;font-size:.8rem;background:#e7f4f4;color:var(--accent);border-radius:999px;padding:1px 10px;font-weight:600}
+.say{border:none;background:#e7f4f4;color:var(--accent);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer;flex:none}
+.btn{font:inherit;padding:10px 18px;border-radius:12px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-weight:700;box-shadow:0 4px 0 #0a6062;transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #0a6062}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.btn.warm{background:var(--accent2);box-shadow:0 4px 0 #b46f12}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+/* flashcards */
+.fc-wrap{perspective:1200px;margin:6px 0}
+.fc{position:relative;width:100%;min-height:300px;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:22px;display:flex;flex-direction:column}
+.back{transform:rotateY(180deg)}
+.front{align-items:center;justify-content:center;text-align:center}
+.fw{font-size:2.3rem;font-weight:800;color:var(--accent);margin:8px 0}
+.fpos{color:var(--muted)}
+.tap{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:var(--muted);font-size:.82rem}
+.bzh{font-size:1.5rem;font-weight:800;margin:4px 0 2px}
+.bs{background:#f6f9f9;border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:1rem}
+.bex{font-size:.9rem;color:#7a5b00;background:#fff7dc;border-radius:8px;padding:6px 10px}
+.fcnav{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-top:12px;gap:8px}.fcnav .btn{min-width:72px;font-size:1.2rem}
+.know{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.dots{color:#fff;font-size:.85rem;opacity:.9;text-align:center;margin-top:6px}
+/* location */
+.unit h2{font-size:1.1rem;margin:0 0 8px;color:var(--accent)}
+.para{border-top:1px solid var(--line);padding:10px 0}
+.para h3{margin:0 0 6px;font-size:.95rem}
+.wl{display:flex;flex-wrap:wrap;gap:6px}
+.wbtn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;font:inherit;font-size:.92rem;cursor:pointer}
+.wbtn small{color:var(--muted);margin-left:4px}
+.wbtn.ph{border-style:dashed}
+.wbtn.weak{border-color:var(--accent2);background:#fff6ea}
+.pop{margin-top:8px;padding:10px 12px;background:#f6f9f9;border-radius:10px;font-size:.95rem;animation:pop .2s}
+/* quiz */
+.topbar{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:10px;font-weight:600;gap:6px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:.9rem}
+.mute{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:999px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.bar{height:100%;background:linear-gradient(90deg,#0f8b8d,#ec9a29);width:0;transition:width .4s}
+.tbar{height:6px;background:#eef2f3;border-radius:3px;overflow:hidden;margin:10px 0 4px}
+.tfill{height:100%;background:var(--ok);width:100%;transition:width .25s linear,background .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+.qtype{display:inline-block;font-size:.78rem;background:#fff0dc;color:#9a5a00;border-radius:999px;padding:1px 10px;font-weight:700;margin-top:8px}
+.prompt{font-size:1.12rem;font-weight:600;margin:10px 0 14px}
+.prompt .big{font-size:1.8rem;color:var(--accent);font-weight:800}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;font:inherit;font-size:1rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink);transition:transform .1s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+.opt b{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#eef2f3;color:var(--muted);margin-right:10px;font-size:.85rem}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.spell{display:flex;gap:8px}
+.spell input{flex:1;font:inherit;font-size:1.2rem;padding:10px 12px;border:2px solid var(--line);border-radius:12px;letter-spacing:1px}
+.spell input.ok{border-color:var(--ok);background:var(--okbg)}.spell input.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;display:none;animation:pop .25s;font-size:.95rem}
+.fb.ok{display:block;background:var(--okbg)}.fb.bad{display:block;background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px}
+.hint{margin-top:10px;color:#7a5b00;background:#fff7dc;border-radius:10px;padding:8px 12px;font-size:.92rem;display:none}
+.modes{display:flex;gap:10px;margin:6px 0;flex-wrap:wrap}
+.mode{flex:1;min-width:140px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;background:#fff;text-align:left}
+.mode.on{border-color:var(--accent);background:#eef8f8}
+.mode span{display:block;color:var(--muted);font-size:.85rem}
+input[type=text].name{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0 4px}
+ul.rules{padding-left:20px;margin:6px 0 12px}
+.streak{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font-size:2rem;font-weight:800;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.4);pointer-events:none;z-index:5;opacity:0;white-space:nowrap}
+.streak.show{animation:streak 1s ease forwards}
+@keyframes streak{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+.plus{color:var(--ok);font-weight:700;margin-left:6px}
+.score{font-size:3rem;font-weight:800;color:var(--accent);margin:4px 0 0}
+.stars{font-size:2.2rem;letter-spacing:6px;margin:4px 0}
+.stars i{font-style:normal;display:inline-block;opacity:.25;transform:scale(.5);transition:all .4s}
+.stars i.on{opacity:1;transform:scale(1);color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.stat{background:#f4f8f8;border-radius:12px;padding:10px 12px}
+.stat div{color:var(--muted);font-size:.82rem}.stat b{font-size:1.2rem}
+.review{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.ri{padding:10px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.ri .you{color:var(--bad)}.ri .ans{color:var(--ok)}
+.bank{position:sticky;top:0;z-index:3;background:rgba(10,60,72,.92);backdrop-filter:blur(6px);border-radius:14px;padding:8px 10px;margin-bottom:10px;max-height:28vh;overflow:auto}
+.bank .lbl{color:#fff;font-size:.82rem;opacity:.85;margin-bottom:6px}
+.bank .chips{display:flex;flex-wrap:wrap;gap:6px}
+.wb{border:none;background:#fff;color:var(--ink);font:inherit;font-size:.92rem;padding:4px 10px;border-radius:999px;cursor:pointer;transition:transform .1s,opacity .2s}
+.wb:active{transform:scale(.94)}
+.wb.used{opacity:.3;text-decoration:line-through;pointer-events:none}
+.wb.sel{background:var(--accent2);color:#fff}
+.passage{font-size:1.05rem;line-height:2.15}
+.passage p{margin:0 0 14px}
+.pn{display:inline-block;background:var(--accent2);color:#fff;font-weight:800;font-size:.8rem;border-radius:6px;padding:0 7px;margin-right:6px;line-height:1.6;vertical-align:2px}
+.boxl{display:block;text-align:center;font-family:Georgia,serif;font-size:1rem;color:#444;background:#f4f6f6;margin:2px 0;border-radius:6px}
+.bl{display:inline-block;min-width:92px;border:none;border-bottom:2.5px solid var(--accent);background:#eef8f8;border-radius:6px 6px 0 0;padding:0 8px;margin:0 2px;font:inherit;font-weight:700;color:var(--accent);cursor:pointer;text-align:center;line-height:1.7;vertical-align:baseline}
+.bl.empty{color:#9ab}
+.bl.active{background:#fff1c2;border-color:var(--accent2);box-shadow:0 0 0 2px var(--accent2) inset}
+.bl.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);cursor:default}
+.bl.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.bl.shown{background:#f0eefc;border-color:#7b6cf6;color:#5b4bdb}
+input.bl{width:120px;cursor:text}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:10px 12px calc(10px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.sheet .fb{max-height:34vh;overflow:auto;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+.cbar{display:flex;gap:8px;justify-content:center;margin-top:8px}.cbar .btn{white-space:nowrap;padding:10px 14px}
+.bl.miss{background:var(--badbg);border-color:var(--bad);color:var(--bad);cursor:pointer}
+.bl.ok{cursor:pointer}
+.fixed{font-weight:700;color:var(--accent)}
+.cbar .btn.ghost{background:#fff}
+.mean{display:block;font-size:.72rem;color:var(--muted);line-height:1.2;font-weight:400}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:4}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="streak" id="streak"></div>
+<div class="wrap">
+<header><h1>U3＋U4 單字複習 📚</h1><p>單字卡 → 課文填空 → 單字挑戰，一步步記牢</p></header>
+<div class="tabs" id="tabs">
+  <button class="tab on" data-v="cards">🃏 單字卡</button>
+  <button class="tab" data-v="map">📝 課文填空</button>
+  <button class="tab" data-v="game">🎮 單字挑戰</button>
+</div>
+<div class="filters" id="filters">
+  <button class="chip on" data-u="all">全部</button>
+  <button class="chip" data-u="3">U3</button>
+  <button class="chip" data-u="4">U4</button>
+  <span style="flex:1"></span>
+  <button class="chip" id="weakOnly">⭐ 只看還不熟的 (<span id="weakN">0</span>)</button>
+</div>
+
+<!-- CARDS -->
+<section id="v-cards">
+  <div class="fc-wrap"><div class="fc" id="fc">
+    <div class="face front">
+      <span class="loc" id="fUnit"></span>
+      <div class="fw" id="fWord"></div>
+      <div class="fpos" id="fPos"></div>
+      <div class="row" style="justify-content:center"><button class="say" id="fSay" title="發音">🔊</button></div>
+      <div class="tap">點卡片翻面看中文、課文例句與位置</div>
+    </div>
+    <div class="face back">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div><div class="muted" id="bWord"></div><div class="bzh" id="bZh"></div></div>
+        <button class="say" id="bSay" title="唸課文句子">🔊</button>
+      </div>
+      <span class="loc" id="bLoc" style="align-self:flex-start"></span>
+      <div class="bs" id="bS"></div>
+      <div class="bex" id="bEx"></div>
+      <div class="tap">點卡片翻回正面</div>
+    </div>
+  </div></div>
+  <div class="know">
+    <button class="btn warm" id="kNo">🤔 還不熟</button>
+    <button class="btn" id="kYes">😎 記住了</button>
+  </div>
+  <div class="fcnav">
+    <button class="btn ghost" id="prev">←</button>
+    <span id="fcCount" style="font-weight:700"></span>
+    <button class="btn ghost" id="next">→</button>
+  </div>
+  <div style="text-align:center;margin-top:10px"><button class="chip" id="shuf">🔀 洗牌</button></div>
+</section>
+
+<!-- MAP -->
+<section id="v-map" class="hidden">
+  <div class="filters">
+    <button class="chip on" data-cu="3">U3</button>
+    <button class="chip" data-cu="4">U4</button>
+    <span style="width:8px"></span>
+    <button class="chip on" data-cm="easy">🟢 基礎</button>
+    <button class="chip" data-cm="hard">🔴 進階</button>
+  </div>
+  <div class="filters" id="parts"></div>
+  <div class="topbar">
+    <span class="pill">⏳ <span id="cTime">00:00</span></span>
+    <span class="pill">✏️ <span id="cFill">0/0</span></span>
+    <span class="pill">🔥 <span id="cCombo">0</span></span>
+    <span class="pill">⭐ <span id="cPts">0</span></span>
+    <button class="mute" id="mute2">🔊</button>
+  </div>
+  <div class="bank" id="bank"></div>
+  <div class="card passage" id="passage"></div>
+  <div class="card hidden" id="cDone" style="margin-top:12px"></div>
+  <div style="height:46vh" id="cPad"></div>
+  <div class="sheet" id="sheet">
+    <div class="fb" id="cFb" style="margin:0"></div>
+    <div class="cbar">
+      <button class="btn ghost" id="cReset">↺ 重來</button>
+      <button class="btn ghost hidden" id="cOk">✔ 確定</button>
+      <button class="btn" id="cNext">下一格 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="v-game" class="hidden">
+  <div class="card" id="gStart">
+    <h2 style="margin:0 0 4px">單字挑戰 ⚡</h2>
+    <p class="muted" style="margin:0 0 8px">題型混合：看中文選英文、看英文選中文、課文填空、拼字、課文位置</p>
+    <ul class="rules">
+      <li>每回 20 題，範圍跟著上面的單元篩選</li>
+      <li>答對可得 100 分，答得越快加分越多，連續答對還有連擊加分</li>
+      <li>答錯的字會自動加進「還不熟」清單</li>
+      <li>完成後請截圖成績頁面交給老師</li>
+    </ul>
+    <label><b>姓名／座號（選填）</b></label>
+    <input type="text" class="name" id="name" placeholder="例如：15 王小明" maxlength="30">
+    <div style="margin-top:10px"><b>計時模式</b></div>
+    <div class="modes">
+      <button class="mode on" data-t="20">⏱️ 挑戰模式<span>每題 20 秒（拼字題 30 秒）</span></button>
+      <button class="mode" data-t="0">🐢 練習模式<span>不限時，只記錄總時間</span></button>
+    </div>
+    <div class="row"><button class="btn" id="go">開始挑戰</button></div>
+  </div>
+  <div id="gPlay" class="hidden">
+    <div class="topbar">
+      <span class="pill">⏳ <span id="total">00:00</span></span>
+      <span class="pill">🔥 <span id="combo">0</span></span>
+      <span class="pill">⭐ <span id="pts">0</span></span>
+      <button class="mute" id="mute">🔊</button>
+    </div>
+    <div class="card" id="qCard">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="meta"><span id="qCount"></span><span id="tleft"></span></div>
+      <div class="tbar" id="tbarWrap"><div class="tfill" id="tfill"></div></div>
+      <span class="qtype" id="qType"></span>
+      <div class="prompt" id="qPrompt"></div>
+      <div id="qBody"></div>
+      <div class="hint" id="hint"></div>
+      <div class="fb" id="fb"></div>
+      <div class="row">
+        <button class="btn ghost" id="hintBtn">💡 提示</button>
+        <button class="btn" id="nextQ" disabled>下一題 →</button>
+      </div>
+    </div>
+  </div>
+  <div class="card hidden" id="gResult">
+    <span class="loc">挑戰完成 🎉</span>
+    <h2 id="rname" style="margin:8px 0 0"></h2>
+    <div class="stars" id="stars"><i>★</i><i>★</i><i>★</i></div>
+    <p class="score" id="score"></p>
+    <p class="muted" id="rmsg"></p>
+    <div class="stats">
+      <div class="stat"><div>答對題數</div><b id="sCorrect"></b></div>
+      <div class="stat"><div>總時間</div><b id="sTime"></b></div>
+      <div class="stat"><div>最高連擊</div><b id="sCombo"></b></div>
+      <div class="stat"><div>範圍／模式</div><b id="sMode"></b></div>
+    </div>
+    <p class="muted" id="rdate"></p>
+    <div class="row">
+      <button class="btn" id="retry">再玩一回</button>
+      <button class="btn warm" id="toCards">去複習還不熟的字</button>
+    </div>
+    <div class="review" id="review"></div>
+  </div>
+</section>
+</div>
+<script>
+const V=[
+{u:3,w:"failure",pos:"n.",zh:"失敗",pg:57,pa:3,ln:"27",s:"These products are actually very cool, but they ended up as [failures]...",ex:"反義字 success",why:"end up as + 名詞；主詞 these products 是複數，所以用 failures。"},
+{u:3,w:"amusing",pos:"adj.",zh:"有趣的，好玩的",pg:56,pa:1,ln:"6",s:"The other reason is that it is [amusing].",ex:"動詞 amuse 逗樂",why:"it is 後面接形容詞，意思是「有趣的」，和 useful 一樣是產品成功的原因。"},
+{u:3,w:"gather",pos:"v.",zh:"收集，聚集",pg:56,pa:1,ln:"8",s:"Dr. Samuel West was interested in [gathering] some of these failed products in one place.",ex:"be interested in + V-ing",why:"be interested in + V-ing，所以要用 gathering。"},
+{u:3,w:"organization",pos:"n.",zh:"組織，機構",pg:56,pa:2,ln:"11",s:"Dr. West wanted to know how [organizations] come up with ideas for new products.",ex:"動詞 organize 籌備",why:"how 後面的子句缺主詞；動詞 come 沒有加 s，所以主詞是複數 organizations。"},
+{u:3,w:"research",pos:"n.",zh:"研究，調查",pg:56,pa:2,ln:"12",s:"So he started to do some [research] on this topic.",ex:"do research on 做…的研究（不可數）",why:"do research on… 是「做…的研究」；research 不可數，不加 s。"},
+{u:3,w:"display",pos:"v.",zh:"展示",pg:57,pa:2,ln:"14",s:"...a museum that [displays] objects from failed relationships...",ex:"on display 展示中",why:"a museum that ___ objects：關係子句的動詞，先行詞 museum 是單數、現在式，所以加 s。"},
+{u:3,w:"insist",pos:"vi.",zh:"堅持",pg:57,pa:2,ln:"17",s:"Dr. West [insisted] on putting them on display.",ex:"insist on + V-ing",why:"insist on + V-ing「堅持要…」；故事用過去式，所以是 insisted。"},
+{u:3,w:"goal",pos:"n.",zh:"目的，目標",pg:57,pa:2,ln:"18",s:"For him, the [goal] of the museum was not to laugh at failed products.",ex:"",why:"the ___ of the museum：冠詞後面接名詞，指博物館的「目的」。"},
+{u:3,w:"particularly",pos:"adv.",zh:"特別",pg:57,pa:3,ln:"21",s:"Among them, three products [particularly] attract a lot of attention.",ex:"",why:"修飾動詞 attract 的副詞，意思是「特別」吸引注意。"},
+{u:3,w:"frozen",pos:"adj.",zh:"冷凍的",pg:57,pa:3,ln:"25",s:"The other is a [frozen] dinner which was made by Colgate.",ex:"freeze 的過去分詞",why:"a ___ dinner：名詞前面要接形容詞，「冷凍的」晚餐。"},
+{u:3,w:"mix",pos:"n.",zh:"混合（物）",pg:58,pa:4,ln:"32",s:"Coca-Cola BlāK was a [mix] of Coke and coffee.",ex:"a mix of A and B",why:"a ___ of A and B：「A 和 B 的混合」。"},
+{u:3,w:"flavor",pos:"n.",zh:"味道",pg:58,pa:4,ln:"32",s:"...but few people liked its [flavor].",ex:"",why:"its ___：所有格後面接名詞，大家不喜歡它的「味道」。"},
+{u:3,w:"period",pos:"n.",zh:"一段時間，時期",pg:58,pa:4,ln:"35",s:"Some other items at the Museum of Failure mark the end of a [period] of history.",ex:"",why:"a ___ of history：歷史上的「一段時期」。"},
+{u:3,w:"represent",pos:"vt.",zh:"象徵，代表",pg:58,pa:4,ln:"36",s:"It [represents] a once-successful company that fell behind the times.",ex:"",why:"主詞 It 是第三人稱單數、現在式，所以加 s；意思是「象徵」一家曾經成功的公司。"},
+{u:3,w:"enjoyable",pos:"adj.",zh:"令人愉快的",pg:58,pa:5,ln:"39",s:"A visit to the Museum of Failure is certainly an [enjoyable] and educational experience.",ex:"enjoy + -able",why:"an ___ and educational experience：和形容詞 educational 對等並列，意思是「令人愉快的」。"},
+{u:3,w:"willing",pos:"adj.",zh:"願意的",pg:58,pa:5,ln:"40",s:"People may be more [willing] to embrace their failures.",ex:"be willing to + V",why:"be willing to + V「願意…」。"},
+{u:3,w:"embrace",pos:"vt.",zh:"欣然接受；擁抱",pg:58,pa:5,ln:"41",s:"People may be more willing to [embrace] their failures.",ex:"",why:"willing to 後面接原形動詞，「欣然接受」自己的失敗。"},
+{u:3,w:"path",pos:"n.",zh:"道路",pg:58,pa:5,ln:"41",s:"...and become braver on their [path] to success!",ex:"the path to success 成功之路",why:"their ___ to success：通往成功的「道路」。"},
+{u:3,w:"have…in common",ph:1,pos:"phr.",zh:"有…共通點",pg:56,pa:1,ln:"1–2",s:"What do an iPhone, an LED light bulb, and a Rubik's Cube [have in common]?",ans:"have in common",ex:"",why:"What do A, B, and C have in common?：A、B、C「有什麼共通點」？"},
+{u:3,w:"come up with",ph:1,pos:"phr.",zh:"提出（想法）",pg:56,pa:2,ln:"11",s:"...how organizations [come up with] ideas for new products.",ex:"",why:"come up with ideas：「想出、提出」點子。"},
+{u:3,w:"get tired of",ph:1,pos:"phr.",zh:"厭倦",pg:56,pa:2,ln:"13",s:"However, he soon [got tired of] boring success stories.",ans:"got tired of",ex:"get/be tired of + N/V-ing",why:"get tired of + N「厭倦…」；過去式是 got。"},
+{u:3,w:"due to",ph:1,pos:"phr.",zh:"由於",pg:57,pa:3,ln:"27",s:"They ended up as failures [due to] the wrong business strategies.",ex:"due to + N",why:"due to + 名詞，「由於」錯誤的商業策略。"},
+{u:3,w:"behind the times",ph:1,pos:"phr.",zh:"過時",pg:58,pa:4,ln:"37",s:"...a once-successful company that fell [behind the times]...",ex:"",why:"fall behind the times：「跟不上時代、過時」。"},
+{u:3,w:"go out of business",ph:1,pos:"phr.",zh:"破產，倒閉",pg:58,pa:4,ln:"37–38",s:"...and [went out of business] in the end.",ans:"went out of business",ex:"",why:"go out of business「倒閉」；和前面的 fell 一樣用過去式 went。"},
+{u:4,w:"breathe",pos:"vi.",zh:"呼吸",pg:82,pa:1,ln:"1",s:"Hooray! I can finally [breathe]!",ex:"名詞 breath",why:"can 後面接原形動詞，意思是「呼吸」。注意 breathe 是動詞，breath 是名詞。"},
+{u:4,w:"swallow",pos:"vt.",zh:"吞",pg:82,pa:1,ln:"2",s:"I [swallowed] a long and hard stick by accident.",ex:"",why:"發生在過去（A week ago），所以用過去式 swallowed。"},
+{u:4,w:"painful",pos:"adj.",zh:"疼痛的",pg:82,pa:1,ln:"5",s:"This stick went directly into my nose, and it was [painful].",ex:"pain + -ful",why:"it was 後面接形容詞，意思是「疼痛的」。"},
+{u:4,w:"annoying",pos:"adj.",zh:"惱人的",pg:82,pa:2,ln:"7",s:"Seven days passed, and that [annoying] thing was still there.",ex:"annoying（令人煩的）vs. annoyed（感到煩的）",why:"形容「事物」令人心煩用 annoying；「人」感到心煩才用 annoyed。"},
+{u:4,w:"disaster",pos:"n.",zh:"災難",pg:82,pa:2,ln:"8",s:"My life was a [disaster].",ex:"",why:"a ___：冠詞後面接名詞，海龜的生活是一場「災難」。"},
+{u:4,w:"survive",pos:"vi.",zh:"活下來，倖存",pg:82,pa:2,ln:"10",s:"...and I knew I would [survive]!",ex:"",why:"would 後面接原形動詞，意思是「活下來」。"},
+{u:4,w:"creature",pos:"n.",zh:"生物",pg:83,pa:3,ln:"16",s:"...and harm ocean [creatures] as well as the environment.",ex:"",why:"harm ocean ___：傷害海洋「生物」，泛指很多種，所以用複數。"},
+{u:4,w:"environment",pos:"n.",zh:"自然環境",pg:83,pa:3,ln:"16",s:"...and harm ocean creatures as well as the [environment].",ex:"the environment",why:"the environment 指「自然環境」，和 ocean creatures 並列。"},
+{u:4,w:"pollute",pos:"vt.",zh:"汙染",pg:83,pa:4,ln:"18",s:"Today, plastic trash has seriously [polluted] the environment.",ex:"名詞 pollution",why:"has seriously ___：現在完成式 has + p.p.，所以用 polluted。"},
+{u:4,w:"float",pos:"vi.",zh:"漂浮",pg:83,pa:4,ln:"19",s:"In the oceans, plastic waste [floats] everywhere.",ex:"",why:"主詞 plastic waste 不可數，視為單數，現在式加 s；意思是「漂浮」。"},
+{u:4,w:"incident",pos:"n.",zh:"事件",pg:83,pa:4,ln:"21",s:"[Incidents] like these are becoming more and more common.",ex:"",why:"___ like these are…：動詞是 are，主詞要用複數，意思是「事件」。"},
+{u:4,w:"urgent",pos:"adj.",zh:"急迫的",pg:83,pa:4,ln:"22",s:"Therefore, there is an [urgent] need to reduce our use of plastic products.",ex:"",why:"an ___ need：名詞前面接形容詞，「急迫的」需求；用 an 是因為 urgent 以母音開頭。"},
+{u:4,w:"reduce",pos:"vt.",zh:"減少",pg:83,pa:4,ln:"22",s:"There is an urgent need to [reduce] our use of plastic products.",ex:"",why:"need to + 原形動詞，「減少」塑膠的使用量。"},
+{u:4,w:"effort",pos:"n.",zh:"努力",pg:84,pa:5,ln:"25",s:"People are making [efforts] to deal with this crisis.",ex:"make efforts to + V",why:"make efforts to + V「努力做…」。"},
+{u:4,w:"crisis",pos:"n.",zh:"危機",pg:84,pa:5,ln:"25",s:"People are making efforts to deal with this [crisis].",ex:"複數 crises",why:"this ___：this 後面接單數名詞，意思是「危機」，複數是 crises。"},
+{u:4,w:"meanwhile",pos:"adv.",zh:"同時",pg:84,pa:5,ln:"28",s:"[Meanwhile] in London, plastic straws were banned at Wimbledon.",ex:"",why:"放在句首的副詞，意思是「同時」，把台北和倫敦兩個例子連起來。"},
+{u:4,w:"ban",pos:"vt.",zh:"禁止",pg:84,pa:5,ln:"28",s:"Meanwhile in London, plastic straws were [banned] at Wimbledon.",ex:"ban → banned（重複 n）",why:"were ___：被動語態 be + p.p.；ban 要重複 n 再加 -ed，變成 banned。"},
+{u:4,w:"currently",pos:"adv.",zh:"目前",pg:84,pa:6,ln:"29",s:"Many people are [currently] making changes to save the environment.",ex:"",why:"are ___ making：放在進行式中間的副詞，意思是「目前」。"},
+{u:4,w:"wonder",pos:"vt.",zh:"想知道",pg:84,pa:6,ln:"33",s:"You may be [wondering] how to cut down on your daily plastic waste.",ex:"wonder + wh- + to V（U4 文法）",why:"may be ___：be + V-ing 的進行式；wonder + how to V 是 U4 的文法。"},
+{u:4,w:"by accident",ph:1,pos:"phr.",zh:"意外地",pg:82,pa:1,ln:"2",s:"I swallowed a long and hard stick [by accident].",ex:"",why:"「意外地」吞下，用來修飾 swallowed。"},
+{u:4,w:"throw up",ph:1,pos:"phr.",zh:"吐",pg:82,pa:1,ln:"3",s:"I tried to [throw it up] but failed.",ans:"throw it up",ex:"代名詞要放中間：throw it up",why:"throw up 是「吐出來」；受詞是代名詞 it 時，要放在中間：throw it up。"},
+{u:4,w:"break down",ph:1,pos:"phr.",zh:"分解",pg:83,pa:3,ln:"15",s:"Because plastic products cannot be [broken down] easily...",ans:"broken down",ex:"break-broke-broken",why:"cannot be ___：被動語態 be + p.p.，break 的 p.p. 是 broken。"},
+{u:4,w:"cut down on",ph:1,pos:"phr.",zh:"減少",pg:84,pa:6,ln:"33",s:"You may be wondering how to [cut down on] your daily plastic waste.",ex:"",why:"how to cut down on + N：「減少」…的量。"}
+];
+const TITLE={3:"U3 The Museum of “Failure”",4:"U4 I Had a ‘Stick’ in My Nose"};
+
+const P={
+3:[
+"What do an iPhone, an LED light bulb, and a Rubik's Cube [[have in common]]? They are some of the world's most successful products. Generally, a product succeeds for three reasons:|One reason is that it is useful.|Another reason is that it is much better than older products.|The other reason is that it is [[amusing]].|While some products have become great successes, many others have failed. Dr. Samuel West was interested in [[gathering]] some of these failed products in one place. He wanted to understand why so many products fail, and this little thought finally motivated him to start the Museum of Failure in Sweden in 2017.",
+"At first, Dr. West wanted to know how [[organizations]] [[come up with]] ideas for new products, so he started to do some [[research]] on this topic. However, he soon [[got tired of]] boring success stories. Then, he visited the Museum of Broken Relationships in Zagreb, Croatia, a museum that [[displays]] objects from failed relationships along with the stories behind them. This visit gave him the idea of building a museum of failed products, and it turned out to be a big success. Although some of the products were funny or odd, Dr. West [[insisted]] on putting them on display. For him, the [[goal]] of the museum was not to laugh at failed products but to encourage people to think about why a product failed.",
+"At the Museum of Failure, visitors can view over a hundred failed products from around the world. Among them, three products [[particularly]] attract a lot of attention.|One is a plastic bike.|Another is Google Glass, a pair of high-tech glasses.|The other is a [[frozen]] dinner which was made by Colgate, the toothpaste company.|These products are actually very cool, but they ended up as [[failures]] [[due to]] the wrong business strategies, such as poor marketing, insufficient knowledge of the target customers, or bad timing.",
+"Some foods or drinks became failed products because they tasted odd or caused physical problems. For instance, Coca-Cola BlāK was a [[mix]] of Coke and coffee, but few people liked its [[flavor]]. In contrast, Pringles's fat-free potato chips tasted fine, but one of its ingredients could cause diarrhea. Some other items at the Museum of Failure mark the end of a [[period]] of history. The Blockbuster DVD case is a good example. It [[represents]] a once-successful company that fell [[behind the times]] and [[went out of business]] in the end.",
+"A visit to the Museum of Failure is certainly an [[enjoyable]] and educational experience. By learning about failed products, people may be more [[willing]] to [[embrace]] their failures and become braver on their [[path]] to success!"
+],
+4:[
+"Hooray! I can finally [[breathe]]! A week ago, while I was enjoying a meal among the coral reefs, I [[swallowed]] a long and hard stick [[by accident]]. I didn't know what it was, and it started to poke my throat. I tried to [[throw it up]] but failed. Things got worse and worse, so I began to struggle. Unfortunately, this stick went directly into my nose, and it was [[painful]]. I didn't know what to do, so I began to cry.",
+"Seven days passed, and that [[annoying]] thing was still there. My life was a [[disaster]]. Luckily, I met an angel today. A human found me and started to help me. As he slowly pulled the stick out of my nose, fresh air rushed into my nostrils, and I knew I would [[survive]]!",
+"This is an experience from one of our sea turtle friends. The “stick” is actually a plastic drinking straw. Unfortunately, this poor sea turtle did not know that we humans produce millions of straws every day. After we use the straws once, we often just throw them away. Because plastic products cannot be [[broken down]] easily, many of them often end up in rivers and oceans and harm ocean [[creatures]] as well as the [[environment]]. Thus, there is a high chance that sea turtles may get hurt by plastic products.",
+"Today, plastic trash has seriously [[polluted]] the environment. In the oceans, plastic waste [[floats]] everywhere. Some sea creatures are forced to live among it. Others may mistake it for food and eat it, which causes them to suffer serious injuries or even to die. [[Incidents]] like these are becoming more and more common. Therefore, there is an [[urgent]] need to [[reduce]] our use of plastic products to stop this terrible situation from getting even worse.",
+"Both in Taiwan and other countries around the world, people are making [[efforts]] to deal with this [[crisis]]. Take the Taipei Marathon for example. In the past, runners in this race could use more than ten thousand plastic cups during the race. However, in 2018, runners were offered reusable water cups for the very first time. [[Meanwhile]] in London, plastic straws were [[banned]] at Wimbledon.",
+"It is good to know that many people are [[currently]] making changes to save the environment. Some changes may not be so easy to notice. Others may influence our way of life. Still others may be greatly helpful in saving our environment. Big or small, all of them matter and may make a difference. At this point, you may be [[wondering]] how to [[cut down on]] your daily plastic waste. Well, the next time you buy a drink or go shopping, remember to bring a reusable cup, straw, or shopping bag. Thus, you may lead a life creating as little plastic waste as possible and help save our friends in the oceans!"
+]};
+/* ---------- helpers ---------- */
+const norm=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+const $=id=>document.getElementById(id);
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hl=s=>esc(s).replace(/\[(.+?)\]/g,"<mark>$1</mark>");
+const blank=s=>esc(s).replace(/\[(.+?)\]/g,"<b>________</b>");
+const inS=v=>v.s.match(/\[(.+?)\]/)[1];
+const plain=s=>s.replace(/[\[\]]/g,"").replace(/\.\.\./g,"");
+const loc=v=>`U${v.u} 第 ${v.pa} 段・第 ${v.ln} 行（p.${v.pg}）`;
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+/* weak list (per-device) */
+let weak=new Set();try{weak=new Set(JSON.parse(localStorage.getItem("u34weak")||"[]"));}catch(e){}
+function saveWeak(){try{localStorage.setItem("u34weak",JSON.stringify([...weak]));}catch(e){}$("weakN").textContent=weak.size;}
+/* ---------- sound ---------- */
+let AC=null,muted=false;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;}
+function tone(f,d,type="sine",vol=.18,delay=0){const c=ac();if(!c||muted)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;const t=c.currentTime+delay;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const sfx={click(){tone(600,.06,"triangle",.12)},flip(){tone(420,.08,"triangle",.1);tone(640,.08,"triangle",.1,.06)},
+ok(){tone(659,.12,"triangle");tone(880,.12,"triangle",.18,.1);tone(1175,.25,"triangle",.18,.2)},
+combo(){[784,988,1175,1568].forEach((f,i)=>tone(f,.15,"square",.08,i*.07))},
+bad(){tone(220,.18,"sawtooth",.12);tone(165,.3,"sawtooth",.12,.15)},tick(){tone(1000,.04,"square",.06)},
+timeup(){tone(300,.15,"square",.12);tone(200,.35,"square",.12,.15)},
+win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.22,"triangle",.16,i*.13))},
+start(){[392,523,659].forEach((f,i)=>tone(f,.15,"triangle",.14,i*.09))}};
+/* ---------- confetti ---------- */
+const cv=$("fx"),cx=cv.getContext("2d");let parts=[],raf=null;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener("resize",rs);rs();
+function confetti(n,x,y){const cols=["#0f8b8d","#ec9a29","#f5b301","#18a058","#4fc3f7","#ff6b9a"];for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=4+Math.random()*7;parts.push({x:x??cv.width/2,y:y??cv.height/3,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:4+Math.random()*5,c:cols[k%cols.length],life:70+Math.random()*40,rot:Math.random()*6})}if(!raf)loop();}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.vy+=.25;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.life--;p.rot+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=Math.min(1,p.life/30);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);cx.restore();});if(parts.length)raf=requestAnimationFrame(loop);else{raf=null;cx.clearRect(0,0,cv.width,cv.height);}}
+function flash(t){const s=$("streak");s.textContent=t;s.classList.remove("show");void s.offsetWidth;s.classList.add("show");}
+function shake(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}
+/* ---------- filters / tabs ---------- */
+let unit="all",weakOnly=false,view="cards";
+const inUnit=v=>unit==="all"||String(v.u)===unit;
+function list(){let l=V.filter(inUnit);if(weakOnly){const w=l.filter(v=>weak.has(v.w));if(w.length)l=w;}return l;}
+document.querySelectorAll(".chip[data-u]").forEach(b=>b.onclick=()=>{sfx.click();document.querySelectorAll(".chip[data-u]").forEach(x=>x.classList.remove("on"));b.classList.add("on");unit=b.dataset.u;refresh();});
+$("weakOnly").onclick=()=>{sfx.click();if(!weak.size&&!weakOnly){flash("還沒有不熟的字 👍");return;}weakOnly=!weakOnly;$("weakOnly").classList.toggle("on",weakOnly);refresh();};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{sfx.click();go(b.dataset.v);});
+function go(v){view=v;$("filters").classList.toggle("hidden",v==="map");$("sheet").style.display=v==="map"?"":"none";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.v===v));["cards","map","game"].forEach(k=>$("v-"+k).classList.toggle("hidden",k!==v));refresh();scrollTo(0,0);}
+function refresh(){saveWeak();if(view==="cards"){cards=list();ci=0;renderCard();}if(view==="map"&&!blanks.length)renderMap();}
+/* ---------- flashcards ---------- */
+let cards=[],ci=0;
+function renderCard(){
+  const fc=$("fc");fc.classList.remove("flip");
+  if(!cards.length){$("fWord").textContent="（沒有單字）";return;}
+  const v=cards[ci];
+  $("fUnit").textContent=(weak.has(v.w)?"⭐ ":"")+TITLE[v.u];$("fWord").textContent=v.w;$("fPos").textContent=v.pos+(v.ph?"（片語）":"");
+  $("bWord").textContent=v.w+"  "+v.pos;$("bZh").textContent=v.zh;$("bLoc").textContent="📍 "+loc(v);$("bS").innerHTML=hl(v.s);
+  $("bEx").textContent=v.ex?"💡 "+v.ex:"";$("bEx").style.display=v.ex?"":"none";
+  $("fcCount").textContent=`${ci+1} / ${cards.length}`;
+  const card=fc.querySelector(".front");card.style.animation="none";void card.offsetWidth;card.style.animation="pop .3s";
+}
+$("fc").onclick=()=>{sfx.flip();$("fc").classList.toggle("flip");};
+$("fSay").onclick=e=>{e.stopPropagation();speak(cards[ci].w.replace("…"," "));};
+$("bSay").onclick=e=>{e.stopPropagation();speak(plain(cards[ci].s));};
+$("prev").onclick=()=>{sfx.click();ci=(ci-1+cards.length)%cards.length;renderCard();};
+$("next").onclick=()=>{sfx.click();ci=(ci+1)%cards.length;renderCard();};
+$("shuf").onclick=()=>{sfx.flip();cards=shuffle(cards);ci=0;renderCard();};
+$("kYes").onclick=()=>{const v=cards[ci];weak.delete(v.w);saveWeak();sfx.ok();const r=$("kYes").getBoundingClientRect();confetti(20,r.left+r.width/2,r.top);ci=(ci+1)%cards.length;renderCard();};
+$("kNo").onclick=()=>{const v=cards[ci];weak.add(v.w);saveWeak();sfx.click();flash("⭐ 已加入還不熟");ci=(ci+1)%cards.length;renderCard();};
+document.addEventListener("keydown",e=>{if(view!=="cards"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();if(e.key===" "){e.preventDefault();$("fc").click();}});
+/* ---------- cloze ---------- */
+const PARTS={3:[[0,3],[3,5]],4:[[0,3],[3,6]]};let cp=0;
+let cu="3",cm="easy",blanks=[],cActive=0,cT=null,cStart=0,cFinished=false,cPts=0,cCombo=0,cBest=0,cOnly=null;
+const vOf=(u,tok)=>V.find(v=>v.u===+u&&inS(v).toLowerCase()===tok.toLowerCase());
+document.querySelectorAll("[data-cu]").forEach(b=>b.onclick=()=>{sfx.click();document.querySelectorAll("[data-cu]").forEach(x=>x.classList.remove("on"));b.classList.add("on");cu=b.dataset.cu;cp=0;cOnly=null;renderMap();});
+document.querySelectorAll("[data-cm]").forEach(b=>b.onclick=()=>{sfx.click();document.querySelectorAll("[data-cm]").forEach(x=>x.classList.remove("on"));b.classList.add("on");cm=b.dataset.cm;cOnly=null;renderMap();});
+function renderParts(){
+  const box=$("parts");box.innerHTML="";
+  const opts=PARTS[cu].map((r,k)=>({k,t:`📄 第 ${r[0]+1}–${r[1]} 段`})).concat([{k:-1,t:"📚 全文"}]);
+  opts.forEach(o=>{const c=document.createElement("button");c.className="chip"+(o.k===cp?" on":"");
+    const r=o.k<0?[0,P[cu].length]:PARTS[cu][o.k];const n=P[cu].slice(r[0],r[1]).join(" ").split("[[").length-1;
+    c.textContent=`${o.t}・${n}格`;c.onclick=()=>{sfx.click();cp=o.k;cOnly=null;renderMap();};box.appendChild(c);});
+}
+function renderMap(){
+  renderParts();
+  clearInterval(cT);cT=null;cStart=0;cFinished=false;cPts=0;cCombo=0;cBest=0;
+  $("cTime").textContent="00:00";$("cPts").textContent=0;$("cCombo").textContent=0;$("cDone").classList.add("hidden");$("cDone").innerHTML="";
+  $("sheet").classList.remove("hidden");$("cPad").classList.remove("hidden");$("cOk").classList.toggle("hidden",cm!=="hard");
+  blanks=[];const pas=$("passage");pas.innerHTML="";let tokN=0;
+  const rg=cp<0?[0,P[cu].length]:PARTS[cu][cp];
+  P[cu].slice(rg[0],rg[1]).forEach((para,pj)=>{const pi=pj+rg[0];const p=document.createElement("p");p.innerHTML=`<span class="pn">${pi+1}</span>`;
+    para.split("|").forEach((seg,si,arr)=>{const box=arr.length>1&&si>0&&si<arr.length-1;const host=box?document.createElement("span"):p;if(box)host.className="boxl";
+      if(arr.length>1&&si===arr.length-1)p.appendChild(document.createElement("br"));
+      seg.split(/(\[\[.+?\]\])/).forEach(part=>{const m=part.match(/^\[\[(.+)\]\]$/);
+        if(!m){host.appendChild(document.createTextNode(part));return;}
+        const tn=tokN++;
+        if(cOnly&&!cOnly.has(tn)){const f=document.createElement("span");f.className="fixed";f.textContent=m[1];host.appendChild(f);return;}
+        const v=vOf(cu,m[1]);const idx=blanks.length;let el;
+        if(cm==="easy"){el=document.createElement("button");el.className="bl empty";el.textContent=`(${idx+1})`;el.onclick=()=>tapBlank(idx);}
+        else{el=document.createElement("input");el.className="bl";el.placeholder=`(${idx+1})`;el.autocomplete="off";el.spellcheck=false;el.setAttribute("autocapitalize","off");
+          el.oninput=()=>startClock();el.onfocus=()=>{setActive(idx);};el.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();submitHard(idx);}};}
+        blanks.push({el,v,ans:m[1],tn,done:false,ok:false,given:null});host.appendChild(el);});
+      if(box)p.appendChild(host);});
+    pas.appendChild(p);});
+  renderBank();setActive(0);updC();
+  $("cFb").className="fb ok";$("cFb").innerHTML=cm==="easy"?`<strong>👆 ${esc(TITLE[cu])}</strong>先點空格，再到上方 Word Bank 點選單字，每填一格就會馬上告訴你對錯和解析。`:`<strong>⌨️ ${esc(TITLE[cu])}</strong>在空格裡打出課文中正確的形式，按 Enter 或「確定」後，馬上告訴你對錯和解析。`;
+}
+function renderBank(){
+  const bk=$("bank");
+  if(cm==="easy"){bk.innerHTML=`<div class="lbl">Word Bank（點空格 → 點單字，填完立刻對答案）</div><div class="chips" id="chips"></div>`;
+    shuffle(blanks.map(b=>b.ans.toLowerCase())).forEach(t=>{const c=document.createElement("button");c.className="wb";c.textContent=t;c.dataset.t=t;c.onclick=()=>pickWord(c);$("chips").appendChild(c);});}
+  else{bk.innerHTML=`<div class="lbl">Word Bank（原形）：在空格裡打出課文中正確的形式（注意時態、單複數）</div><div class="chips" id="chips"></div>`;
+    shuffle(blanks.map((b,i)=>i)).forEach(i=>{const c=document.createElement("span");c.className="wb";c.style.cursor="default";c.textContent=blanks[i].v.w;c.dataset.i=i;$("chips").appendChild(c);});}
+}
+function startClock(){if(cT||cFinished)return;cStart=Date.now();cT=setInterval(()=>$("cTime").textContent=fmt(Math.floor((Date.now()-cStart)/1000)),500);}
+function setActive(i){cActive=i;blanks.forEach((b,k)=>b.el.classList.toggle("active",k===i&&!b.done));}
+function nextOpen(from){for(let k=1;k<=blanks.length;k++){const j=(from+k)%blanks.length;if(!blanks[j].done)return j;}return -1;}
+function goNext(){const n=nextOpen(cActive);if(n<0)return;setActive(n);const el=blanks[n].el;el.scrollIntoView({block:"center",behavior:"smooth"});if(cm==="hard")setTimeout(()=>el.focus({preventScroll:true}),250);}
+function tapBlank(i){const b=blanks[i];if(b.done){explain(b,true);speak(b.ans);return;}sfx.click();setActive(i);}
+function pickWord(chip){
+  if(cFinished)return;startClock();let i=cActive;if(i<0||blanks[i].done){i=nextOpen(i);if(i<0)return;setActive(i);}
+  judge(i,chip.dataset.t,chip);
+}
+function submitHard(i){const b=blanks[i];if(b.done||cFinished)return;const val=b.el.value;if(!val.trim()){shake(b.el);return;}startClock();judge(i,val,null);}
+$("cOk").onclick=()=>{const i=cActive>=0&&!blanks[cActive].done?cActive:nextOpen(-1);if(i>=0)submitHard(i);};
+function judge(i,val,chip){
+  const b=blanks[i];b.done=true;b.given=val.trim();b.ok=norm(val)===norm(b.ans);b.el.classList.remove("active","empty");
+  if(cm==="easy"){b.el.textContent=b.ans;const right=[...document.querySelectorAll(".wb:not(.used)")].find(c=>c.dataset.t===b.ans.toLowerCase());if(right)right.classList.add("used");}
+  else{b.el.value=b.ans;b.el.readOnly=true;b.el.onclick=()=>{explain(b,true);speak(b.ans);};const c=document.querySelector(`#chips [data-i="${i}"]`);if(c)c.classList.add("used");}
+  b.el.animate([{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:220});
+  if(b.ok){cCombo++;cBest=Math.max(cBest,cCombo);const gain=100+(cCombo>=3?Math.min(cCombo,6)*10:0);cPts+=gain;b.gain=gain;b.el.classList.add("ok");
+    const r=b.el.getBoundingClientRect();confetti(cCombo>=3?50:24,r.left+r.width/2,r.top+r.height/2);if(cCombo>=3){sfx.combo();flash(`🔥 ${cCombo} 連擊！`);}else sfx.ok();}
+  else{cCombo=0;b.el.classList.add("miss");shake(b.el);sfx.bad();weak.add(b.v.w);saveWeak();}
+  $("cPts").textContent=cPts;$("cCombo").textContent=cCombo;updC();explain(b,false);
+  if(blanks.every(x=>x.done)){setTimeout(finishC,900);return;}
+  const n=nextOpen(i);setActive(n);
+}
+function explain(b,review){
+  const fb=$("cFb");const v=b.v;const ok=b.ok;
+  let head=ok?`${["答對了！","很好！","正確！","沒錯！","太棒了！"][Math.floor(Math.random()*5)]}${review?"":`<span class="plus">+${b.gain}</span>`}`:`${review?"":"差一點！"}你填的是「${esc(b.given||"")}」，正確答案是「${esc(b.ans)}」`;
+  if(review)head=`第 ${blanks.indexOf(b)+1} 格：${esc(b.ans)} ${ok?"✅":"❌"}`;
+  fb.className="fb "+(ok?"ok":"bad");
+  fb.innerHTML=`<strong>${head}</strong><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(v.w)}</b> <span class="muted">${v.pos}</span> ${esc(v.zh)}${b.ans.toLowerCase()!==v.w.toLowerCase()&&!v.w.includes("…")?`<span class="muted">（課文用 ${esc(b.ans)}）</span>`:""}</div><button class="say" id="cSay">🔊</button></div><div style="margin-top:6px">📖 ${esc(v.why||"")}</div>${v.ex?`<div class="bex" style="margin-top:6px">💡 ${esc(v.ex)}</div>`:""}<div style="margin-top:6px"><span class="loc">📍 ${loc(v)}</span></div>`;
+  $("cSay").onclick=()=>speak(b.ans);
+}
+$("cNext").onclick=()=>{sfx.click();goNext();};
+function updC(){$("cFill").textContent=`${blanks.filter(b=>b.done).length}/${blanks.length}`;}
+$("cReset").onclick=()=>{sfx.click();cOnly=null;renderMap();scrollTo(0,0);};
+function finishC(){
+  cFinished=true;clearInterval(cT);cT=null;const secs=cStart?Math.floor((Date.now()-cStart)/1000):0;
+  const ok=blanks.filter(b=>b.ok).length,n=blanks.length,pct=ok/n,st=pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
+  $("sheet").classList.add("hidden");$("cPad").classList.add("hidden");
+  blanks.forEach(b=>{const m=document.createElement("span");m.className="mean";m.textContent=b.v.zh;if(cm==="easy")b.el.appendChild(m);});
+  const wrong=blanks.filter(b=>!b.ok);const d=$("cDone");d.classList.remove("hidden");
+  d.innerHTML=`<span class="loc">課文填空完成 🎉</span><h2 style="margin:8px 0 0">${esc($("name").value.trim()||"你")}的成績</h2><div class="stars" id="cStars"><i>★</i><i>★</i><i>★</i></div><p class="score">${cPts} 分</p>
+  <div class="stats"><div class="stat"><div>答對格數</div><b>${ok} / ${n}</b></div><div class="stat"><div>總時間</div><b>${fmt(secs)}</b></div><div class="stat"><div>最高連擊</div><b>${cBest} 🔥</b></div><div class="stat"><div>範圍／模式</div><b>U${cu} ${cp<0?"全文":"第 "+(PARTS[cu][cp][0]+1)+"–"+PARTS[cu][cp][1]+" 段"}／${cm==="easy"?"基礎":"進階"}${cOnly?"・錯題":""}</b></div></div>
+  <p class="muted">完成時間：${new Date().toLocaleString("zh-TW",{hour12:false})}　｜　點課文裡的字可以再看解析、聽發音</p>
+  <div class="row">${cp>=0&&cp<PARTS[cu].length-1?'<button class="btn" id="cNextPart">下一部分 →</button>':""}<button class="btn ghost" id="cAgain">這部分重新挑戰</button>${wrong.length?'<button class="btn warm" id="cWrong">只練錯的空格</button>':""}<button class="btn ghost" id="cToCards">去單字卡複習</button></div>
+  <div class="review">${wrong.length?"<b>錯題檢討</b>":""}${wrong.map(b=>`<div class="ri"><div><b>${esc(b.v.w)}</b> ${esc(b.v.zh)} <span class="muted">${loc(b.v)}</span></div><div class="you">你的答案：${esc(b.given||"")}</div><div class="ans">正確答案：${esc(b.ans)}</div><div class="muted">📖 ${esc(b.v.why||"")}</div></div>`).join("")}</div>`;
+  [...$("cStars").children].forEach((s,k)=>setTimeout(()=>{if(k<st){s.classList.add("on");tone(880+k*220,.15,"triangle",.15);}},500+k*350));
+  $("cAgain").onclick=()=>{sfx.click();cOnly=null;renderMap();scrollTo(0,0);};
+  if($("cNextPart"))$("cNextPart").onclick=()=>{sfx.click();cp++;cOnly=null;renderMap();scrollTo(0,0);};
+  if(wrong.length)$("cWrong").onclick=()=>{sfx.click();cOnly=new Set(wrong.map(b=>b.tn));renderMap();scrollTo(0,0);};
+  $("cToCards").onclick=()=>{weakOnly=weak.size>0;$("weakOnly").classList.toggle("on",weakOnly);unit=cu;document.querySelectorAll(".chip[data-u]").forEach(x=>x.classList.toggle("on",x.dataset.u===cu));go("cards");};
+  sfx.win();if(pct>=.7){confetti(160);setTimeout(()=>confetti(120,cv.width*.25,cv.height*.3),400);setTimeout(()=>confetti(120,cv.width*.75,cv.height*.3),800);}
+  d.scrollIntoView({behavior:"smooth"});
+}
+$("mute2").onclick=()=>{muted=!muted;$("mute2").textContent=$("mute").textContent=muted?"🔇":"🔊";};
+/* ---------- game ---------- */
+let limit=20,qs=[],qi=0,correct=0,pts=0,combo=0,best=0,answered=false,usedHint=false,wrongs=[],tStart=0,totalT=null,qT=null,qStart=0,qLim=0,qLeft=0,lastTick=0,cur=null;
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("on"));b.classList.add("on");limit=+b.dataset.t;sfx.click();});
+function pickD(v,n,pred){let c=shuffle(V.filter(x=>x!==v&&pred(x)));if(c.length<n)c=c.concat(shuffle(V.filter(x=>x!==v&&!c.includes(x))));return c.slice(0,n);}
+function makeQ(v){
+  const types=["cloze","cloze","cloze","zh2en","zh2en","en2zh","en2zh","spell","spell","loc"];
+  let t=types[Math.floor(Math.random()*types.length)];
+  if(t==="spell"&&v.w.includes("…"))t="cloze";
+  if(t==="cloze"){const d=pickD(v,3,x=>!!x.ph===!!v.ph&&(v.ph||x.pos[0]===v.pos[0])&&inS(x)!==inS(v));return{t,v,label:"課文填空",prompt:`選出適合填入空格的字：<div class="bs" style="font-weight:400">${blank(v.s)}</div><span class="loc">📍 ${loc(v)}</span>`,opts:shuffle([inS(v),...d.map(inS)].map(x=>x.toLowerCase())),ans:inS(v).toLowerCase(),hint:`中文意思：${v.zh}`};}
+  if(t==="zh2en"){const d=pickD(v,3,x=>!!x.ph===!!v.ph&&x.zh!==v.zh);return{t,v,label:"看中文選英文",prompt:`<span class="big">${esc(v.zh)}</span> <span class="muted">${v.pos}</span>`,opts:shuffle([v.w,...d.map(x=>x.w)]),ans:v.w,hint:`第一個字母是「${v.w[0]}」`};}
+  if(t==="en2zh"){const d=pickD(v,3,x=>!!x.ph===!!v.ph&&x.zh!==v.zh);return{t,v,label:"看英文選中文",prompt:`<span class="big">${esc(v.w)}</span> <span class="muted">${v.pos}</span>`,opts:shuffle([v.zh,...d.map(x=>x.zh)]),ans:v.zh,hint:`課文：${plain(v.s)}`,say:v.w};}
+  if(t==="spell"){return{t,v,label:"拼字",prompt:`拼出這個字（原形）：<span class="big">${esc(v.zh)}</span> <span class="muted">${v.pos}</span><div class="bs" style="font-weight:400">${blank(v.s)}</div>`,ans:v.w,hint:`${v.w[0]} ${v.w.slice(1).replace(/[a-z]/gi,"_ ")}（共 ${v.w.replace(/ /g,"").length} 個字母）`};}
+  const key=x=>`U${x.u} 第 ${x.pa} 段`;const all=[...new Set(V.map(key))].filter(k=>k!==key(v));
+  return{t:"loc",v,label:"課文位置",prompt:`<span class="big">${esc(v.w)}</span>（${esc(v.zh)}）出現在課文的哪一段？`,opts:shuffle([key(v),...shuffle(all).slice(0,3)]),ans:key(v),hint:`課文：${plain(v.s)}`};
+}
+function startGame(){
+  ac();sfx.start();let pool=list();const base=shuffle(pool);qs=[];while(qs.length<20)qs=qs.concat(shuffle(base));qs=qs.slice(0,20).map(makeQ);
+  qi=0;correct=0;pts=0;combo=0;best=0;wrongs=[];
+  $("gStart").classList.add("hidden");$("gResult").classList.add("hidden");$("gPlay").classList.remove("hidden");
+  $("pts").textContent=0;$("combo").textContent=0;$("tbarWrap").style.display=limit?"":"none";
+  tStart=Date.now();clearInterval(totalT);totalT=setInterval(()=>$("total").textContent=fmt(Math.floor((Date.now()-tStart)/1000)),500);$("total").textContent="00:00";
+  showQ();scrollTo(0,0);
+}
+function showQ(){
+  cur=qs[qi];answered=false;usedHint=false;
+  const card=$("qCard");card.style.animation="none";void card.offsetWidth;card.style.animation="";
+  $("bar").style.width=(qi/qs.length*100)+"%";$("qCount").textContent=`第 ${qi+1} / ${qs.length} 題`;
+  $("qType").textContent=cur.label;$("qPrompt").innerHTML=cur.prompt;
+  const body=$("qBody");body.innerHTML="";
+  if(cur.say){const s=document.createElement("button");s.className="say";s.textContent="🔊";s.style.marginBottom="10px";s.onclick=()=>speak(cur.say);body.appendChild(s);}
+  if(cur.t==="spell"){body.insertAdjacentHTML("beforeend",`<div class="spell"><input id="sp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文…"><button class="btn" id="spGo">送出</button></div>`);
+    $("spGo").onclick=()=>checkSpell();$("sp").onkeydown=e=>{if(e.key==="Enter")checkSpell();};setTimeout(()=>$("sp")&&$("sp").focus(),100);}
+  else{const o=document.createElement("div");o.className="opts";cur.opts.forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<b>${"ABCD"[k]}</b>`;b.appendChild(document.createTextNode(t));b.onclick=()=>answer(t===cur.ans,b,t);o.appendChild(b);});body.appendChild(o);}
+  $("hint").style.display="none";$("hint").textContent="💡 "+cur.hint;$("hintBtn").disabled=false;
+  $("fb").className="fb";$("fb").innerHTML="";$("nextQ").disabled=true;$("nextQ").textContent=qi===qs.length-1?"看成績 🏁":"下一題 →";
+  clearInterval(qT);lastTick=0;$("tleft").textContent="";
+  if(limit){qLim=cur.t==="spell"?30:limit;qStart=Date.now();qLeft=qLim;updT();qT=setInterval(()=>{qLeft=Math.max(0,qLim-(Date.now()-qStart)/1000);updT();const s=Math.ceil(qLeft);if(s<=5&&s>0&&s!==lastTick){lastTick=s;sfx.tick();}if(qLeft<=0){clearInterval(qT);answer(false,null,null,true);}},100);}
+}
+function updT(){const p=qLeft/qLim*100;$("tfill").style.width=p+"%";$("tfill").style.background=p>50?"var(--ok)":p>20?"var(--gold)":"var(--bad)";$("tleft").textContent=Math.ceil(qLeft)+" 秒";}
+function checkSpell(){if(answered)return;const inp=$("sp");const val=inp.value;if(!val.trim()){shake(inp);return;}const ok=norm(val)===norm(cur.ans);inp.classList.add(ok?"ok":"bad");inp.disabled=true;$("spGo").disabled=true;answer(ok,inp,val);}
+function answer(ok,el,given,timeout){
+  if(answered)return;answered=true;clearInterval(qT);const v=cur.v;
+  if(cur.t!=="spell"){[...document.querySelectorAll(".opt")].forEach(b=>{b.disabled=true;if(b.textContent.slice(1)===cur.ans)b.classList.add("ok");});}
+  else if(timeout){$("sp").disabled=true;$("spGo").disabled=true;$("sp").classList.add("bad");}
+  const fb=$("fb");
+  if(ok){correct++;combo++;best=Math.max(best,combo);let sp=limit?Math.round(50*qLeft/qLim):0;if(usedHint)sp=Math.round(sp/2);const cb=combo>=3?Math.min(combo,6)*10:0;const g=100+sp+cb;pts+=g;
+    fb.className="fb ok";fb.innerHTML=`<strong>${["答對了！","很好！","正確！","沒錯！","太棒了！"][Math.floor(Math.random()*5)]}<span class="plus">+${g}</span></strong>`;
+    if(el){const r=el.getBoundingClientRect();confetti(combo>=3?60:28,r.left+r.width/2,r.top+r.height/2);}
+    if(combo>=3){sfx.combo();flash(`🔥 ${combo} 連擊！`);}else sfx.ok();
+    if(weak.has(v.w)&&combo>=1){}
+  }else{combo=0;if(el&&cur.t!=="spell")el.classList.add("bad");sfx[timeout?"timeup":"bad"]();shake($("qCard"));weak.add(v.w);saveWeak();
+    wrongs.push({v,label:cur.label,given:timeout?"（時間到）":given,ans:cur.ans});
+    fb.className="fb bad";fb.innerHTML=`<strong>${timeout?"⏰ 時間到！":"差一點！"} 正確答案：${esc(cur.ans)}</strong>`;}
+  fb.insertAdjacentHTML("beforeend",`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:4px"><div><b>${esc(v.w)}</b> <span class="muted">${v.pos}</span> ${esc(v.zh)}<br><span class="loc">📍 ${loc(v)}</span></div><button class="say" id="fbSay">🔊</button></div><div class="bs" style="margin:8px 0 0">${hl(v.s)}</div>`);
+  $("fbSay").onclick=()=>speak(plain(v.s));
+  $("pts").textContent=pts;$("combo").textContent=combo;$("nextQ").disabled=false;$("hintBtn").disabled=true;
+}
+$("hintBtn").onclick=()=>{if(answered)return;usedHint=true;sfx.click();$("hint").style.display="block";$("hintBtn").disabled=true;};
+$("nextQ").onclick=()=>{if(!answered)return;sfx.click();qi++;if(qi<qs.length){showQ();scrollTo(0,0);}else finishGame();};
+function finishGame(){
+  clearInterval(totalT);clearInterval(qT);const secs=Math.floor((Date.now()-tStart)/1000);
+  $("gPlay").classList.add("hidden");$("gResult").classList.remove("hidden");scrollTo(0,0);
+  const nm=$("name").value.trim();$("rname").textContent=nm?nm+" 的成績":"你的成績";
+  const pct=correct/qs.length,st=pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
+  [...$("stars").children].forEach((s,k)=>{s.classList.remove("on");setTimeout(()=>{if(k<st){s.classList.add("on");tone(880+k*220,.15,"triangle",.15);}},500+k*350);});
+  let n=0;const iv=setInterval(()=>{n=Math.min(pts,n+Math.max(1,Math.ceil(pts/40)));$("score").textContent=n+" 分";if(n>=pts)clearInterval(iv);},30);
+  $("sCorrect").textContent=`${correct} / ${qs.length}`;$("sTime").textContent=fmt(secs);$("sCombo").textContent=best+" 🔥";
+  $("sMode").textContent=(unit==="all"?"U3＋U4":"U"+unit)+(weakOnly?"・不熟字":"")+"／"+(limit?"挑戰":"練習");
+  $("rmsg").textContent=pct===1?"全部答對，單字大師！":pct>=.8?"表現很好！錯的字已經加進「還不熟」了。":pct>=.6?"有進步空間，先用單字卡複習還不熟的字再挑戰！":"建議先用單字卡和課文位置把字看熟，再回來挑戰！";
+  const d=new Date();$("rdate").textContent=`完成時間：${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  const rv=$("review");rv.innerHTML=wrongs.length?"<b>錯題檢討</b>":"";
+  wrongs.forEach(w=>{const e=document.createElement("div");e.className="ri";e.innerHTML=`<div><b></b> <span class="muted"></span></div><div class="you"></div><div class="ans"></div><div class="bs" style="margin:6px 0 0"></div>`;
+    e.children[0].children[0].textContent=w.v.w+" "+w.v.zh;e.children[0].children[1].textContent="【"+w.label+"】"+loc(w.v);e.children[1].textContent="你的答案："+(w.given||"");e.children[2].textContent="正確答案："+w.ans;e.children[3].innerHTML=hl(w.v.s);rv.appendChild(e);});
+  sfx.win();if(pct>=.7){confetti(150);setTimeout(()=>confetti(120,cv.width*.25,cv.height*.3),400);setTimeout(()=>confetti(120,cv.width*.75,cv.height*.3),800);}
+}
+$("go").onclick=startGame;
+$("retry").onclick=startGame;
+$("toCards").onclick=()=>{weakOnly=weak.size>0;$("weakOnly").classList.toggle("on",weakOnly);$("gResult").classList.add("hidden");$("gStart").classList.remove("hidden");go("cards");};
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=$("mute2").textContent=muted?"🔇":"🔊";};
+document.querySelectorAll("#tabs .tab").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.v==="game"){$("gPlay").classList.contains("hidden")&&$("gResult").classList.contains("hidden")&&$("gStart").classList.remove("hidden");}}));
+refresh();
+</script></body></html>

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "U3",
+      "file": "U3.json",
+      "title": "Unit 3 The Museum of “Failure”",
+      "published": true
+    },
+    {
+      "id": "U4",
+      "file": "U4.json",
+      "title": "Unit 4 I Had a ‘Stick’ in My Nose",
+      "published": true
+    }
+  ]
+}

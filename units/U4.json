@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "id": "U4",
+  "book": "【請填入課本名稱／冊次】",
+  "unit": 4,
+  "title": "I Had a ‘Stick’ in My Nose",
+  "pages": "p.80–109",
+  "grammar": [
+    {
+      "id": "U4-G1",
+      "title": "wh- + to V（間接問句簡化）",
+      "pattern": "wh- + S + Aux + V → wh- + to V",
+      "rule": [
+        "子句含「應該／可以」(should, can, could…) 且主詞與主要子句相同時，可簡化為 wh- + to V",
+        "步驟：找出相同主詞和助動詞 → 刪掉 → V 改成 to V",
+        "主詞不同或沒有「應該／可以」的意思時不能簡化"
+      ],
+      "examples": [
+        "Emma does not know where she can sit. → Emma does not know where to sit."
+      ],
+      "textbookPages": "p.92–95"
+    },
+    {
+      "id": "U4-G2",
+      "title": "Some…. Others…. (Still others….)",
+      "pattern": "Some (+ 複數N)…. Others / Other + 複數N…. (Still others / Still other + 複數N….)",
+      "rule": [
+        "指「任意的兩組或三組」（很多之中）：有些……有些……還有一些……",
+        "複數；Others 單獨使用，接名詞時用 Other + 複數名詞",
+        "對比 One… Another… The other…（限定三者、單數）"
+      ],
+      "examples": [
+        "There are many people in the park. Some are using smartphones. Others are sitting on benches. Still others are jogging."
+      ],
+      "textbookPages": "p.96–97"
+    }
+  ],
+  "grammarQuestions": [
+    {
+      "id": "U4-G-01",
+      "points": [
+        "U4-G2"
+      ],
+      "prompt": "There are many students in the classroom. Some are reading. ______ are sleeping.",
+      "options": [
+        "Another",
+        "The other",
+        "Others",
+        "Other"
+      ],
+      "answer": 2,
+      "hint": "「很多」學生，而且動詞是 are。",
+      "explanation": "從很多人裡任意分組時用 Some… Others…（複數）。Other 後面要接名詞才能用。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-02",
+      "points": [
+        "U4-G2"
+      ],
+      "prompt": "Many people like sports. Some like basketball. Others like baseball. ______ like swimming.",
+      "options": [
+        "The other",
+        "Still others",
+        "Another",
+        "Still other"
+      ],
+      "answer": 1,
+      "hint": "第三組要用哪個詞？",
+      "explanation": "第三組用 Still others。Still other 後面必須接複數名詞，例如 Still other people。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-03",
+      "points": [
+        "U4-G2"
+      ],
+      "prompt": "There are many T-shirts in the store. Some T-shirts are yellow. ______ T-shirts are orange.",
+      "options": [
+        "Others",
+        "Other",
+        "Another",
+        "The other"
+      ],
+      "answer": 1,
+      "hint": "空格後面已經有名詞 T-shirts。",
+      "explanation": "後面有複數名詞時用 Other + 複數名詞，不能寫成 Others T-shirts。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-04",
+      "points": [
+        "U4-G2"
+      ],
+      "prompt": "Many visitors came to the museum. Some came from Japan. ______ came from Korea. Still others came from India.",
+      "options": [
+        "Another",
+        "Others",
+        "The other",
+        "One"
+      ],
+      "answer": 1,
+      "hint": "很多遊客，分成三組。",
+      "explanation": "Some → Others → Still others，用來表示很多人裡的三組。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-05",
+      "points": [
+        "U3-G1",
+        "U4-G2"
+      ],
+      "prompt": "下列哪一句是正確的？",
+      "options": [
+        "There are three dogs. One is white. Others are black.",
+        "There are many dogs. Some are white. Others are black.",
+        "There are many dogs. One are white. Another are black.",
+        "There are three dogs. Some is white. Another is black."
+      ],
+      "answer": 1,
+      "hint": "比對「數量」和「單複數」。",
+      "explanation": "很多隻狗用 Some… Others…（複數）；如果是三隻狗，要用 One… Another… The other…（單數）。",
+      "difficulty": 2
+    },
+    {
+      "id": "U4-G-06",
+      "points": [
+        "U3-G1",
+        "U4-G2"
+      ],
+      "prompt": "Jerry put three things in his backpack. ______ is a book. ______ is a wallet. ______ is a pen.",
+      "options": [
+        "Some / Others / Still others",
+        "One / The other / Another",
+        "One / Another / The other",
+        "Some / Another / The other"
+      ],
+      "answer": 2,
+      "hint": "三樣東西，而且都搭配 is。",
+      "explanation": "限定三樣東西、搭配 is → One / Another / The other。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-07",
+      "points": [
+        "U4-G1"
+      ],
+      "prompt": "Carol is wondering when she should finish the work. = Carol is wondering when ______ the work.",
+      "options": [
+        "finish",
+        "to finish",
+        "finishing",
+        "she to finish"
+      ],
+      "answer": 1,
+      "hint": "刪掉主詞 she 和 should，把 V 改成 to V。",
+      "explanation": "子句有「應該」的意思，而且主詞相同，就可以簡化成 when to finish。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-08",
+      "points": [
+        "U4-G1"
+      ],
+      "prompt": "The man asked the clerk where he could find the T-shirt. = The man asked the clerk where ______ the T-shirt.",
+      "options": [
+        "he to find",
+        "find",
+        "to find",
+        "finding"
+      ],
+      "answer": 2,
+      "hint": "could 表示「可以」。",
+      "explanation": "刪掉 he could，把 find 改成 to find：where to find the T-shirt。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-09",
+      "points": [
+        "U4-G1"
+      ],
+      "prompt": "Keith has decided what he will eat in Chiayi. = Keith has decided what ______ in Chiayi.",
+      "options": [
+        "to eat",
+        "eat",
+        "eating",
+        "he eat"
+      ],
+      "answer": 0,
+      "hint": "wh- + to V",
+      "explanation": "簡化後是 what to eat，「要吃什麼」。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-10",
+      "points": [
+        "U4-G1"
+      ],
+      "prompt": "下列哪一句「不能」簡化成 wh- + to V？",
+      "options": [
+        "I don't know where I can sit.",
+        "She wonders how she should cook the fish.",
+        "I don't know where he lives.",
+        "We are thinking what we should buy."
+      ],
+      "answer": 2,
+      "hint": "簡化要有兩個條件：主詞相同，而且有「應該／可以」的意思。",
+      "explanation": "where he lives 的主詞（he）和主要子句的主詞（I）不同，也沒有「應該／可以」的意思，所以不能簡化。",
+      "difficulty": 2
+    },
+    {
+      "id": "U4-G-11",
+      "points": [
+        "U4-G1"
+      ],
+      "prompt": "I just bought a new camera, but I don't know how ______ it.",
+      "options": [
+        "use",
+        "using",
+        "I use",
+        "to use"
+      ],
+      "answer": 3,
+      "hint": "how + to V",
+      "explanation": "how to use it，「怎麼使用」。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-12",
+      "points": [
+        "U4-G1"
+      ],
+      "prompt": "Emma does not know where she can sit. 正確的簡化是：",
+      "options": [
+        "Emma does not know where sit.",
+        "Emma does not know where she to sit.",
+        "Emma does not know where to sit.",
+        "Emma does not know to where sit."
+      ],
+      "answer": 2,
+      "hint": "三個步驟：找出相同的主詞和助動詞 → 刪掉 → 把 V 改成 to V。",
+      "explanation": "刪掉 she can，把 sit 改成 to sit：where to sit。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-13",
+      "points": [
+        "U4-G1"
+      ],
+      "prompt": "Excuse me. Could you tell me ______ the train station?",
+      "options": [
+        "how get to",
+        "how can I get to",
+        "how to get to",
+        "how to getting to"
+      ],
+      "answer": 2,
+      "hint": "wh- + to V，to 後面接原形動詞。",
+      "explanation": "how to get to the train station，「怎麼去火車站」。",
+      "difficulty": 1
+    },
+    {
+      "id": "U4-G-14",
+      "points": [
+        "U4-G2"
+      ],
+      "prompt": "中翻英：公園裡有很多人。有些在慢跑，有些在遛狗。",
+      "options": [
+        "There are many people in the park. One is jogging. The other is walking a dog.",
+        "There are many people in the park. Some are jogging. Others are walking their dogs.",
+        "There are many people in the park. Some are jogging. Other are walking their dogs.",
+        "There are many people in the park. Some is jogging. Others is walking their dogs."
+      ],
+      "answer": 1,
+      "hint": "「很多人」→ 複數分組。",
+      "explanation": "很多人裡的兩組用 Some… Others…，動詞用 are。Other 單獨使用時要加 s。",
+      "difficulty": 3
+    },
+    {
+      "id": "U4-G-15",
+      "points": [
+        "U4-G1"
+      ],
+      "prompt": "中翻英：我不確定該穿什麼。",
+      "options": [
+        "I'm not sure what wear.",
+        "I'm not sure what should I wear.",
+        "I'm not sure what wearing.",
+        "I'm not sure what to wear."
+      ],
+      "answer": 3,
+      "hint": "「該」→ should → 可以簡化。",
+      "explanation": "what I should wear 可以簡化成 what to wear。B 倒裝了，所以是錯的。",
+      "difficulty": 3
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "U4-V-breathe",
+      "word": "breathe",
+      "type": "word",
+      "pos": "vi.",
+      "zh": "呼吸",
+      "form": "breathe",
+      "sentence": "Hooray! I can finally [breathe]!",
+      "location": {
+        "page": 82,
+        "paragraph": 1,
+        "line": "1"
+      },
+      "why": "can 後面接原形動詞，意思是「呼吸」。注意 breathe 是動詞，breath 是名詞。",
+      "tip": "名詞 breath"
+    },
+    {
+      "id": "U4-V-swallow",
+      "word": "swallow",
+      "type": "word",
+      "pos": "vt.",
+      "zh": "吞",
+      "form": "swallowed",
+      "sentence": "I [swallowed] a long and hard stick by accident.",
+      "location": {
+        "page": 82,
+        "paragraph": 1,
+        "line": "2"
+      },
+      "why": "發生在過去（A week ago），所以用過去式 swallowed。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-painful",
+      "word": "painful",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "疼痛的",
+      "form": "painful",
+      "sentence": "This stick went directly into my nose, and it was [painful].",
+      "location": {
+        "page": 82,
+        "paragraph": 1,
+        "line": "5"
+      },
+      "why": "it was 後面接形容詞，意思是「疼痛的」。",
+      "tip": "pain + -ful"
+    },
+    {
+      "id": "U4-V-annoying",
+      "word": "annoying",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "惱人的",
+      "form": "annoying",
+      "sentence": "Seven days passed, and that [annoying] thing was still there.",
+      "location": {
+        "page": 82,
+        "paragraph": 2,
+        "line": "7"
+      },
+      "why": "形容「事物」令人心煩用 annoying；「人」感到心煩才用 annoyed。",
+      "tip": "annoying（令人煩的）vs. annoyed（感到煩的）"
+    },
+    {
+      "id": "U4-V-disaster",
+      "word": "disaster",
+      "type": "word",
+      "pos": "n.",
+      "zh": "災難",
+      "form": "disaster",
+      "sentence": "My life was a [disaster].",
+      "location": {
+        "page": 82,
+        "paragraph": 2,
+        "line": "8"
+      },
+      "why": "a ___：冠詞後面接名詞，海龜的生活是一場「災難」。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-survive",
+      "word": "survive",
+      "type": "word",
+      "pos": "vi.",
+      "zh": "活下來，倖存",
+      "form": "survive",
+      "sentence": "...and I knew I would [survive]!",
+      "location": {
+        "page": 82,
+        "paragraph": 2,
+        "line": "10"
+      },
+      "why": "would 後面接原形動詞，意思是「活下來」。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-creature",
+      "word": "creature",
+      "type": "word",
+      "pos": "n.",
+      "zh": "生物",
+      "form": "creatures",
+      "sentence": "...and harm ocean [creatures] as well as the environment.",
+      "location": {
+        "page": 83,
+        "paragraph": 3,
+        "line": "16"
+      },
+      "why": "harm ocean ___：傷害海洋「生物」，泛指很多種，所以用複數。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-environment",
+      "word": "environment",
+      "type": "word",
+      "pos": "n.",
+      "zh": "自然環境",
+      "form": "environment",
+      "sentence": "...and harm ocean creatures as well as the [environment].",
+      "location": {
+        "page": 83,
+        "paragraph": 3,
+        "line": "16"
+      },
+      "why": "the environment 指「自然環境」，和 ocean creatures 並列。",
+      "tip": "the environment"
+    },
+    {
+      "id": "U4-V-pollute",
+      "word": "pollute",
+      "type": "word",
+      "pos": "vt.",
+      "zh": "汙染",
+      "form": "polluted",
+      "sentence": "Today, plastic trash has seriously [polluted] the environment.",
+      "location": {
+        "page": 83,
+        "paragraph": 4,
+        "line": "18"
+      },
+      "why": "has seriously ___：現在完成式 has + p.p.，所以用 polluted。",
+      "tip": "名詞 pollution"
+    },
+    {
+      "id": "U4-V-float",
+      "word": "float",
+      "type": "word",
+      "pos": "vi.",
+      "zh": "漂浮",
+      "form": "floats",
+      "sentence": "In the oceans, plastic waste [floats] everywhere.",
+      "location": {
+        "page": 83,
+        "paragraph": 4,
+        "line": "19"
+      },
+      "why": "主詞 plastic waste 不可數，視為單數，現在式加 s；意思是「漂浮」。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-incident",
+      "word": "incident",
+      "type": "word",
+      "pos": "n.",
+      "zh": "事件",
+      "form": "Incidents",
+      "sentence": "[Incidents] like these are becoming more and more common.",
+      "location": {
+        "page": 83,
+        "paragraph": 4,
+        "line": "21"
+      },
+      "why": "___ like these are…：動詞是 are，主詞要用複數，意思是「事件」。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-urgent",
+      "word": "urgent",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "急迫的",
+      "form": "urgent",
+      "sentence": "Therefore, there is an [urgent] need to reduce our use of plastic products.",
+      "location": {
+        "page": 83,
+        "paragraph": 4,
+        "line": "22"
+      },
+      "why": "an ___ need：名詞前面接形容詞，「急迫的」需求；用 an 是因為 urgent 以母音開頭。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-reduce",
+      "word": "reduce",
+      "type": "word",
+      "pos": "vt.",
+      "zh": "減少",
+      "form": "reduce",
+      "sentence": "There is an urgent need to [reduce] our use of plastic products.",
+      "location": {
+        "page": 83,
+        "paragraph": 4,
+        "line": "22"
+      },
+      "why": "need to + 原形動詞，「減少」塑膠的使用量。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-effort",
+      "word": "effort",
+      "type": "word",
+      "pos": "n.",
+      "zh": "努力",
+      "form": "efforts",
+      "sentence": "People are making [efforts] to deal with this crisis.",
+      "location": {
+        "page": 84,
+        "paragraph": 5,
+        "line": "25"
+      },
+      "why": "make efforts to + V「努力做…」。",
+      "tip": "make efforts to + V"
+    },
+    {
+      "id": "U4-V-crisis",
+      "word": "crisis",
+      "type": "word",
+      "pos": "n.",
+      "zh": "危機",
+      "form": "crisis",
+      "sentence": "People are making efforts to deal with this [crisis].",
+      "location": {
+        "page": 84,
+        "paragraph": 5,
+        "line": "25"
+      },
+      "why": "this ___：this 後面接單數名詞，意思是「危機」，複數是 crises。",
+      "tip": "複數 crises"
+    },
+    {
+      "id": "U4-V-meanwhile",
+      "word": "meanwhile",
+      "type": "word",
+      "pos": "adv.",
+      "zh": "同時",
+      "form": "Meanwhile",
+      "sentence": "[Meanwhile] in London, plastic straws were banned at Wimbledon.",
+      "location": {
+        "page": 84,
+        "paragraph": 5,
+        "line": "28"
+      },
+      "why": "放在句首的副詞，意思是「同時」，把台北和倫敦兩個例子連起來。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-ban",
+      "word": "ban",
+      "type": "word",
+      "pos": "vt.",
+      "zh": "禁止",
+      "form": "banned",
+      "sentence": "Meanwhile in London, plastic straws were [banned] at Wimbledon.",
+      "location": {
+        "page": 84,
+        "paragraph": 5,
+        "line": "28"
+      },
+      "why": "were ___：被動語態 be + p.p.；ban 要重複 n 再加 -ed，變成 banned。",
+      "tip": "ban → banned（重複 n）"
+    },
+    {
+      "id": "U4-V-currently",
+      "word": "currently",
+      "type": "word",
+      "pos": "adv.",
+      "zh": "目前",
+      "form": "currently",
+      "sentence": "Many people are [currently] making changes to save the environment.",
+      "location": {
+        "page": 84,
+        "paragraph": 6,
+        "line": "29"
+      },
+      "why": "are ___ making：放在進行式中間的副詞，意思是「目前」。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-wonder",
+      "word": "wonder",
+      "type": "word",
+      "pos": "vt.",
+      "zh": "想知道",
+      "form": "wondering",
+      "sentence": "You may be [wondering] how to cut down on your daily plastic waste.",
+      "location": {
+        "page": 84,
+        "paragraph": 6,
+        "line": "33"
+      },
+      "why": "may be ___：be + V-ing 的進行式；wonder + how to V 是 U4 的文法。",
+      "tip": "wonder + wh- + to V（U4 文法）"
+    },
+    {
+      "id": "U4-V-by-accident",
+      "word": "by accident",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "意外地",
+      "form": "by accident",
+      "sentence": "I swallowed a long and hard stick [by accident].",
+      "location": {
+        "page": 82,
+        "paragraph": 1,
+        "line": "2"
+      },
+      "why": "「意外地」吞下，用來修飾 swallowed。",
+      "tip": ""
+    },
+    {
+      "id": "U4-V-throw-up",
+      "word": "throw up",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "吐",
+      "form": "throw it up",
+      "sentence": "I tried to [throw it up] but failed.",
+      "location": {
+        "page": 82,
+        "paragraph": 1,
+        "line": "3"
+      },
+      "why": "throw up 是「吐出來」；受詞是代名詞 it 時，要放在中間：throw it up。",
+      "tip": "代名詞要放中間：throw it up"
+    },
+    {
+      "id": "U4-V-break-down",
+      "word": "break down",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "分解",
+      "form": "broken down",
+      "sentence": "Because plastic products cannot be [broken down] easily...",
+      "location": {
+        "page": 83,
+        "paragraph": 3,
+        "line": "15"
+      },
+      "why": "cannot be ___：被動語態 be + p.p.，break 的 p.p. 是 broken。",
+      "tip": "break-broke-broken"
+    },
+    {
+      "id": "U4-V-cut-down-on",
+      "word": "cut down on",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "減少",
+      "form": "cut down on",
+      "sentence": "You may be wondering how to [cut down on] your daily plastic waste.",
+      "location": {
+        "page": 84,
+        "paragraph": 6,
+        "line": "33"
+      },
+      "why": "how to cut down on + N：「減少」…的量。",
+      "tip": ""
+    }
+  ],
+  "reading": {
+    "paragraphs": [
+      "Hooray! I can finally [[breathe]]! A week ago, while I was enjoying a meal among the coral reefs, I [[swallowed]] a long and hard stick [[by accident]]. I didn't know what it was, and it started to poke my throat. I tried to [[throw it up]] but failed. Things got worse and worse, so I began to struggle. Unfortunately, this stick went directly into my nose, and it was [[painful]]. I didn't know what to do, so I began to cry.",
+      "Seven days passed, and that [[annoying]] thing was still there. My life was a [[disaster]]. Luckily, I met an angel today. A human found me and started to help me. As he slowly pulled the stick out of my nose, fresh air rushed into my nostrils, and I knew I would [[survive]]!",
+      "This is an experience from one of our sea turtle friends. The “stick” is actually a plastic drinking straw. Unfortunately, this poor sea turtle did not know that we humans produce millions of straws every day. After we use the straws once, we often just throw them away. Because plastic products cannot be [[broken down]] easily, many of them often end up in rivers and oceans and harm ocean [[creatures]] as well as the [[environment]]. Thus, there is a high chance that sea turtles may get hurt by plastic products.",
+      "Today, plastic trash has seriously [[polluted]] the environment. In the oceans, plastic waste [[floats]] everywhere. Some sea creatures are forced to live among it. Others may mistake it for food and eat it, which causes them to suffer serious injuries or even to die. [[Incidents]] like these are becoming more and more common. Therefore, there is an [[urgent]] need to [[reduce]] our use of plastic products to stop this terrible situation from getting even worse.",
+      "Both in Taiwan and other countries around the world, people are making [[efforts]] to deal with this [[crisis]]. Take the Taipei Marathon for example. In the past, runners in this race could use more than ten thousand plastic cups during the race. However, in 2018, runners were offered reusable water cups for the very first time. [[Meanwhile]] in London, plastic straws were [[banned]] at Wimbledon.",
+      "It is good to know that many people are [[currently]] making changes to save the environment. Some changes may not be so easy to notice. Others may influence our way of life. Still others may be greatly helpful in saving our environment. Big or small, all of them matter and may make a difference. At this point, you may be [[wondering]] how to [[cut down on]] your daily plastic waste. Well, the next time you buy a drink or go shopping, remember to bring a reusable cup, straw, or shopping bag. Thus, you may lead a life creating as little plastic waste as possible and help save our friends in the oceans!"
+    ],
+    "parts": [
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "note": "[[ ]] 內為挖空字，需與 vocabulary.form 完全相同（不分大小寫）；| 表示換行（課本中的框內句）"
+  }
+}

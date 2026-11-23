@@ -1,0 +1,9 @@
+{
+  "name": "english-review",
+  "private": true,
+  "type": "module",
+  "description": "高中英文課堂複習網站（純靜態，不需要安裝任何套件）",
+  "scripts": {
+    "validate": "node scripts/validate-units.mjs"
+  }
+}

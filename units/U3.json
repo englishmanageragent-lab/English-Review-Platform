@@ -1,0 +1,942 @@
+{
+  "schemaVersion": 1,
+  "id": "U3",
+  "book": "【請填入課本名稱／冊次】",
+  "unit": 3,
+  "title": "The Museum of “Failure”",
+  "pages": "p.54–79",
+  "grammar": [
+    {
+      "id": "U3-G1",
+      "title": "One… Another… The other…",
+      "pattern": "One (+ 單數N)…. Another (+ 單數N)…. The other (+ 單數N)….",
+      "rule": [
+        "指「限定的三者」：一個……另一個……最後一個……",
+        "one / another / the other 後面可接單數名詞",
+        "只有兩者時用 one… the other…"
+      ],
+      "examples": [
+        "There are three colors for the T-shirt. One is yellow. Another is orange. The other is blue."
+      ],
+      "textbookPages": "p.66–69"
+    },
+    {
+      "id": "U3-G2",
+      "title": "間接問句 S + V + wh- + S (+ Aux) + V",
+      "pattern": "S + V + wh- + S (+ Aux) + V….",
+      "rule": [
+        "間接問句是 wh- 引導的名詞子句，不倒裝",
+        "常與 wonder、tell、ask、know、be curious about 連用",
+        "Could you tell me… / Would you mind telling me… 表禮貌",
+        "拿掉 do/does/did 後，時態與人稱轉到動詞上",
+        "疑問詞本身是主詞時，語序不變（who broke…）"
+      ],
+      "examples": [
+        "Emma does not know where she can sit.",
+        "Could you tell me where my bag is?"
+      ],
+      "textbookPages": "p.70–71"
+    }
+  ],
+  "grammarQuestions": [
+    {
+      "id": "U3-G-01",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "There are three girls in the room. One is reading. ______ is singing. The other is sleeping.",
+      "options": [
+        "Another",
+        "The other",
+        "Other",
+        "Others"
+      ],
+      "answer": 0,
+      "hint": "這是三個人裡的第二個。",
+      "explanation": "三者依序介紹時，第二個用 Another，最後一個才用 The other。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-02",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "I have three brothers. One is a doctor. Another is a teacher. ______ is a nurse.",
+      "options": [
+        "Another",
+        "The others",
+        "The other",
+        "Other"
+      ],
+      "answer": 2,
+      "hint": "這是最後剩下的那一個。",
+      "explanation": "三者中的最後一個是特定的，所以用 The other。只剩一個人，不能用複數的 The others。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-03",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "Ken has three pets. One is a cat, another is a dog, and ______ is a rabbit.",
+      "options": [
+        "other",
+        "the other",
+        "another",
+        "the another"
+      ],
+      "answer": 1,
+      "hint": "第三隻，也就是最後一隻。",
+      "explanation": "第三隻（最後一隻）寵物用 the other。the another 是錯誤用法，因為 another 前面不能加 the。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-04",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "There are three colors for the T-shirt. One T-shirt is yellow. Another ______ is orange.",
+      "options": [
+        "T-shirts",
+        "the T-shirt",
+        "T-shirt",
+        "T-shirt's"
+      ],
+      "answer": 2,
+      "hint": "another = an + other",
+      "explanation": "another 後面接單數名詞：Another T-shirt is orange.",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-05",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "A product succeeds for three reasons. ______ reason is that it is useful.",
+      "options": [
+        "The other",
+        "Other",
+        "Another",
+        "One"
+      ],
+      "answer": 3,
+      "hint": "這是三個原因裡的第一個。",
+      "explanation": "介紹三個原因中的第一個用 One (reason)，這是課文原句的寫法。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-06",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "There are three primary colors. One is red. ______ is yellow. ______ is blue.",
+      "options": [
+        "The other / Another",
+        "Another / The other",
+        "Another / Another",
+        "Other / The others"
+      ],
+      "answer": 1,
+      "hint": "One → ? → ?",
+      "explanation": "順序固定是 One → Another → The other。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-07",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "I have two cousins. One lives in Taipei, and ______ lives in Tainan.",
+      "options": [
+        "the other",
+        "another",
+        "other",
+        "the another"
+      ],
+      "answer": 0,
+      "hint": "這題是「兩個」，不是三個。",
+      "explanation": "只有兩者時用 one… the other…，第二個就是剩下的最後一個。another 用在三者以上的「另一個」。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-08",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "Mr. Chen has three daughters. One is a nurse. 下列哪一個選項最適合接在後面？",
+      "options": [
+        "Another is a teacher. The other is a writer.",
+        "The other is a teacher. Another is a writer.",
+        "Another are teachers. The others is a writer.",
+        "Other is a teacher. The other is a writer."
+      ],
+      "answer": 0,
+      "hint": "注意順序和單複數。",
+      "explanation": "第二個女兒用 Another is…，第三個用 The other is…，而且兩者都是單數。",
+      "difficulty": 2
+    },
+    {
+      "id": "U3-G-09",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Where is the art museum? → Can you tell me where ______?",
+      "options": [
+        "is the art museum",
+        "the art museum is",
+        "the art museum",
+        "does the art museum"
+      ],
+      "answer": 1,
+      "hint": "間接問句不倒裝。",
+      "explanation": "間接問句的語序是 wh- + S + V，所以是 where the art museum is。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-10",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "What do Lisa's children really want? → Lisa is asking what ______.",
+      "options": [
+        "do her children really want",
+        "her children really wants",
+        "her children really want",
+        "does her children really want"
+      ],
+      "answer": 2,
+      "hint": "拿掉 do，主詞是複數。",
+      "explanation": "把助動詞 do 拿掉，主詞 children 是複數，所以動詞用 want。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-11",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Where could she find a post office? → Julie asked where ______ find a post office.",
+      "options": [
+        "could she",
+        "she could",
+        "did she",
+        "she does"
+      ],
+      "answer": 1,
+      "hint": "助動詞放在主詞的哪一邊？",
+      "explanation": "助動詞要放回主詞後面：where she could find…，這是課本的例句。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-12",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Which country are we going to? → I am thinking which country ______.",
+      "options": [
+        "are we going to",
+        "we going to",
+        "do we go to",
+        "we are going to"
+      ],
+      "answer": 3,
+      "hint": "be 動詞要放回主詞後面。",
+      "explanation": "be 動詞放回主詞後面：which country we are going to。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-13",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Why was Jerry late for school? → Jerry's teacher is curious about why ______ late for school.",
+      "options": [
+        "was Jerry",
+        "Jerry was",
+        "did Jerry",
+        "Jerry did"
+      ],
+      "answer": 1,
+      "hint": "be curious about + 間接問句",
+      "explanation": "be curious about 後面接間接問句，要用直述語序：why Jerry was late。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-14",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Where was Diana's purse? → Do you remember where ______?",
+      "options": [
+        "was Diana's purse",
+        "did Diana's purse",
+        "Diana's purse was",
+        "Diana's purse"
+      ],
+      "answer": 2,
+      "hint": "wh- + S + V",
+      "explanation": "語序是 wh- + S + V：where Diana's purse was。整句是 Do you…? 的問句，所以句尾用問號。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-15",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "下列哪一句是正確的？",
+      "options": [
+        "Could you tell me where is my bag?",
+        "Could you tell me where my bag is it?",
+        "Could you tell me where does my bag?",
+        "Could you tell me where my bag is?"
+      ],
+      "answer": 3,
+      "hint": "找出不倒裝、也沒有多餘字的句子。",
+      "explanation": "Could you tell me + where + S + V，用來禮貌地詢問。",
+      "difficulty": 2
+    },
+    {
+      "id": "U3-G-16",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "How should he organize the event? → Mr. Wu wants to know how ______ the event.",
+      "options": [
+        "should he organize",
+        "he should organize",
+        "does he should organize",
+        "he organizes should"
+      ],
+      "answer": 1,
+      "hint": "S + Aux + V",
+      "explanation": "語序是 S + Aux + V：how he should organize。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-17",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "What does Amy want for her birthday? → I don't know what ______ for her birthday.",
+      "options": [
+        "does Amy want",
+        "Amy want",
+        "Amy wants",
+        "Amy does want"
+      ],
+      "answer": 2,
+      "hint": "does 拿掉以後，第三人稱單數要怎麼辦？",
+      "explanation": "拿掉 does 以後，時態和人稱要轉移到動詞上，所以 want 要變成 wants。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-18",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Would you mind telling me ______?",
+      "options": [
+        "when does the museum open",
+        "when opens the museum",
+        "when the museum opens",
+        "when the museum open"
+      ],
+      "answer": 2,
+      "hint": "不倒裝＋第三人稱單數。",
+      "explanation": "Would you mind telling me + 間接問句。the museum 是第三人稱單數，所以動詞用 opens。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-19",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "There are three exhibits in the museum. I wonder which one ______ the most popular.",
+      "options": [
+        "is",
+        "it is",
+        "does it",
+        "it"
+      ],
+      "answer": 0,
+      "hint": "這裡的疑問詞本身就是主詞。",
+      "explanation": "which one 本身就是主詞，所以後面直接接動詞：which one is the most popular。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-20",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "中翻英：比爾好奇這家機構在哪裡。",
+      "options": [
+        "Bill is curious about where is the organization.",
+        "Bill curious about where the organization is.",
+        "Bill is curious about where the organization is.",
+        "Bill is curious where does the organization is."
+      ],
+      "answer": 2,
+      "hint": "注意 be 動詞和語序。",
+      "explanation": "be curious about 加上不倒裝的間接問句 where the organization is。B 少了 be 動詞 is。",
+      "difficulty": 3
+    },
+    {
+      "id": "U3-G-21",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "There are three boys in the picture. One is tall. Another is short. ______ is thin.",
+      "options": [
+        "The other",
+        "Others",
+        "Another",
+        "Still others"
+      ],
+      "answer": 0,
+      "hint": "限定的「三個」，這是最後一個。",
+      "explanation": "限定三者用 One → Another → The other，最後一個用 The other（單數）。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-22",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "I have three sisters. ______ is May. Another is Mary. The other is Mandy.",
+      "options": [
+        "Some",
+        "Other",
+        "The one",
+        "One"
+      ],
+      "answer": 3,
+      "hint": "限定三者的第一個。",
+      "explanation": "限定三者的第一個用 One（單數，搭配 is）。Some 是複數，要搭配 are。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-23",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Who will I meet this evening? → Can you tell me ______ this evening?",
+      "options": [
+        "who will I meet",
+        "who I will meet",
+        "who do I meet",
+        "who meet I"
+      ],
+      "answer": 1,
+      "hint": "間接問句不倒裝。",
+      "explanation": "間接問句的語序是 wh- + S + Aux + V：who I will meet。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-24",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "What will the museum display? → People are asking what ______.",
+      "options": [
+        "will the museum display",
+        "does the museum display",
+        "the museum will display",
+        "the museum display will"
+      ],
+      "answer": 2,
+      "hint": "助動詞放在主詞後面。",
+      "explanation": "把 will 放回主詞後面：what the museum will display。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-25",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Where does Bill live? → I wonder where ______.",
+      "options": [
+        "does Bill live",
+        "Bill live",
+        "Bill does live",
+        "Bill lives"
+      ],
+      "answer": 3,
+      "hint": "拿掉 does 以後要怎麼辦？",
+      "explanation": "拿掉 does 以後，動詞要跟主詞一致（第三人稱單數），所以用 lives。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-26",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Excuse me. Could you tell me ______?",
+      "options": [
+        "how much does this bag cost",
+        "how much this bag costs",
+        "how much costs this bag",
+        "how much this bag cost"
+      ],
+      "answer": 1,
+      "hint": "有禮貌的問法，後面接不倒裝的子句。",
+      "explanation": "Could you tell me + how much this bag costs，主詞是第三人稱單數，所以 cost 要加 -s。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-27",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Why were they angry? → I don't know why ______.",
+      "options": [
+        "they were angry",
+        "were they angry",
+        "they angry were",
+        "did they angry"
+      ],
+      "answer": 0,
+      "hint": "be 動詞放在主詞後面。",
+      "explanation": "be 動詞放回主詞後面：why they were angry。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-28",
+      "points": [
+        "U3-G2"
+      ],
+      "prompt": "Who broke the window? → Nobody knows who ______ the window.",
+      "options": [
+        "did break",
+        "he broke",
+        "broke",
+        "does break"
+      ],
+      "answer": 2,
+      "hint": "疑問詞 who 本身就是主詞。",
+      "explanation": "who 是主詞，所以語序本來就不需要改：who broke the window。",
+      "difficulty": 1
+    },
+    {
+      "id": "U3-G-29",
+      "points": [
+        "U3-G1"
+      ],
+      "prompt": "【找錯】下列哪一句有文法錯誤？",
+      "options": [
+        "I wonder which one is the best.",
+        "Some students like math. Others like English.",
+        "I have three pens. One is red. Another is blue. The others is green.",
+        "She doesn't know what to say."
+      ],
+      "answer": 2,
+      "hint": "三枝筆，最後剩一枝。",
+      "explanation": "三枝筆中的最後一枝要用單數的 The other，不能用 The others。",
+      "difficulty": 3
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "U3-V-failure",
+      "word": "failure",
+      "type": "word",
+      "pos": "n.",
+      "zh": "失敗",
+      "form": "failures",
+      "sentence": "These products are actually very cool, but they ended up as [failures]...",
+      "location": {
+        "page": 57,
+        "paragraph": 3,
+        "line": "27"
+      },
+      "why": "end up as + 名詞；主詞 these products 是複數，所以用 failures。",
+      "tip": "反義字 success"
+    },
+    {
+      "id": "U3-V-amusing",
+      "word": "amusing",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "有趣的，好玩的",
+      "form": "amusing",
+      "sentence": "The other reason is that it is [amusing].",
+      "location": {
+        "page": 56,
+        "paragraph": 1,
+        "line": "6"
+      },
+      "why": "it is 後面接形容詞，意思是「有趣的」，和 useful 一樣是產品成功的原因。",
+      "tip": "動詞 amuse 逗樂"
+    },
+    {
+      "id": "U3-V-gather",
+      "word": "gather",
+      "type": "word",
+      "pos": "v.",
+      "zh": "收集，聚集",
+      "form": "gathering",
+      "sentence": "Dr. Samuel West was interested in [gathering] some of these failed products in one place.",
+      "location": {
+        "page": 56,
+        "paragraph": 1,
+        "line": "8"
+      },
+      "why": "be interested in + V-ing，所以要用 gathering。",
+      "tip": "be interested in + V-ing"
+    },
+    {
+      "id": "U3-V-organization",
+      "word": "organization",
+      "type": "word",
+      "pos": "n.",
+      "zh": "組織，機構",
+      "form": "organizations",
+      "sentence": "Dr. West wanted to know how [organizations] come up with ideas for new products.",
+      "location": {
+        "page": 56,
+        "paragraph": 2,
+        "line": "11"
+      },
+      "why": "how 後面的子句缺主詞；動詞 come 沒有加 s，所以主詞是複數 organizations。",
+      "tip": "動詞 organize 籌備"
+    },
+    {
+      "id": "U3-V-research",
+      "word": "research",
+      "type": "word",
+      "pos": "n.",
+      "zh": "研究，調查",
+      "form": "research",
+      "sentence": "So he started to do some [research] on this topic.",
+      "location": {
+        "page": 56,
+        "paragraph": 2,
+        "line": "12"
+      },
+      "why": "do research on… 是「做…的研究」；research 不可數，不加 s。",
+      "tip": "do research on 做…的研究（不可數）"
+    },
+    {
+      "id": "U3-V-display",
+      "word": "display",
+      "type": "word",
+      "pos": "v.",
+      "zh": "展示",
+      "form": "displays",
+      "sentence": "...a museum that [displays] objects from failed relationships...",
+      "location": {
+        "page": 57,
+        "paragraph": 2,
+        "line": "14"
+      },
+      "why": "a museum that ___ objects：關係子句的動詞，先行詞 museum 是單數、現在式，所以加 s。",
+      "tip": "on display 展示中"
+    },
+    {
+      "id": "U3-V-insist",
+      "word": "insist",
+      "type": "word",
+      "pos": "vi.",
+      "zh": "堅持",
+      "form": "insisted",
+      "sentence": "Dr. West [insisted] on putting them on display.",
+      "location": {
+        "page": 57,
+        "paragraph": 2,
+        "line": "17"
+      },
+      "why": "insist on + V-ing「堅持要…」；故事用過去式，所以是 insisted。",
+      "tip": "insist on + V-ing"
+    },
+    {
+      "id": "U3-V-goal",
+      "word": "goal",
+      "type": "word",
+      "pos": "n.",
+      "zh": "目的，目標",
+      "form": "goal",
+      "sentence": "For him, the [goal] of the museum was not to laugh at failed products.",
+      "location": {
+        "page": 57,
+        "paragraph": 2,
+        "line": "18"
+      },
+      "why": "the ___ of the museum：冠詞後面接名詞，指博物館的「目的」。",
+      "tip": ""
+    },
+    {
+      "id": "U3-V-particularly",
+      "word": "particularly",
+      "type": "word",
+      "pos": "adv.",
+      "zh": "特別",
+      "form": "particularly",
+      "sentence": "Among them, three products [particularly] attract a lot of attention.",
+      "location": {
+        "page": 57,
+        "paragraph": 3,
+        "line": "21"
+      },
+      "why": "修飾動詞 attract 的副詞，意思是「特別」吸引注意。",
+      "tip": ""
+    },
+    {
+      "id": "U3-V-frozen",
+      "word": "frozen",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "冷凍的",
+      "form": "frozen",
+      "sentence": "The other is a [frozen] dinner which was made by Colgate.",
+      "location": {
+        "page": 57,
+        "paragraph": 3,
+        "line": "25"
+      },
+      "why": "a ___ dinner：名詞前面要接形容詞，「冷凍的」晚餐。",
+      "tip": "freeze 的過去分詞"
+    },
+    {
+      "id": "U3-V-mix",
+      "word": "mix",
+      "type": "word",
+      "pos": "n.",
+      "zh": "混合（物）",
+      "form": "mix",
+      "sentence": "Coca-Cola BlāK was a [mix] of Coke and coffee.",
+      "location": {
+        "page": 58,
+        "paragraph": 4,
+        "line": "32"
+      },
+      "why": "a ___ of A and B：「A 和 B 的混合」。",
+      "tip": "a mix of A and B"
+    },
+    {
+      "id": "U3-V-flavor",
+      "word": "flavor",
+      "type": "word",
+      "pos": "n.",
+      "zh": "味道",
+      "form": "flavor",
+      "sentence": "...but few people liked its [flavor].",
+      "location": {
+        "page": 58,
+        "paragraph": 4,
+        "line": "32"
+      },
+      "why": "its ___：所有格後面接名詞，大家不喜歡它的「味道」。",
+      "tip": ""
+    },
+    {
+      "id": "U3-V-period",
+      "word": "period",
+      "type": "word",
+      "pos": "n.",
+      "zh": "一段時間，時期",
+      "form": "period",
+      "sentence": "Some other items at the Museum of Failure mark the end of a [period] of history.",
+      "location": {
+        "page": 58,
+        "paragraph": 4,
+        "line": "35"
+      },
+      "why": "a ___ of history：歷史上的「一段時期」。",
+      "tip": ""
+    },
+    {
+      "id": "U3-V-represent",
+      "word": "represent",
+      "type": "word",
+      "pos": "vt.",
+      "zh": "象徵，代表",
+      "form": "represents",
+      "sentence": "It [represents] a once-successful company that fell behind the times.",
+      "location": {
+        "page": 58,
+        "paragraph": 4,
+        "line": "36"
+      },
+      "why": "主詞 It 是第三人稱單數、現在式，所以加 s；意思是「象徵」一家曾經成功的公司。",
+      "tip": ""
+    },
+    {
+      "id": "U3-V-enjoyable",
+      "word": "enjoyable",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "令人愉快的",
+      "form": "enjoyable",
+      "sentence": "A visit to the Museum of Failure is certainly an [enjoyable] and educational experience.",
+      "location": {
+        "page": 58,
+        "paragraph": 5,
+        "line": "39"
+      },
+      "why": "an ___ and educational experience：和形容詞 educational 對等並列，意思是「令人愉快的」。",
+      "tip": "enjoy + -able"
+    },
+    {
+      "id": "U3-V-willing",
+      "word": "willing",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "願意的",
+      "form": "willing",
+      "sentence": "People may be more [willing] to embrace their failures.",
+      "location": {
+        "page": 58,
+        "paragraph": 5,
+        "line": "40"
+      },
+      "why": "be willing to + V「願意…」。",
+      "tip": "be willing to + V"
+    },
+    {
+      "id": "U3-V-embrace",
+      "word": "embrace",
+      "type": "word",
+      "pos": "vt.",
+      "zh": "欣然接受；擁抱",
+      "form": "embrace",
+      "sentence": "People may be more willing to [embrace] their failures.",
+      "location": {
+        "page": 58,
+        "paragraph": 5,
+        "line": "41"
+      },
+      "why": "willing to 後面接原形動詞，「欣然接受」自己的失敗。",
+      "tip": ""
+    },
+    {
+      "id": "U3-V-path",
+      "word": "path",
+      "type": "word",
+      "pos": "n.",
+      "zh": "道路",
+      "form": "path",
+      "sentence": "...and become braver on their [path] to success!",
+      "location": {
+        "page": 58,
+        "paragraph": 5,
+        "line": "41"
+      },
+      "why": "their ___ to success：通往成功的「道路」。",
+      "tip": "the path to success 成功之路"
+    },
+    {
+      "id": "U3-V-have-in-common",
+      "word": "have…in common",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "有…共通點",
+      "form": "have in common",
+      "sentence": "What do an iPhone, an LED light bulb, and a Rubik's Cube [have in common]?",
+      "location": {
+        "page": 56,
+        "paragraph": 1,
+        "line": "1–2"
+      },
+      "why": "What do A, B, and C have in common?：A、B、C「有什麼共通點」？",
+      "tip": ""
+    },
+    {
+      "id": "U3-V-come-up-with",
+      "word": "come up with",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "提出（想法）",
+      "form": "come up with",
+      "sentence": "...how organizations [come up with] ideas for new products.",
+      "location": {
+        "page": 56,
+        "paragraph": 2,
+        "line": "11"
+      },
+      "why": "come up with ideas：「想出、提出」點子。",
+      "tip": ""
+    },
+    {
+      "id": "U3-V-get-tired-of",
+      "word": "get tired of",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "厭倦",
+      "form": "got tired of",
+      "sentence": "However, he soon [got tired of] boring success stories.",
+      "location": {
+        "page": 56,
+        "paragraph": 2,
+        "line": "13"
+      },
+      "why": "get tired of + N「厭倦…」；過去式是 got。",
+      "tip": "get/be tired of + N/V-ing"
+    },
+    {
+      "id": "U3-V-due-to",
+      "word": "due to",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "由於",
+      "form": "due to",
+      "sentence": "They ended up as failures [due to] the wrong business strategies.",
+      "location": {
+        "page": 57,
+        "paragraph": 3,
+        "line": "27"
+      },
+      "why": "due to + 名詞，「由於」錯誤的商業策略。",
+      "tip": "due to + N"
+    },
+    {
+      "id": "U3-V-behind-the-times",
+      "word": "behind the times",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "過時",
+      "form": "behind the times",
+      "sentence": "...a once-successful company that fell [behind the times]...",
+      "location": {
+        "page": 58,
+        "paragraph": 4,
+        "line": "37"
+      },
+      "why": "fall behind the times：「跟不上時代、過時」。",
+      "tip": ""
+    },
+    {
+      "id": "U3-V-go-out-of-business",
+      "word": "go out of business",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "破產，倒閉",
+      "form": "went out of business",
+      "sentence": "...and [went out of business] in the end.",
+      "location": {
+        "page": 58,
+        "paragraph": 4,
+        "line": "37–38"
+      },
+      "why": "go out of business「倒閉」；和前面的 fell 一樣用過去式 went。",
+      "tip": ""
+    }
+  ],
+  "reading": {
+    "paragraphs": [
+      "What do an iPhone, an LED light bulb, and a Rubik's Cube [[have in common]]? They are some of the world's most successful products. Generally, a product succeeds for three reasons:|One reason is that it is useful.|Another reason is that it is much better than older products.|The other reason is that it is [[amusing]].|While some products have become great successes, many others have failed. Dr. Samuel West was interested in [[gathering]] some of these failed products in one place. He wanted to understand why so many products fail, and this little thought finally motivated him to start the Museum of Failure in Sweden in 2017.",
+      "At first, Dr. West wanted to know how [[organizations]] [[come up with]] ideas for new products, so he started to do some [[research]] on this topic. However, he soon [[got tired of]] boring success stories. Then, he visited the Museum of Broken Relationships in Zagreb, Croatia, a museum that [[displays]] objects from failed relationships along with the stories behind them. This visit gave him the idea of building a museum of failed products, and it turned out to be a big success. Although some of the products were funny or odd, Dr. West [[insisted]] on putting them on display. For him, the [[goal]] of the museum was not to laugh at failed products but to encourage people to think about why a product failed.",
+      "At the Museum of Failure, visitors can view over a hundred failed products from around the world. Among them, three products [[particularly]] attract a lot of attention.|One is a plastic bike.|Another is Google Glass, a pair of high-tech glasses.|The other is a [[frozen]] dinner which was made by Colgate, the toothpaste company.|These products are actually very cool, but they ended up as [[failures]] [[due to]] the wrong business strategies, such as poor marketing, insufficient knowledge of the target customers, or bad timing.",
+      "Some foods or drinks became failed products because they tasted odd or caused physical problems. For instance, Coca-Cola BlāK was a [[mix]] of Coke and coffee, but few people liked its [[flavor]]. In contrast, Pringles's fat-free potato chips tasted fine, but one of its ingredients could cause diarrhea. Some other items at the Museum of Failure mark the end of a [[period]] of history. The Blockbuster DVD case is a good example. It [[represents]] a once-successful company that fell [[behind the times]] and [[went out of business]] in the end.",
+      "A visit to the Museum of Failure is certainly an [[enjoyable]] and educational experience. By learning about failed products, people may be more [[willing]] to [[embrace]] their failures and become braver on their [[path]] to success!"
+    ],
+    "parts": [
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "note": "[[ ]] 內為挖空字，需與 vocabulary.form 完全相同（不分大小寫）；| 表示換行（課本中的框內句）"
+  }
+}
