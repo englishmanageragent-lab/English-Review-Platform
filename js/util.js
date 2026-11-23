@@ -57,25 +57,50 @@ export function englishVoices() {
   return vs.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
 
-/** 目前要用的聲音：學生自己選的 → 推薦的第一個 */
+/** 「瀏覽器預設英文聲音」的代號：不指定聲音，只告訴瀏覽器用美式英文（和舊版網頁一樣） */
+export const DEFAULT_VOICE = '__default__';
+
+/** 這台裝置有沒有 Aaron（老師最喜歡的美式男聲） */
+export const findAaron = () => englishVoices().find(v => /^Aaron\b/.test(v.name)) || null;
+
+/**
+ * 目前要用的聲音（回傳 null 代表用瀏覽器預設英文聲音）：
+ * 學生自己選的 → 有 Aaron 就用 Aaron → 瀏覽器預設英文聲音
+ * 注意：沒有 Aaron 時「不要」自己挑別的聲音，因為大部分瀏覽器的預設英文聲音最自然；
+ * 只有在瀏覽器預設是中文聲音（例如 Claude App 內建瀏覽器）時，Aaron 一定在清單裡，會被選到。
+ */
 export function currentVoice() {
-  const list = englishVoices();
   const saved = load(VOICE_KEY, '');
-  return list.find(v => v.name === saved) || list[0] || null;
+  if (saved === DEFAULT_VOICE) return null;
+  return englishVoices().find(v => v.name === saved) || findAaron();
 }
 export const setVoice = name => save(VOICE_KEY, name);
 
 // 有些瀏覽器的聲音清單是慢慢載入的，先觸發一次
 try { speechSynthesis.getVoices(); } catch (e) { /* 不支援 */ }
 
+/** 等聲音清單載入（Chrome、iPhone 剛開網頁時清單可能是空的，最多等 1.5 秒） */
+function voicesReady() {
+  if (speechSynthesis.getVoices().length) return Promise.resolve();
+  return new Promise(res => {
+    const done = () => { speechSynthesis.removeEventListener?.('voiceschanged', done); res(); };
+    speechSynthesis.addEventListener?.('voiceschanged', done);
+    setTimeout(done, 1500);
+  });
+}
+
 /** 用瀏覽器內建語音唸英文 */
 export function speak(t) {
   try {
-    const u = new SpeechSynthesisUtterance(String(t).replace(/…/g, ' '));
-    const v = currentVoice();
-    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
-    u.rate = 0.9;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    const say = () => {
+      const u = new SpeechSynthesisUtterance(String(t).replace(/…/g, ' '));
+      const v = currentVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+      u.rate = 0.85; // 和舊版網頁相同的語速
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    };
+    // 清單已載入就馬上唸（手機上要在點擊當下唸，才不會被擋）
+    if (speechSynthesis.getVoices().length) say(); else voicesReady().then(say);
   } catch (e) { /* 不支援就算了 */ }
 }
 

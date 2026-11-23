@@ -3,7 +3,7 @@
 // 不需要密碼，也不放在首頁（學生看到也沒關係，只有資料統計）
 // ============================================================
 import { SUBMIT_URL, SUBMIT_TOKEN } from '../../config.js';
-import { $, esc } from '../util.js';
+import { $, esc, speak, currentVoice, englishVoices } from '../util.js';
 import { loadAll } from '../data.js';
 import { validateAll } from '../validate.js';
 import { submitAttempt, pendingCount, flushQueue } from '../submit.js';
@@ -65,7 +65,29 @@ export async function render(root) {
         <button class="btn ghost" id="tFlush"${SUBMIT_URL ? '' : ' disabled'}>立即重送暫存成績</button>
       </div>
       <p class="muted" id="tMsg" style="font-size:.9rem">按「送一筆測試資料」後，到 Google 試算表的 Attempts 工作表看有沒有多一列「老師測試」。沒有的話，通常是網址或 TOKEN 不一致、或部署時存取權沒選「所有人」。</p>
+    </div>
+
+    <div class="card">
+      <h2>發音診斷（這台裝置）</h2>
+      <div id="tVoice" style="font-size:.9rem"></div>
+      <div class="row"><button class="btn ghost" id="tVoiceTest">🔊 試聽目前的聲音</button></div>
     </div>`;
+
+  // 發音診斷：列出這個瀏覽器有哪些英文聲音、網站選了哪一個
+  const drawVoice = () => {
+    let all = [];
+    try { all = speechSynthesis.getVoices(); } catch (e) { /* 不支援 */ }
+    const cur = currentVoice();
+    const en = englishVoices();
+    $('tVoice').innerHTML = `
+      <p style="margin:0 0 4px">網站選用：<b>${cur ? esc(cur.name) + '（' + esc(cur.lang) + '）' : '瀏覽器預設英文聲音（和舊版網頁一樣）'}</b></p>
+      <p class="muted" style="margin:0 0 4px">瀏覽器：${esc(navigator.userAgent)}</p>
+      <p class="muted" style="margin:0 0 4px">全部聲音 ${all.length} 個，可用的英文聲音 ${en.length} 個：</p>
+      <p class="muted" style="margin:0">${en.map(v => esc(v.name)).join('、') || '（無）'}</p>`;
+  };
+  drawVoice();
+  try { speechSynthesis.addEventListener('voiceschanged', drawVoice); } catch (e) { /* 不支援 */ }
+  $('tVoiceTest').onclick = () => speak('Hello! particularly, organization, interesting.');
 
   const test = $('tTest');
   if (test) test.onclick = async () => {
