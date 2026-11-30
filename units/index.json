@@ -12,6 +12,12 @@
       "file": "U4.json",
       "title": "Unit 4 I Had a ‘Stick’ in My Nose",
       "published": true
+    },
+    {
+      "id": "U5",
+      "file": "U5.json",
+      "title": "Unit 5 A Savior for Lazy People",
+      "published": true
     }
   ]
 }

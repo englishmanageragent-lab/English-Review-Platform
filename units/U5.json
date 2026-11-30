@@ -1,0 +1,847 @@
+{
+  "schemaVersion": 1,
+  "id": "U5",
+  "book": "【請填入課本名稱／冊次】",
+  "unit": 5,
+  "title": "A Savior for Lazy People",
+  "pages": "p.108–134",
+  "grammar": [
+    {
+      "id": "U5-G1",
+      "title": "If 假設語氣（與現在事實相反）",
+      "pattern": "If + S + were / V-ed…, S + would / could / should / might + V….",
+      "rule": [
+        "表示「和現在事實不符」或「現在不可能發生」的假設",
+        "if 子句用過去簡單式；be 動詞不論主詞一律用 were",
+        "主要子句用過去式助動詞 would / could / should / might + 原形動詞"
+      ],
+      "examples": [
+        "If I were a sloth, I would hang in trees all day.",
+        "If I were you, I would search for a Lan Ren Bao.",
+        "For some people, their lives would definitely be harder if they didn't use Lan Ren Baos so often."
+      ],
+      "textbookPages": "p.120–123"
+    },
+    {
+      "id": "U5-G2",
+      "title": "make / have + O + Vpp（使役動詞被動）",
+      "pattern": "make / have + O + Vpp",
+      "rule": [
+        "make、have 是使役動詞，意思是「使、讓」",
+        "受詞自己做動作（主動）→ 後面接原形動詞",
+        "受詞「被」處理（被動）→ 後面接過去分詞 Vpp"
+      ],
+      "examples": [
+        "Dali made everyone see his painting.（主動）",
+        "Dali made his painting seen by everyone.（被動）",
+        "Some kind users gathered all the pieces of information and had them shortened into an article."
+      ],
+      "textbookPages": "p.124–126"
+    }
+  ],
+  "grammarQuestions": [
+    {
+      "id": "U5-G-01",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "If I ______ you, I would search for a Lan Ren Bao.",
+      "options": [
+        "am",
+        "were",
+        "will be",
+        "been"
+      ],
+      "answer": 1,
+      "hint": "這是「我不是你」的假設。",
+      "explanation": "與現在事實相反，if 子句的 be 動詞一律用 were。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-02",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "If Tina were me, she ______ how I feel.",
+      "options": [
+        "knows",
+        "will know",
+        "would know",
+        "knew"
+      ],
+      "answer": 2,
+      "hint": "if 子句用了 were，主要子句要搭配什麼助動詞？",
+      "explanation": "主要子句用過去式助動詞 + 原形動詞：would know。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-03",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "If Andrew ______ the car, I would be very scared.",
+      "options": [
+        "drives",
+        "drove",
+        "driven",
+        "will drive"
+      ],
+      "answer": 1,
+      "hint": "主要子句是 would be，if 子句要用什麼時態？",
+      "explanation": "與現在事實相反的假設，if 子句用過去式 drove。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-04",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "If Helen were a millionaire, she ______ a new house.",
+      "options": [
+        "can buy",
+        "could buy",
+        "bought",
+        "buys"
+      ],
+      "answer": 1,
+      "hint": "Helen 不是百萬富翁。",
+      "explanation": "主要子句用過去式助動詞 could + 原形動詞 buy。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-05",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "If the typhoon ______, we could go on a picnic in the park.",
+      "options": [
+        "doesn't come",
+        "didn't come",
+        "won't come",
+        "not come"
+      ],
+      "answer": 1,
+      "hint": "颱風其實來了，所以這是假設。",
+      "explanation": "if 子句用過去式否定 didn't come，主要子句用 could go。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-06",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "If Justin ______ a car, he would drive you to the train station.",
+      "options": [
+        "owns",
+        "owned",
+        "owning",
+        "has owned"
+      ],
+      "answer": 1,
+      "hint": "Justin 現在沒有車。",
+      "explanation": "與現在事實相反，if 子句用過去式 owned。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-07",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "If I were a bird, I could fly in the sky. 這句話的意思是？",
+      "options": [
+        "我是一隻鳥，所以會飛",
+        "我以前是一隻鳥",
+        "我不是鳥，這只是假設",
+        "我明天會變成一隻鳥"
+      ],
+      "answer": 2,
+      "hint": "注意 were 和 could。",
+      "explanation": "If + were…, could + V 是和現在事實相反的假設，事實是「我不是鳥」。",
+      "difficulty": 2
+    },
+    {
+      "id": "U5-G-08",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "If Kevin ______ taller, he could play on the basketball team.",
+      "options": [
+        "is",
+        "were",
+        "be",
+        "being"
+      ],
+      "answer": 1,
+      "hint": "Kevin 現在不夠高。",
+      "explanation": "與現在事實相反，be 動詞一律用 were。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-09",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "Lan Ren Baos are very convenient. If people didn't use them, their lives ______ harder.",
+      "options": [
+        "will be",
+        "would be",
+        "are",
+        "were"
+      ],
+      "answer": 1,
+      "hint": "if 子句是 didn't use。",
+      "explanation": "if 子句用過去式，主要子句用 would + 原形動詞 be。這是課文第 5 段的句型。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-10",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "下列哪一句是正確的？",
+      "options": [
+        "If I have more time, I would join the club.",
+        "If I had more time, I would join the club.",
+        "If I had more time, I will join the club.",
+        "If I have more time, I joined the club."
+      ],
+      "answer": 1,
+      "hint": "兩個子句的時態要配對。",
+      "explanation": "與現在事實相反：if + 過去式（had），主要子句 would + 原形動詞（would join）。",
+      "difficulty": 2
+    },
+    {
+      "id": "U5-G-11",
+      "points": [
+        "U5-G1"
+      ],
+      "prompt": "Frank doesn't know Hualien well. → If Frank ______ Hualien well, he ______ a Lan Ren Bao.",
+      "options": [
+        "knows / won't need",
+        "knew / wouldn't need",
+        "knew / won't need",
+        "known / wouldn't need"
+      ],
+      "answer": 1,
+      "hint": "把事實改成「相反的假設」。",
+      "explanation": "事實是現在式否定，假設要往前一個時態：if 子句 knew，主要子句 wouldn't need。",
+      "difficulty": 3
+    },
+    {
+      "id": "U5-G-12",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Mr. Lin had the food ______ by his dog.",
+      "options": [
+        "eat",
+        "ate",
+        "eaten",
+        "eating"
+      ],
+      "answer": 2,
+      "hint": "食物是「被」狗吃掉的。",
+      "explanation": "the food 被吃，用 have + O + Vpp：eaten。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-13",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Jeremy made himself ______ in English when he took a trip to New York.",
+      "options": [
+        "understand",
+        "understood",
+        "understanding",
+        "to understand"
+      ],
+      "answer": 1,
+      "hint": "Jeremy 是「被別人理解」。",
+      "explanation": "make oneself understood「使自己被理解」，受詞是被動，用 Vpp。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-14",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Joe has his hair ______ every two months.",
+      "options": [
+        "cut",
+        "cutting",
+        "to cut",
+        "cuts"
+      ],
+      "answer": 0,
+      "hint": "頭髮是被剪的；cut 的三態是 cut-cut-cut。",
+      "explanation": "have + O + Vpp，cut 的過去分詞還是 cut。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-15",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Mark will have his bedroom ______ this weekend.",
+      "options": [
+        "paint",
+        "painting",
+        "painted",
+        "to paint"
+      ],
+      "answer": 2,
+      "hint": "房間不會自己油漆。",
+      "explanation": "房間被油漆，have + O + Vpp：painted。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-16",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Lily had the package ______ this afternoon.",
+      "options": [
+        "send",
+        "sent",
+        "sending",
+        "to send"
+      ],
+      "answer": 1,
+      "hint": "包裹是被寄出的。",
+      "explanation": "have + O + Vpp，send 的過去分詞是 sent。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-17",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Tony makes his brother ______ the floor every Sunday.",
+      "options": [
+        "mop",
+        "mopped",
+        "mopping",
+        "to mop"
+      ],
+      "answer": 0,
+      "hint": "是弟弟自己去拖地嗎？",
+      "explanation": "受詞 his brother 自己做動作（主動），make + O + 原形動詞：mop。",
+      "difficulty": 2
+    },
+    {
+      "id": "U5-G-18",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Workers organized a strike to make their voices ______ by the government.",
+      "options": [
+        "hear",
+        "heard",
+        "hearing",
+        "to hear"
+      ],
+      "answer": 1,
+      "hint": "聲音是「被」政府聽到。",
+      "explanation": "make + O + Vpp，hear 的過去分詞是 heard。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-19",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Ms. Wang made the new policy ______ to all the team members.",
+      "options": [
+        "know",
+        "knew",
+        "known",
+        "knowing"
+      ],
+      "answer": 2,
+      "hint": "政策是被大家知道的。",
+      "explanation": "make + O + Vpp，know 的過去分詞是 known。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-20",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Some kind users gathered all the pieces of information and had them ______ into an article.",
+      "options": [
+        "shorten",
+        "shortened",
+        "shortening",
+        "to shorten"
+      ],
+      "answer": 1,
+      "hint": "them 指資訊，資訊是被縮短的。",
+      "explanation": "have + O + Vpp：had them shortened，這是課文第 3 段的句子。",
+      "difficulty": 1
+    },
+    {
+      "id": "U5-G-21",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "下列哪一句是正確的？",
+      "options": [
+        "Martin had the bicycle fix by his father.",
+        "Martin had the bicycle fixed by his father.",
+        "Martin had the bicycle fixing by his father.",
+        "Martin had the bicycle to fix by his father."
+      ],
+      "answer": 1,
+      "hint": "腳踏車是被修理的。",
+      "explanation": "have + O + Vpp：had the bicycle fixed。",
+      "difficulty": 2
+    },
+    {
+      "id": "U5-G-22",
+      "points": [
+        "U5-G2"
+      ],
+      "prompt": "Dali made everyone ______ his painting. Dali made his painting ______ by everyone.",
+      "options": [
+        "see / seen",
+        "seen / see",
+        "see / see",
+        "seen / seen"
+      ],
+      "answer": 0,
+      "hint": "第一句受詞是人，第二句受詞是畫。",
+      "explanation": "everyone 自己去看（主動）→ see；painting 被看（被動）→ seen。",
+      "difficulty": 3
+    },
+    {
+      "id": "U5-G-23",
+      "points": [
+        "U4-G1",
+        "U5-G1"
+      ],
+      "prompt": "Frank has no idea where to go. If he ______ where to go, he wouldn't ask his friend for help.",
+      "options": [
+        "knows",
+        "knew",
+        "know",
+        "has known"
+      ],
+      "answer": 1,
+      "hint": "主要子句是 wouldn't ask。",
+      "explanation": "where to go 是 wh- + to V；後半是與現在事實相反的假設，if 子句用過去式 knew。",
+      "difficulty": 2
+    },
+    {
+      "id": "U5-G-24",
+      "points": [
+        "U3-G2",
+        "U5-G1"
+      ],
+      "prompt": "If I knew ______, I would visit him.",
+      "options": [
+        "where does he live",
+        "where he lives",
+        "where he live",
+        "where lives he"
+      ],
+      "answer": 1,
+      "hint": "間接問句要用直述句語序。",
+      "explanation": "間接問句用 wh- + S + V：where he lives；整句是 If 假設語氣（knew…would visit）。",
+      "difficulty": 2
+    },
+    {
+      "id": "U5-G-25",
+      "points": [
+        "U4-G2",
+        "U5-G2"
+      ],
+      "prompt": "Many users made Lan Ren Baos. Some had their articles shortened. ______ had their pictures redrawn.",
+      "options": [
+        "Another",
+        "The other",
+        "Others",
+        "Other"
+      ],
+      "answer": 2,
+      "hint": "很多人分組，而且動詞後面是 had their…（複數）。",
+      "explanation": "很多人任意分組用 Some… Others…；had their pictures redrawn 是 have + O + Vpp。",
+      "difficulty": 2
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "U5-V-contain",
+      "word": "contain",
+      "type": "word",
+      "pos": "vt.",
+      "zh": "包含，容納",
+      "form": "contains",
+      "sentence": "It usually [contains] everything in a short page.",
+      "location": {
+        "page": 110,
+        "paragraph": 1,
+        "line": "3"
+      },
+      "why": "主詞 It 是第三人稱單數、現在式，動詞加 s：contains。",
+      "tip": "container (n.) 容器"
+    },
+    {
+      "id": "U5-V-cross-ones-mind",
+      "word": "cross one's mind",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "想到",
+      "form": "cross your mind",
+      "sentence": "Does the choice of a Lan Ren Bao also [cross your mind] very often?",
+      "location": {
+        "page": 110,
+        "paragraph": 2,
+        "line": "4"
+      },
+      "why": "問句裡 Does 後面接原形動詞 cross；one's 要依對象改成 your。",
+      "tip": "SYN occur to sb；It never crossed my mind that…"
+    },
+    {
+      "id": "U5-V-term",
+      "word": "term",
+      "type": "word",
+      "pos": "n.",
+      "zh": "字詞，用語",
+      "form": "term",
+      "sentence": "Lan Ren Bao is a Chinese [term] for a large amount of information.",
+      "location": {
+        "page": 110,
+        "paragraph": 2,
+        "line": "5"
+      },
+      "why": "a Chinese ___ for…：「懶人包」是一個中文「用語」。",
+      "tip": "a polite term 禮貌的說法"
+    },
+    {
+      "id": "U5-V-amount",
+      "word": "amount",
+      "type": "word",
+      "pos": "n.",
+      "zh": "(數) 量",
+      "form": "amount",
+      "sentence": "Lan Ren Bao is a Chinese term for a large [amount] of information.",
+      "location": {
+        "page": 110,
+        "paragraph": 2,
+        "line": "5"
+      },
+      "why": "information 是不可數名詞，用 a large amount of 表示「大量的」。",
+      "tip": "a large amount of + 不可數名詞；a large number of + 複數名詞"
+    },
+    {
+      "id": "U5-V-digest",
+      "word": "digest",
+      "type": "word",
+      "pos": "vt.",
+      "zh": "理解，消化",
+      "form": "digest",
+      "sentence": "…information that has been organized to help people [digest] it easily.",
+      "location": {
+        "page": 110,
+        "paragraph": 2,
+        "line": "6"
+      },
+      "why": "help + 人 + 原形動詞；資訊整理好，讓人容易「理解」。",
+      "tip": "SYN take in；也有「消化食物」的意思"
+    },
+    {
+      "id": "U5-V-catch-up-on",
+      "word": "catch up on",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "得知，跟上 (消息)",
+      "form": "catching up on",
+      "sentence": "Many newcomers often had trouble [catching up on] the discussions.",
+      "location": {
+        "page": 110,
+        "paragraph": 3,
+        "line": "10"
+      },
+      "why": "have trouble + V-ing（做某事有困難），所以用 catching up on。",
+      "tip": "have trouble / difficulty + V-ing"
+    },
+    {
+      "id": "U5-V-variety",
+      "word": "variety",
+      "type": "word",
+      "pos": "n.",
+      "zh": "各式各樣",
+      "form": "variety",
+      "sentence": "Also, there are a [variety] of themes for Lan Ren Baos.",
+      "location": {
+        "page": 111,
+        "paragraph": 4,
+        "line": "18"
+      },
+      "why": "a variety of + 複數名詞「各式各樣的」。",
+      "tip": "vary (v.) 不同；various (adj.) 各式各樣的"
+    },
+    {
+      "id": "U5-V-film",
+      "word": "film",
+      "type": "word",
+      "pos": "n.",
+      "zh": "電影",
+      "form": "film",
+      "sentence": "You may want to try watching a Marvel [film] for the first time.",
+      "location": {
+        "page": 111,
+        "paragraph": 4,
+        "line": "19"
+      },
+      "why": "a Marvel ___：一部漫威「電影」，前面有 a，用單數。",
+      "tip": "SYN movie（美式 movie，英式 film）"
+    },
+    {
+      "id": "U5-V-plot",
+      "word": "plot",
+      "type": "word",
+      "pos": "n.",
+      "zh": "劇情，情節",
+      "form": "plots",
+      "sentence": "…can help you understand the [plots] of more than twenty Marvel movies.",
+      "location": {
+        "page": 111,
+        "paragraph": 4,
+        "line": "20"
+      },
+      "why": "二十多部電影有很多劇情，用複數 plots。",
+      "tip": ""
+    },
+    {
+      "id": "U5-V-tell-apart",
+      "word": "tell…apart",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "分辨，區分",
+      "form": "tell",
+      "sentence": "An inexperienced janitor can use a Lan Ren Bao image to [tell] different types of light bulbs apart.",
+      "location": {
+        "page": 111,
+        "paragraph": 4,
+        "line": "21–22"
+      },
+      "why": "to + 原形動詞 tell；tell A apart 中間放要分辨的東西。",
+      "tip": "SYN distinguish, differentiate"
+    },
+    {
+      "id": "U5-V-without-a-doubt",
+      "word": "without (a) doubt",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "毫無疑問地",
+      "form": "Without a doubt",
+      "sentence": "[Without a doubt], getting information from a Lan Ren Bao is a lot more convenient.",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "23"
+      },
+      "why": "放在句首、後面加逗號，表示「毫無疑問地」。",
+      "tip": "SYN beyond doubt"
+    },
+    {
+      "id": "U5-V-doubt",
+      "word": "doubt",
+      "type": "word",
+      "pos": "n.",
+      "zh": "疑問",
+      "form": "doubt",
+      "sentence": "Without a [doubt], getting information from a Lan Ren Bao is a lot more convenient.",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "23"
+      },
+      "why": "without a ___：沒有「疑問」，也就是毫無疑問地。",
+      "tip": "doubt (vt.) 懷疑；There is no doubt that… 毫無疑問…"
+    },
+    {
+      "id": "U5-V-complicated",
+      "word": "complicated",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "複雜的",
+      "form": "complicated",
+      "sentence": "Organizations like the government also make Lan Ren Baos to explain [complicated] policies.",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "26"
+      },
+      "why": "名詞 policies 前面用形容詞，「複雜的」政策。",
+      "tip": "SYN complex；complicate (vt.) 使複雜 ↔ simplify"
+    },
+    {
+      "id": "U5-V-policy",
+      "word": "policy",
+      "type": "word",
+      "pos": "n.",
+      "zh": "政策",
+      "form": "policies",
+      "sentence": "…to explain complicated [policies] or to correct misunderstandings.",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "26"
+      },
+      "why": "政府的政策不只一個，用複數 policies（y 改 i 加 es）。",
+      "tip": ""
+    },
+    {
+      "id": "U5-V-misunderstanding",
+      "word": "misunderstanding",
+      "type": "word",
+      "pos": "n.",
+      "zh": "誤解",
+      "form": "misunderstandings",
+      "sentence": "…to explain complicated policies or to correct [misunderstandings].",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "26"
+      },
+      "why": "correct + 名詞：「更正誤解」；誤解可能很多，用複數。",
+      "tip": "字首 mis- = 錯誤：misuse, misspell, mislead"
+    },
+    {
+      "id": "U5-V-creator",
+      "word": "creator",
+      "type": "word",
+      "pos": "n.",
+      "zh": "創作者",
+      "form": "creators'",
+      "sentence": "Lan Ren Baos may be influenced by their [creators'] personal preferences.",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "27"
+      },
+      "why": "很多懶人包有很多創作者，複數所有格 creators' 表示「創作者的」。",
+      "tip": "create (v.) 創造"
+    },
+    {
+      "id": "U5-V-preference",
+      "word": "preference",
+      "type": "word",
+      "pos": "n.",
+      "zh": "偏好",
+      "form": "preferences",
+      "sentence": "Lan Ren Baos may be influenced by their creators' personal [preferences].",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "28"
+      },
+      "why": "personal 後面接名詞，「個人的偏好」，用複數。",
+      "tip": "prefer (v.) 比較喜歡；have a preference for… 偏好…"
+    },
+    {
+      "id": "U5-V-balanced",
+      "word": "balanced",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "周全的",
+      "form": "balanced",
+      "sentence": "Some people worry that the information they contain may not be truly [balanced].",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "29"
+      },
+      "why": "be 動詞後面接形容詞，「周全的、平衡的」。",
+      "tip": "ANT unbalanced；balance (n.) 平衡"
+    },
+    {
+      "id": "U5-V-risky",
+      "word": "risky",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "危險的，冒險的",
+      "form": "risky",
+      "sentence": "As a result, it can be [risky] to rely on Lan Ren Baos as the only way to learn something new.",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "29"
+      },
+      "why": "It can be + adj. + to V：做某事「有風險」。",
+      "tip": "SYN dangerous；risk (n.) 風險"
+    },
+    {
+      "id": "U5-V-rely-on",
+      "word": "rely on",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "依賴，依靠",
+      "form": "rely on",
+      "sentence": "It can be risky to [rely on] Lan Ren Baos as the only way to learn something new.",
+      "location": {
+        "page": 112,
+        "paragraph": 5,
+        "line": "29"
+      },
+      "why": "to + 原形動詞 rely on，「依賴」懶人包。",
+      "tip": "SYN depend on"
+    },
+    {
+      "id": "U5-V-frequent",
+      "word": "frequent",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "經常的，頻繁的",
+      "form": "frequent",
+      "sentence": "Are you a [frequent] user of Lan Ren Baos?",
+      "location": {
+        "page": 112,
+        "paragraph": 6,
+        "line": "31"
+      },
+      "why": "名詞 user 前面用形容詞，「經常的」使用者。",
+      "tip": "ANT infrequent；frequency (n.) 頻率"
+    },
+    {
+      "id": "U5-V-keep-in-mind",
+      "word": "keep in mind",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "記住",
+      "form": "keep in mind",
+      "sentence": "If so, [keep in mind] that while Lan Ren Baos can be useful…, you should double-check them.",
+      "location": {
+        "page": 112,
+        "paragraph": 6,
+        "line": "31"
+      },
+      "why": "祈使句用原形動詞開頭：keep in mind that…「要記住…」。",
+      "tip": "SYN bear in mind"
+    }
+  ],
+  "reading": {
+    "paragraphs": [
+      "“I'm going to Hualien tomorrow, but I have no idea where to go and what to eat,” Frank said. “If I were you, I would search for a Lan Ren Bao. It usually [[contains]] everything in a short page,” his friend replied.",
+      "Does the choice of a Lan Ren Bao also [[cross your mind]] very often? Lan Ren Bao is a Chinese [[term]] for a large [[amount]] of information that has been organized to help people [[digest]] it easily. People can use it to quickly get an overview of an unfamiliar subject.",
+      "In 2007, the idea of a Lan Ren Bao started in Taiwan, and this term became popular on PTT, a social networking site. The PTT users found that many newcomers often had trouble [[catching up on]] the discussions that were taking place. Thus, some kind users gathered all the pieces of information and had them shortened into an article for the newcomers to read.",
+      "As time passed, many other types of Lan Ren Baos have been created. Short videos, blogs, and pictures are some of the most common ones. Also, there are a [[variety]] of themes for Lan Ren Baos. For example, you may want to try watching a Marvel [[film]] for the first time. In this case, a fifteen-minute Lan Ren Bao video can help you understand the [[plots]] of more than twenty Marvel movies. Or an inexperienced janitor can use a Lan Ren Bao image to [[tell]] different types of light bulbs apart within just a few seconds.",
+      "[[Without a doubt]], getting information from a Lan Ren Bao is a lot more convenient. For some people, their lives would definitely be harder if they didn't use Lan Ren Baos so often. Organizations like the government also make Lan Ren Baos to explain [[complicated]] [[policies]] or to correct [[misunderstandings]]. However, Lan Ren Baos may be influenced by their [[creators']] personal [[preferences]]. Therefore, some people worry that the information they contain may not be truly [[balanced]]. As a result, it can be [[risky]] to [[rely on]] Lan Ren Baos as the only way to learn something new.",
+      "Are you a [[frequent]] user of Lan Ren Baos? If so, [[keep in mind]] that while Lan Ren Baos can be useful to learn about something quickly, you should double-check them before completely trusting the information they offer."
+    ],
+    "parts": [
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "note": "[[ ]] 內為挖空字，需與 vocabulary.form 完全相同（不分大小寫）；| 表示換行（課本中的框內句）"
+  }
+}
