@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 懶人包互動課文</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a study sheet. Sticky tab bar on top, reading column ~68ch, practice areas as stacked worksheet blocks. Marker-yellow = vocabulary, blue underline = If 假設句, magenta underline = make/have + O + Vpp. */
+:root{
+  --paper:#f5f7f6;
+  --card:#ffffff;
+  --ink:#17242c;
+  --muted:#5b6b73;
+  --line:#d8e0e2;
+  --accent:#0d6b66;
+  --accent-soft:#dcefed;
+  --marker:#ffe680;
+  --g-if:#2f64d6;
+  --g-vpp:#c2338a;
+  --ok:#1f8a4c;
+  --ok-soft:#e1f4e8;
+  --bad:#c8402f;
+  --bad-soft:#fbe5e1;
+  --font-display:"Bricolage Grotesque", "Noto Sans TC", system-ui, sans-serif;
+  --font-read:"Source Serif 4", Georgia, "Noto Serif TC", serif;
+  --font-ui:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", sans-serif;
+  --scale:1;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111a1f; --card:#18242b; --ink:#e6eef0; --muted:#9aaab1; --line:#2c3b43;
+    --accent:#4cc3b8; --accent-soft:#173a3a; --marker:#6b5a12; --g-if:#7fa6ff; --g-vpp:#f17cc4;
+    --ok:#56c987; --ok-soft:#173326; --bad:#ff8a78; --bad-soft:#3a1f1b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111a1f; --card:#18242b; --ink:#e6eef0; --muted:#9aaab1; --line:#2c3b43;
+  --accent:#4cc3b8; --accent-soft:#173a3a; --marker:#6b5a12; --g-if:#7fa6ff; --g-vpp:#f17cc4;
+  --ok:#56c987; --ok-soft:#173326; --bad:#ff8a78; --bad-soft:#3a1f1b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:calc(16px * var(--scale))}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);line-height:1.6}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.2;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.title-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:22px 0 14px}
+.unit-tag{font-family:var(--font-display);font-weight:800;font-size:.85rem;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+h1{font-size:2rem;font-weight:800}
+.sub{color:var(--muted);font-size:.95rem}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;font-size:.85rem}
+.tbtn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;font-size:.95rem}
+nav.tabs a.on{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs a .n{font-family:var(--font-display);font-weight:800;color:var(--accent);margin-right:6px}
+
+main{padding:24px 0 120px}
+section.view{display:none}
+section.view.on{display:block}
+.block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.block h2{font-size:1.35rem;margin-bottom:4px}
+.block .hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:7px 14px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--accent)}
+.score{font-family:var(--font-display);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:12px;border-radius:3px}
+
+/* reading */
+.para{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.para:first-of-type{border-top:none}
+.pnum{font-family:var(--font-display);font-weight:800;color:var(--accent);font-size:1.1rem;padding-top:4px}
+.en{font-family:var(--font-read);font-size:1.22rem;line-height:1.85;margin:0;max-width:68ch}
+.zh{margin:8px 0 0;padding:10px 14px;background:var(--accent-soft);border-radius:8px;font-size:1rem;max-width:68ch}
+.zh[hidden]{display:none}
+.pctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pctl button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 12px;font-size:.82rem;color:var(--muted)}
+.pctl button:hover{border-color:var(--accent);color:var(--accent)}
+.q{margin-top:8px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--paper);border-radius:0 8px 8px 0;font-size:.98rem;max-width:68ch}
+.q[hidden]{display:none}
+.q .ans{color:var(--accent);font-weight:500}
+.q .ans[hidden]{display:none}
+
+.w{background:linear-gradient(transparent 55%, var(--marker) 55%);cursor:pointer;border-radius:2px;padding:0 1px}
+.w.rec{background:linear-gradient(transparent 70%, var(--line) 70%)}
+.w.ph{background:linear-gradient(transparent 55%, color-mix(in srgb, var(--accent) 30%, transparent) 55%)}
+.w:hover{outline:1px dashed var(--accent)}
+body.no-vocab .w{background:none}
+.g-if{text-decoration:underline 2px var(--g-if);text-underline-offset:5px}
+.g-vpp{text-decoration:underline 2px var(--g-vpp);text-underline-offset:5px}
+body.no-gram .g-if, body.no-gram .g-vpp{text-decoration:none}
+.gtag{font-family:var(--font-ui);font-size:.7rem;font-weight:700;border-radius:4px;padding:1px 5px;vertical-align:2px;color:#fff;cursor:pointer}
+.gtag.if{background:var(--g-if)}
+.gtag.vpp{background:var(--g-vpp)}
+body.no-gram .gtag{display:none}
+
+/* word card */
+#wordcard{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px, calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:16px 18px;z-index:50}
+#wordcard[hidden]{display:none}
+#wordcard .wc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#wordcard .wc-word{font-family:var(--font-display);font-weight:800;font-size:1.6rem}
+#wordcard .wc-kk{color:var(--muted)}
+#wordcard .wc-pos{font-size:.85rem;color:var(--accent);font-weight:700}
+#wordcard .wc-zh{font-size:1.15rem;font-weight:700;margin:4px 0}
+#wordcard .wc-en{color:var(--muted);font-size:.92rem}
+#wordcard .wc-ex{font-family:var(--font-read);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+#wordcard .wc-rel{font-size:.88rem;color:var(--muted);margin-top:6px}
+.wc-close{position:absolute;top:8px;right:10px;border:none;background:none;font-size:1.4rem;color:var(--muted);line-height:1}
+.say{border:1px solid var(--line);background:transparent;border-radius:999px;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;color:var(--accent)}
+.say svg{width:16px;height:16px}
+
+/* grammar boxes */
+.gbox{border-radius:10px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line)}
+.gbox.if{border-left:5px solid var(--g-if)}
+.gbox.vpp{border-left:5px solid var(--g-vpp)}
+.formula{font-family:var(--font-display);font-weight:600;font-size:1.15rem;margin:4px 0 6px}
+.gbox ul{margin:6px 0 0;padding-left:1.2rem}
+
+/* organizer */
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;text-align:left;font-size:.95rem;max-width:100%}
+.chip b{font-family:var(--font-display);color:var(--accent);margin-right:4px}
+.chip.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.chip.ok{background:var(--ok-soft);border-color:var(--ok)}
+.chip.no{background:var(--bad-soft);border-color:var(--bad)}
+.org{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.org .center{grid-column:1/-1;justify-self:center;font-family:var(--font-display);font-weight:800;font-size:1.3rem;background:var(--accent);color:#fff;border-radius:999px;padding:8px 22px}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:10px;min-height:110px;background:var(--paper);cursor:pointer}
+.slot.target{border-color:var(--accent)}
+.slot h3{font-size:1rem;margin-bottom:8px;color:var(--accent)}
+.slot h3 small{color:var(--muted);font-family:var(--font-ui);font-weight:400}
+@media (max-width:620px){.org{grid-template-columns:minmax(0,1fr)}}
+
+/* quiz */
+.qitem{padding:12px 0;border-top:1px solid var(--line)}
+.qitem:first-child{border-top:none}
+.qtext{font-size:1.05rem;margin-bottom:8px}
+.qtext .num{font-family:var(--font-display);font-weight:800;color:var(--accent);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 14px}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{font-size:.9rem;margin-top:6px;color:var(--muted)}
+.blank{display:inline-block;min-width:6em;border-bottom:2px solid var(--ink);text-align:center;font-weight:700;color:var(--accent)}
+input.fill{border:none;border-bottom:2px solid var(--ink);background:transparent;width:8.5em;text-align:center;font-weight:700;padding:0 4px;color:var(--accent)}
+input.fill.ok{border-bottom-color:var(--ok);color:var(--ok)}
+input.fill.no{border-bottom-color:var(--bad);color:var(--bad)}
+select.pick{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:2px 6px}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.flash{width:min(520px,100%);min-height:240px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.flash .big{font-family:var(--font-display);font-weight:800;font-size:2.4rem}
+.flash .kk{color:var(--muted)}
+.flash .zh2{font-size:1.5rem;font-weight:700}
+.flash .ex{font-family:var(--font-read);font-size:1.02rem;margin-top:10px;color:var(--muted)}
+.fc-count{font-variant-numeric:tabular-nums;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;background:transparent;padding:6px 12px;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+/* match */
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.mbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px;text-align:left}
+.mbtn.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.mbtn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);cursor:default}
+.mbtn.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.mbtn.shake{animation:none}}
+
+/* scramble */
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:8px;border-radius:8px}
+.answer-line{border:2px dashed var(--line);background:var(--paper)}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;font-family:var(--font-read);font-size:1.02rem}
+.answer-line.ok{border-color:var(--ok);background:var(--ok-soft)}
+.answer-line.no{border-color:var(--bad);background:var(--bad-soft)}
+
+.tf{display:inline-flex;gap:6px;margin-left:8px}
+.talk{font-family:var(--font-read);font-size:1.15rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap title-row">
+    <div>
+      <div class="unit-tag">Unit 5 · Reading</div>
+      <h1>A Savior for Lazy People</h1>
+      <div class="sub">懶人包的救星｜課文 p.110–112 互動教材｜<a href="../../#/home" style="color:var(--accent)">到複習平台練習 →</a></div>
+    </div>
+    <div class="tools" role="group" aria-label="顯示設定">
+      <button class="tbtn" id="fs-down" title="字變小">A−</button>
+      <button class="tbtn" id="fs-up" title="字變大（投影用）">A＋</button>
+      <button class="tbtn" id="t-vocab" aria-pressed="true">單字標示</button>
+      <button class="tbtn" id="t-gram" aria-pressed="true">文法標示</button>
+      <button class="tbtn" id="t-zh" aria-pressed="false">全部翻譯</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="單元">
+    <div class="wrap">
+      <a href="#reading" data-v="reading"><span class="n">1</span>課文</a>
+      <a href="#organizer" data-v="organizer"><span class="n">2</span>理解與組織圖</a>
+      <a href="#vocab" data-v="vocab"><span class="n">3</span>單字練習</a>
+      <a href="#phrases" data-v="phrases"><span class="n">4</span>片語練習</a>
+      <a href="#grammar" data-v="grammar"><span class="n">5</span>文法練習</a>
+      <a href="#text-practice" data-v="text-practice"><span class="n">6</span>課文練習</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 1 READING ============ -->
+<section class="view" id="v-reading">
+  <div class="block">
+    <h2>暖身 Warm-up</h2>
+    <p class="hint">上課前先問全班：</p>
+    <p class="talk">When you visit a new place or watch a new show, how do you get information quickly?<br>你最常看哪一種懶人包？圖片、影片，還是文章？</p>
+  </div>
+
+  <div class="block">
+    <div class="legend">
+      <span><i class="sw" style="background:var(--marker)"></i>重點單字（點擊看解釋）</span>
+      <span><i class="sw" style="background:color-mix(in srgb, var(--accent) 30%, transparent)"></i>片語</span>
+      <span><i class="sw" style="background:var(--line)"></i>認識用單字</span>
+      <span><i class="sw" style="background:var(--g-if)"></i>If 假設句</span>
+      <span><i class="sw" style="background:var(--g-vpp)"></i>make/have + O + Vpp</span>
+    </div>
+    <div id="reading"></div>
+  </div>
+
+  <div class="block">
+    <h2>本課文法句</h2>
+    <p class="hint">課文中出現的兩個文法重點。點課文裡的彩色標籤也能跳到這裡。</p>
+    <div class="gbox if" id="gram-if">
+      <div class="formula" style="color:var(--g-if)">If + S + were / V-ed, S + would / could / should / might + V</div>
+      <div>與「現在事實相反」或「現在不可能發生」的假設。if 子句用過去式，be 動詞一律用 <b>were</b>；主要子句用過去式助動詞 + 原形動詞。</div>
+      <ul>
+        <li>第 1 段：<i>If I <b>were</b> you, I <b>would search</b> for a Lan Ren Bao.</i>（事實：我不是你）</li>
+        <li>第 5 段：<i>their lives <b>would</b> definitely <b>be</b> harder if they <b>didn't use</b> Lan Ren Baos so often.</i>（事實：他們常用懶人包）</li>
+      </ul>
+    </div>
+    <div class="gbox vpp" id="gram-vpp">
+      <div class="formula" style="color:var(--g-vpp)">make / have + O + Vpp</div>
+      <div>使役動詞的被動用法。受詞是「被」處理的東西時，後面接過去分詞。比較：主動 <i>Dali made everyone <b>see</b> his painting.</i> ／ 被動 <i>Dali made his painting <b>seen</b> by everyone.</i></div>
+      <ul>
+        <li>第 3 段：<i>…and <b>had them shortened</b> into an article for the newcomers to read.</i>（them = 資訊，被縮短）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ORGANIZER ============ -->
+<section class="view" id="v-organizer">
+  <div class="block">
+    <h2>Graphic Organizer 組織圖</h2>
+    <p class="hint">先點一張句子卡，再點要放的格子。放錯了點卡片就能拿回來。全部放好後按「檢查」。</p>
+    <div class="chips" id="org-bank" aria-label="句子卡"></div>
+    <div class="org">
+      <div class="center">Lan Ren Bao</div>
+      <div class="slot" data-cat="meaning" tabindex="0"><h3>Meaning 意義 <small>(1)</small></h3><div class="chips"></div></div>
+      <div class="slot" data-cat="examples" tabindex="0"><h3>Examples 例子 <small>(3)</small></h3><div class="chips"></div></div>
+      <div class="slot" data-cat="adv" tabindex="0"><h3>Advantages 優點 <small>(2)</small></h3><div class="chips"></div></div>
+      <div class="slot" data-cat="dis" tabindex="0"><h3>Disadvantages 缺點 <small>(2)</small></h3><div class="chips"></div></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="org-check">檢查</button>
+      <button class="btn ghost" id="org-show">顯示答案</button>
+      <button class="btn ghost" id="org-reset">重來</button>
+      <span class="score" id="org-score"></span>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>After You Read</h2>
+    <p class="hint">I. Main Idea ＆ II. Details，點選答案。</p>
+    <div id="ayr"></div>
+  </div>
+
+  <div class="block">
+    <h2>Let's Talk!</h2>
+    <p class="talk">Have you ever read any information from Lan Ren Baos before?</p>
+    <p class="hint">句型提示：Yes, I have. I once read a Lan Ren Bao about ___. It helped me ___. ／ No, I haven't. I usually ___ instead.</p>
+  </div>
+</section>
+
+<!-- ============ 3 VOCAB ============ -->
+<section class="view" id="v-vocab">
+  <div class="block">
+    <h2>單字閃卡</h2>
+    <p class="hint">點卡片翻面。可切換先看英文或先看中文。</p>
+    <div class="fc-wrap">
+      <div class="row">
+        <div class="seg" role="group" aria-label="卡片範圍">
+          <button data-set="prod" aria-pressed="true">課本單字 16</button>
+          <button data-set="rec" aria-pressed="false">認識用 6</button>
+        </div>
+        <div class="seg" role="group" aria-label="正面">
+          <button data-front="en" aria-pressed="true">英→中</button>
+          <button data-front="zh" aria-pressed="false">中→英</button>
+        </div>
+      </div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="翻面"></div>
+      <div class="row">
+        <button class="btn ghost" id="fc-prev">← 上一張</button>
+        <span class="fc-count" id="fc-count"></span>
+        <button class="btn ghost" id="fc-next">下一張 →</button>
+        <button class="btn ghost" id="fc-shuf">洗牌</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>單字選擇題</h2>
+    <p class="hint">選出最適合的單字（例句取自課本單字頁）。</p>
+    <div id="vq"></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="vq-score"></span><button class="btn ghost" id="vq-reset">重新作答</button></div>
+  </div>
+
+  <div class="block">
+    <h2>拼字挑戰</h2>
+    <p class="hint">看中文和第一個字母，拼出完整單字，按 Enter 或「檢查」。</p>
+    <div id="sp"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="sp-check">檢查</button><button class="btn ghost" id="sp-show">顯示答案</button><span class="score" id="sp-score"></span></div>
+  </div>
+</section>
+
+<!-- ============ 4 PHRASES ============ -->
+<section class="view" id="v-phrases">
+  <div class="block">
+    <h2>片語配對</h2>
+    <p class="hint">左邊點一個片語，右邊點它的意思。</p>
+    <div class="match" id="match"><div class="col" id="m-l"></div><div class="col" id="m-r"></div></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="m-score"></span><button class="btn ghost" id="m-reset">重新配對</button></div>
+  </div>
+  <div class="block">
+    <h2>片語填空</h2>
+    <p class="hint">依照中文意思，選出正確的片語。</p>
+    <div id="pq"></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="pq-score"></span><button class="btn ghost" id="pq-reset">重新作答</button></div>
+  </div>
+</section>
+
+<!-- ============ 5 GRAMMAR ============ -->
+<section class="view" id="v-grammar">
+  <div class="block">
+    <h2>A. If 假設語氣：選出正確的字</h2>
+    <p class="hint">Allen 上課時做了一連串白日夢。每句兩格都要選。</p>
+    <div id="ga"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="ga-check">檢查</button><button class="btn ghost" id="ga-reset">重來</button><span class="score" id="ga-score"></span></div>
+  </div>
+  <div class="block">
+    <h2>B. 句子重組</h2>
+    <p class="hint">依序點選字塊，組成 If 假設句。點上面的字塊可以拿回來。</p>
+    <div id="sc"></div>
+  </div>
+  <div class="block">
+    <h2>C. 主動還是被動？</h2>
+    <p class="hint">判斷 make / have 後面的受詞是「主動做」還是「被處理」。</p>
+    <div id="gc"></div>
+  </div>
+  <div class="block">
+    <h2>D. make / have + O + Vpp：寫出過去分詞</h2>
+    <p class="hint">在空格中填入括號動詞的正確形式。</p>
+    <div id="gd"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="gd-check">檢查</button><button class="btn ghost" id="gd-show">顯示答案</button><span class="score" id="gd-score"></span></div>
+  </div>
+</section>
+
+<!-- ============ 6 TEXT PRACTICE ============ -->
+<section class="view" id="v-text-practice">
+  <div class="block">
+    <h2>是非題 True or False</h2>
+    <p class="hint">根據課文內容判斷。</p>
+    <div id="tf"></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="tf-score"></span><button class="btn ghost" id="tf-reset">重新作答</button></div>
+  </div>
+  <div class="block">
+    <h2>課文挖空</h2>
+    <p class="hint">回想課文，填入缺少的單字或片語（字首已提示）。可以先回「課文」分頁複習。</p>
+    <div id="cz" style="font-family:var(--font-read);font-size:1.12rem;line-height:2.2"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="cz-check">檢查</button><button class="btn ghost" id="cz-show">顯示答案</button><span class="score" id="cz-score"></span></div>
+  </div>
+  <div class="block">
+    <h2>段落排序</h2>
+    <p class="hint">依照課文順序，點選段落大意（1 → 6）。</p>
+    <div class="tiles answer-line" id="po-ans"></div>
+    <div class="tiles" id="po-bank"></div>
+    <div class="row"><button class="btn ghost" id="po-reset">重來</button><span class="score" id="po-score"></span></div>
+  </div>
+</section>
+</main>
+
+<div id="wordcard" hidden role="dialog" aria-label="單字解釋">
+  <button class="wc-close" aria-label="關閉">×</button>
+  <div id="wc-body"></div>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const V = {
+ contain:{w:"contain",kk:"[kən`ten]",pos:"vt.",zh:"包含，容納",en:"to include or have something inside",ex:"This website contains lots of information about the K-pop band.",set:"prod",n:1},
+ term:{w:"term",kk:"[tɝm]",pos:"n. [C]",zh:"字詞，用語",en:"a word or phrase",ex:"It is better to use “overweight” instead of “fat” to describe a person. The former is a more polite term.",set:"prod",n:2},
+ amount:{w:"amount",kk:"[ə`maʊnt]",pos:"n. [C]",zh:"(數) 量",en:"a quantity of something",ex:"Phoebe added a small amount of salt to the steak before she ate it.",set:"prod",n:3},
+ digest:{w:"digest",kk:"[daɪ`dʒɛst]",pos:"vt.",zh:"理解，消化",en:"to fully understand something",ex:"Frank told me too many secrets at one time. It was hard to digest them all.",rel:"SYN take in",set:"prod",n:4},
+ variety:{w:"variety",kk:"[və`raɪətɪ]",pos:"n. [sing.]",zh:"各式各樣",en:"different kinds of something",ex:"Gary loves to eat at the buffet restaurant because he can enjoy a great variety of dishes there.",rel:"vary (vi.) 不同 ／ various (adj.) 各式各樣的",set:"prod",n:5},
+ film:{w:"film",kk:"[fɪlm]",pos:"n. [C]",zh:"電影",en:"moving pictures, shown at a theater or on television",ex:"Lucy is going to see the latest British film at a new theater.",rel:"SYN movie（美式 movie／英式 film）",set:"prod",n:6},
+ plot:{w:"plot",kk:"[plɑt]",pos:"n. [C]",zh:"劇情，情節",en:"the events that form a story",ex:"I love this novel because the development of its plot is very good.",set:"prod",n:7},
+ doubt:{w:"doubt",kk:"[daʊt]",pos:"n. [C][U]",zh:"疑問",en:"a feeling of not being sure",ex:"Jessie and I have a lot in common. There is no doubt that we will become good friends.",rel:"doubt (vt.) 懷疑",set:"prod",n:8},
+ complicated:{w:"complicated",kk:"[`kɑmplə͵ketɪd]",pos:"adj.",zh:"複雜的",en:"hard to understand or deal with",ex:"The plot of this movie was too complicated, so I had to watch it again.",rel:"SYN complex ／ complicate (vt.) 使複雜 ↔ simplify",set:"prod",n:9},
+ policy:{w:"policy",kk:"[`pɑləsɪ]",pos:"n. [C][U]",zh:"政策",en:"a set of plans by an organization",ex:"The government has a new policy on the use of plastic bags in shops.",set:"prod",n:10},
+ misunderstanding:{w:"misunderstanding",kk:"[͵mɪsʌndɚ`stændɪŋ]",pos:"n. [C][U]",zh:"誤解",en:"a failure to understand correctly",ex:"Sarah said she called me last night, but I didn't receive any calls. There must be some misunderstanding.",rel:"字首 mis- = 錯誤 ／ understanding 理解",set:"prod",n:11},
+ creator:{w:"creator",kk:"[krɪ`etɚ]",pos:"n. [C]",zh:"創作者",en:"someone who made something",ex:"This LINE creator has uploaded some funny stickers, and they have become very popular.",set:"prod",n:12},
+ preference:{w:"preference",kk:"[`prɛfərəns]",pos:"n. [C][U]",zh:"偏好",en:"a greater interest in something",ex:"Charlotte has a preference for five-toe socks rather than normal ones.",set:"prod",n:13},
+ balanced:{w:"balanced",kk:"[`bælənst]",pos:"adj.",zh:"周全的",en:"considering everything equally",ex:"The article presents a balanced view of the latest debates in society.",rel:"ANT unbalanced ／ balance (n.) 平衡 (vt.) 使平衡",set:"prod",n:14},
+ risky:{w:"risky",kk:"[`rɪskɪ]",pos:"adj.",zh:"危險的，冒險的",en:"involving danger or failure",ex:"It can be risky to buy shoes online since you cannot try them on.",rel:"SYN dangerous ／ risk (n.) 風險 (vt.) 冒…的風險",set:"prod",n:15},
+ frequent:{w:"frequent",kk:"[`frikwənt]",pos:"adj.",zh:"經常的，頻繁的",en:"doing something or happening often",ex:"There are frequent buses between the two towns. They run every fifteen minutes.",rel:"ANT infrequent ／ frequency (n.) 頻率",set:"prod",n:16},
+ savior:{w:"savior",kk:"[`sevjɚ]",pos:"n. [C]",zh:"救星",en:"someone or something that saves you from trouble",ex:"A Lan Ren Bao is a savior for lazy people.",rel:"英式拼法 saviour",set:"rec"},
+ overview:{w:"overview",kk:"[`ovɚ͵vju]",pos:"n. [C]",zh:"概要",en:"a short description of the main points",ex:"The teacher gave us an overview of the lesson.",set:"rec"},
+ newcomer:{w:"newcomer",kk:"[`nju͵kʌmɚ]",pos:"n. [C]",zh:"新手",en:"someone who has just arrived or started",ex:"The newcomers had trouble catching up on the discussions.",set:"rec"},
+ shorten:{w:"shorten",kk:"[`ʃɔrtn̩]",pos:"vt.",zh:"(使) 縮短，減少",en:"to make something shorter",ex:"Please shorten your report to one page.",set:"rec"},
+ inexperienced:{w:"inexperienced",kk:"[͵ɪnɪk`spɪrɪənst]",pos:"adj.",zh:"經驗不足的",en:"not having much experience",ex:"The inexperienced driver drove very slowly.",set:"rec"},
+ janitor:{w:"janitor",kk:"[`dʒænətɚ]",pos:"n. [C]",zh:"(公寓、學校等的) 管理員",en:"someone who cleans and takes care of a building",ex:"The janitor changed the light bulbs in the classroom.",set:"rec"},
+ "cross one's mind":{w:"cross one's mind",pos:"phr.",zh:"想到",en:"to think of something",ex:"It never crossed my mind that I would work for NASA one day.",rel:"SYN occur to sb",set:"ph"},
+ "catch up on":{w:"catch up on",pos:"phr.",zh:"得知，跟上 (消息)",en:"to spend time finding out what has happened",ex:"Rick and I haven't seen each other for a long time, so we naturally have a lot to catch up on.",set:"ph"},
+ "tell...apart":{w:"tell...apart",pos:"phr.",zh:"分辨，區分",en:"to recognize the difference between two things",ex:"Although the two pictures looked similar, Shelly could still tell them apart.",rel:"SYN distinguish, differentiate",set:"ph"},
+ "without (a) doubt":{w:"without (a) doubt",pos:"phr.",zh:"毫無疑問地",en:"definitely",ex:"This hot pot is still boiling. Without a doubt, it is very hot right now.",rel:"SYN beyond doubt",set:"ph"},
+ "rely on":{w:"rely on",pos:"phr.",zh:"依賴，依靠",en:"to trust or need someone or something",ex:"I rely on my friends to support me when I am depressed.",rel:"SYN depend on",set:"ph"},
+ "keep in mind":{w:"keep in mind",pos:"phr.",zh:"記住",en:"to remember",ex:"Thanks for your advice. I'll be sure to keep it in mind.",rel:"SYN bear in mind",set:"ph"}
+};
+
+/* paragraphs: [[text|key]] = vocab ; {if: ... } / {vpp: ... } grammar */
+const P = [
+ {en:`“I'm going to Hualien tomorrow, but I have no idea where to go and what to eat,” Frank said. “{if:If I were you, I would search for a Lan Ren Bao.} It usually [[contains|contain]] everything in a short page,” his friend replied.`,
+  zh:"「我明天要去花蓮，但我完全不知道要去哪裡、吃什麼。」Frank 說。「如果我是你，我會去搜尋懶人包。它通常用簡短的一頁就涵蓋所有內容。」他的朋友回答。",
+  q:"What does Frank's friend suggest? Why?",a:"He suggests searching for a Lan Ren Bao, because it usually contains everything in a short page."},
+ {en:`Does the choice of a Lan Ren Bao also [[cross your mind|cross one's mind]] very often? Lan Ren Bao is a Chinese [[term|term]] for a large [[amount|amount]] of information that has been organized to help people [[digest|digest]] it easily. People can use it to quickly get an [[overview|overview]] of an unfamiliar subject.`,
+  zh:"你是不是也常常想到要找懶人包呢？「懶人包」是一個中文用語，指的是經過整理、能幫助人們輕鬆理解的大量資訊。人們可以用它快速了解一個不熟悉主題的概要。",
+  q:"What is a Lan Ren Bao?",a:"It is a large amount of information that has been organized to help people digest it easily."},
+ {en:`In 2007, the idea of a Lan Ren Bao started in Taiwan, and this term became popular on PTT, a social networking site. The PTT users found that many [[newcomers|newcomer]] often had trouble [[catching up on|catch up on]] the discussions that were taking place. Thus, some kind users gathered all the pieces of information and {vpp:had them [[shortened|shorten]]} into an article for the newcomers to read.`,
+  zh:"懶人包的概念在 2007 年起源於臺灣，這個詞在社群網站 PTT 上流行起來。PTT 使用者發現，許多新手常常跟不上正在進行的討論。因此，一些熱心的使用者把零散的資訊收集起來，並把它們濃縮成一篇文章給新手閱讀。",
+  q:"Why did PTT users start making Lan Ren Baos?",a:"Because many newcomers had trouble catching up on the discussions."},
+ {en:`As time passed, many other types of Lan Ren Baos have been created. Short videos, blogs, and pictures are some of the most common ones. Also, there are a [[variety|variety]] of themes for Lan Ren Baos. For example, you may want to try watching a Marvel [[film|film]] for the first time. In this case, a fifteen-minute Lan Ren Bao video can help you understand the [[plots|plot]] of more than twenty Marvel movies. Or an [[inexperienced|inexperienced]] [[janitor|janitor]] can use a Lan Ren Bao image to [[tell|tell...apart]] different types of light bulbs [[apart|tell...apart]] within just a few seconds.`,
+  zh:"隨著時間過去，許多其他類型的懶人包也被創造出來。短影片、部落格和圖片是其中最常見的幾種。此外，懶人包的主題也非常多樣。例如，你可能想第一次看漫威電影。這時，一支十五分鐘的懶人包影片就能幫你了解二十多部漫威電影的劇情。又或者，一位經驗不足的管理員可以用一張懶人包圖片，在短短幾秒內分辨不同種類的燈泡。",
+  q:"What are the most common types of Lan Ren Baos? Give one example from the text.",a:"Short videos, blogs, and pictures. e.g., A 15-minute video explains the plots of 20+ Marvel movies; a picture helps a janitor tell light bulbs apart."},
+ {en:`[[Without a doubt|without (a) doubt]], getting information from a Lan Ren Bao is a lot more convenient. For some people, {if:their lives would definitely be harder if they didn't use Lan Ren Baos so often.} Organizations like the government also make Lan Ren Baos to explain [[complicated|complicated]] [[policies|policy]] or to correct [[misunderstandings|misunderstanding]]. However, Lan Ren Baos may be influenced by their [[creators'|creator]] personal [[preferences|preference]]. Therefore, some people worry that the information they [[contain|contain]] may not be truly [[balanced|balanced]]. As a result, it can be [[risky|risky]] to [[rely on|rely on]] Lan Ren Baos as the only way to learn something new.`,
+  zh:"毫無疑問地，從懶人包取得資訊方便多了。對某些人來說，如果不那麼常使用懶人包，他們的生活肯定會更辛苦。像政府這樣的機構也會製作懶人包來解釋複雜的政策或澄清誤解。然而，懶人包可能會受到創作者個人偏好的影響。因此，有些人擔心懶人包所包含的資訊不夠周全。結果，把懶人包當作學習新事物的唯一途徑可能有風險。",
+  q:"Why can it be risky to rely only on Lan Ren Baos?",a:"They may be influenced by their creators' personal preferences, so the information may not be truly balanced."},
+ {en:`Are you a [[frequent|frequent]] user of Lan Ren Baos? If so, [[keep in mind|keep in mind]] that while Lan Ren Baos can be useful to learn about something quickly, you should double-check them before completely trusting the information they offer.`,
+  zh:"你是懶人包的常用者嗎？如果是，請記住：雖然懶人包能幫你快速了解某件事，但在完全相信它們提供的資訊之前，你應該再次查證。",
+  q:"What does the writer advise us to do?",a:"Double-check Lan Ren Baos before completely trusting the information they offer."}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, attrs={}, html="") => { const e=document.createElement(tag); for(const k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html) e.innerHTML=html; return e; };
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const norm = s => s.trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ");
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let AUD={}, cur=null;
+fetch("audio.json").then(r=>r.json()).then(j=>AUD=j).catch(()=>{});
+function play(key){ try{ if(cur){cur.pause();} const b=AUD[key]; if(!b) return speakFallback(key); cur=new Audio("data:audio/mpeg;base64,"+b); cur.play().catch(()=>speakFallback(key)); }catch(e){} }
+/* 還沒有錄好的語音時，改用裝置的英文聲音（有 Aaron 就用 Aaron） */
+function speakFallback(key){ try{ const [t,k]=[key.slice(0,1),key.slice(2)]; let text="";
+  if(t==="w") text=V[k].w.replace("...", " ").replace("(a) ","a "); else if(t==="x") text=V[k].ex; else if(t==="p") text=document.querySelectorAll(".para .en")[+k].textContent.replace(/\bIf\s+If\b/,"If").replace(/\bVpp\s/,"");
+  speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=.9;
+  const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)); const a=vs.find(v=>/^Aaron\b/.test(v.name)); if(a) u.voice=a;
+  speechSynthesis.speak(u); }catch(e){} }
+
+/* ---------- reading ---------- */
+function renderPara(s){
+  s = s.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,t,k)=>{ const c = V[k].set==="rec"?"w rec":V[k].set==="ph"?"w ph":"w"; return `<span class="${c}" data-k="${k}" tabindex="0" role="button">${t}</span>`; });
+  s = s.replace(/\{if:([^}]+)\}/g,'<span class="gtag if" data-jump="gram-if" title="If 假設句">If</span> <span class="g-if">$1</span>');
+  s = s.replace(/\{vpp:([^}]+)\}/g,'<span class="gtag vpp" data-jump="gram-vpp" title="make/have + O + Vpp">Vpp</span> <span class="g-vpp">$1</span>');
+  return s;
+}
+const R = $("#reading");
+P.forEach((p,i)=>{
+  const d = el("div",{class:"para"});
+  d.innerHTML = `<div class="pnum">${i+1}</div><div>
+    <p class="en">${renderPara(p.en)}</p>
+    <div class="pctl">
+      <button data-act="zh">中文翻譯</button>
+      <button data-act="q">段落提問</button>
+      <button data-act="read">朗讀本段</button>
+    </div>
+    <p class="zh" hidden>${p.zh}</p>
+    <div class="q" hidden><b>Q:</b> ${p.q}<br><button class="tbtn" data-act="ans" style="margin-top:6px">看參考答案</button> <span class="ans" hidden>${p.a}</span></div>
+  </div>`;
+  d.querySelector('[data-act="zh"]').onclick=()=>{const z=d.querySelector(".zh"); z.hidden=!z.hidden;};
+  d.querySelector('[data-act="q"]').onclick=()=>{const z=d.querySelector(".q"); z.hidden=!z.hidden;};
+  d.querySelector('[data-act="ans"]').onclick=()=>{const z=d.querySelector(".ans"); z.hidden=!z.hidden;};
+  d.querySelector('[data-act="read"]').onclick=()=>play("p:"+i);
+  R.appendChild(d);
+});
+
+function showWord(k){
+  const v=V[k];
+  $("#wc-body").innerHTML = `<div class="wc-head"><span class="wc-word">${v.w}</span>${v.kk?`<span class="wc-kk">${v.kk}</span>`:""}<span class="wc-pos">${v.pos}</span><button class="say" aria-label="發音">${SPK}</button></div>
+   <div class="wc-zh">${v.zh}</div><div class="wc-en">${v.en}</div>
+   ${v.rel?`<div class="wc-rel">${v.rel}</div>`:""}
+   <div class="wc-ex"><button class="say say-ex" aria-label="朗讀例句" style="width:26px;height:26px;margin-right:6px;vertical-align:-6px">${SPK}</button>${v.ex}</div>`;
+  $("#wc-body .say").onclick=()=>play("w:"+k); $("#wc-body .say-ex").onclick=()=>play("x:"+k);
+  $("#wordcard").hidden=false;
+}
+document.addEventListener("click",e=>{
+  const w=e.target.closest(".w"); if(w){ showWord(w.dataset.k); return; }
+  const j=e.target.closest("[data-jump]"); if(j){ document.getElementById(j.dataset.jump).scrollIntoView({behavior:"smooth",block:"center"}); }
+});
+document.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ") && e.target.classList?.contains("w")){ e.preventDefault(); showWord(e.target.dataset.k); }
+  if(e.key==="Escape") $("#wordcard").hidden=true;
+});
+$(".wc-close").onclick=()=>$("#wordcard").hidden=true;
+
+/* ---------- toolbar ---------- */
+let scale=1;
+try{ const s=parseFloat(localStorage.getItem("u5scale")); if(s) scale=s; }catch(e){}
+const applyScale=()=>{ document.documentElement.style.setProperty("--scale",scale); try{localStorage.setItem("u5scale",scale);}catch(e){} };
+applyScale();
+$("#fs-up").onclick=()=>{scale=Math.min(1.6,+(scale+.1).toFixed(2));applyScale();};
+$("#fs-down").onclick=()=>{scale=Math.max(.8,+(scale-.1).toFixed(2));applyScale();};
+function toggleBtn(id,fn){ const b=$(id); b.onclick=()=>{ const on=b.getAttribute("aria-pressed")!=="true"; b.setAttribute("aria-pressed",on); fn(on); }; }
+toggleBtn("#t-vocab",on=>document.body.classList.toggle("no-vocab",!on));
+toggleBtn("#t-gram",on=>document.body.classList.toggle("no-gram",!on));
+toggleBtn("#t-zh",on=>$$(".zh").forEach(z=>z.hidden=!on));
+
+/* ---------- routing ---------- */
+const views=["reading","organizer","vocab","phrases","grammar","text-practice"];
+function route(){ const h=location.hash.slice(1); const v=views.includes(h)?h:"reading";
+  $$("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  $$("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+  $("#wordcard").hidden=true; }
+addEventListener("hashchange",()=>{route();scrollTo({top:0});}); route();
+
+/* ---------- generic MCQ ---------- */
+function mcq(container, items, scoreEl, opts={}){
+  const box=$(container); box.innerHTML=""; let right=0, done=0;
+  const upd=()=>{ const se=$(scoreEl); if(se) se.textContent=`${right} / ${items.length}`; };
+  items.forEach((it,i)=>{
+    const q=el("div",{class:"qitem"});
+    q.innerHTML=`<div class="qtext"><span class="num">${i+1}</span>${it.q}${it.zh?`<div class="hint" style="margin:2px 0 0">${it.zh}</div>`:""}</div><div class="opts"></div><div class="fb"></div>`;
+    const o=q.querySelector(".opts");
+    (opts.noShuffle?it.o:shuffle(it.o)).forEach(op=>{
+      const b=el("button",{class:"opt"},op);
+      b.onclick=()=>{
+        if(q.dataset.done) return;
+        if(op===it.a){ b.classList.add("ok"); q.dataset.done=1; if(!q.dataset.miss) right++; done++;
+          o.querySelectorAll("button").forEach(x=>x.disabled=true);
+          if(it.fb) q.querySelector(".fb").textContent=it.fb;
+          if(opts.fill) q.querySelector(".blank")&&(q.querySelector(".blank").textContent=op);
+        } else { b.classList.add("no"); b.disabled=true; q.dataset.miss=1; }
+        upd();
+      };
+      o.appendChild(b);
+    });
+    box.appendChild(q);
+  });
+  upd();
+}
+const B='<span class="blank">　</span>';
+
+/* ---------- organizer ---------- */
+const ORG=[
+ {id:"A",t:"A short video can help you understand the plots of many Marvel movies.",c:"examples"},
+ {id:"B",t:"The information Lan Ren Baos contain may fool you.",c:"dis"},
+ {id:"C",t:"A huge amount of information is well organized.",c:"meaning"},
+ {id:"D",t:"The views that a Lan Ren Bao shares might not be balanced.",c:"dis"},
+ {id:"E",t:"You can read a picture and get to know different light bulbs.",c:"examples"},
+ {id:"F",t:"You can quickly get an overview of a subject.",c:"adv"},
+ {id:"G",t:"Governments make Lan Ren Baos to explain complicated policies.",c:"examples"},
+ {id:"H",t:"Getting information from a Lan Ren Bao is easy.",c:"adv"}
+];
+let selChip=null;
+function orgInit(){
+  $("#org-bank").innerHTML=""; $$(".slot .chips").forEach(c=>c.innerHTML=""); $("#org-score").textContent="";
+  ORG.forEach(o=>{
+    const c=el("button",{class:"chip","data-id":o.id},`<b>${o.id}</b>${o.t}`);
+    c.onclick=e=>{ e.stopPropagation();
+      if(c.parentElement.id!=="org-bank"){ $("#org-bank").appendChild(c); c.classList.remove("ok","no","sel"); selChip=null; $$(".slot").forEach(s=>s.classList.remove("target")); return; }
+      $$(".chip").forEach(x=>x.classList.remove("sel")); if(selChip===c){selChip=null; $$(".slot").forEach(s=>s.classList.remove("target")); return;}
+      selChip=c; c.classList.add("sel"); $$(".slot").forEach(s=>s.classList.add("target"));
+    };
+    $("#org-bank").appendChild(c);
+  });
+}
+$$(".slot").forEach(s=>{
+  const place=()=>{ if(!selChip) return; s.querySelector(".chips").appendChild(selChip); selChip.classList.remove("sel","ok","no"); selChip=null; $$(".slot").forEach(x=>x.classList.remove("target")); };
+  s.onclick=place; s.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();place();} };
+});
+$("#org-check").onclick=()=>{ let r=0; $$(".slot").forEach(s=>s.querySelectorAll(".chip").forEach(c=>{ const ok=ORG.find(o=>o.id===c.dataset.id).c===s.dataset.cat; c.classList.toggle("ok",ok); c.classList.toggle("no",!ok); if(ok) r++; }));
+  $("#org-score").textContent=`${r} / 8 正確`+(r===8?"，全對！":""); };
+$("#org-show").onclick=()=>{ ORG.forEach(o=>{ const c=$(`.chip[data-id="${o.id}"]`); $(`.slot[data-cat="${o.c}"] .chips`).appendChild(c); c.classList.remove("sel","no"); c.classList.add("ok"); }); selChip=null; $$(".slot").forEach(x=>x.classList.remove("target")); $("#org-score").textContent="答案：Meaning C｜Examples A, E, G｜Advantages F, H｜Disadvantages B, D"; };
+$("#org-reset").onclick=orgInit; orgInit();
+
+/* After you read */
+(function(){
+ const box=$("#ayr");
+ const items=[
+  {q:"<b>Main Idea</b>　What is the reading mainly about?",o:["(A) The reason why Lan Ren Baos are popular.","(B) Different types of Lan Ren Baos and how they affect the users.","(C) The steps to organize a Lan Ren Bao.","(D) What people can do to rely less on Lan Ren Baos."],a:"(B) Different types of Lan Ren Baos and how they affect the users.",fb:"課文介紹懶人包的起源、各種類型，以及它帶來的好處和風險。"},
+  {q:"<b>Details</b>　What is true about Lan Ren Bao?",o:["(A) It is a term created by the government.","(B) It may be dangerous because its information is complicated.","(C) It is often made by newcomers to PTT.","(D) It more or less includes one's preferences."],a:"(D) It more or less includes one's preferences.",fb:"第 5 段：Lan Ren Baos may be influenced by their creators' personal preferences."}
+ ];
+ mcq("#ayr",items,"#ayr-dummy",{noShuffle:true});
+})();
+
+/* ---------- flashcards ---------- */
+let fcSet="prod", fcFront="en", fcList=[], fcI=0, fcFlip=false;
+function fcBuild(){ fcList=Object.keys(V).filter(k=>V[k].set===fcSet).sort((a,b)=>(V[a].n||0)-(V[b].n||0)); fcI=0; fcFlip=false; fcDraw(); }
+function fcDraw(){
+  const v=V[fcList[fcI]]; const f=$("#flash");
+  const enSide=`<div><div class="big">${v.w}</div><div class="kk">${v.kk||""} <span style="color:var(--accent);font-weight:700">${v.pos}</span></div><div style="margin-top:10px"><button class="say" aria-label="發音">${SPK}</button></div></div>`;
+  const zhSide=`<div><div class="zh2">${v.zh}</div><div class="hint" style="margin:4px 0 0">${v.en}</div>${fcFlip?`<div class="ex">${v.ex}</div>`:""}</div>`;
+  const showEn = (fcFront==="en") !== fcFlip;
+  f.innerHTML = showEn ? (fcFlip? `<div>${enSide}<div class="zh2" style="font-size:1.1rem;margin-top:8px">${v.zh}</div></div>`: enSide) : zhSide;
+  const say=f.querySelector(".say"); if(say) say.onclick=e=>{e.stopPropagation();play("w:"+fcList[fcI]);};
+  $("#fc-count").textContent=`${fcI+1} / ${fcList.length}`;
+}
+$("#flash").onclick=()=>{fcFlip=!fcFlip;fcDraw();};
+$("#flash").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();fcFlip=!fcFlip;fcDraw();} if(e.key==="ArrowRight")$("#fc-next").click(); if(e.key==="ArrowLeft")$("#fc-prev").click(); };
+$("#fc-next").onclick=()=>{fcI=(fcI+1)%fcList.length;fcFlip=false;fcDraw();};
+$("#fc-prev").onclick=()=>{fcI=(fcI-1+fcList.length)%fcList.length;fcFlip=false;fcDraw();};
+$("#fc-shuf").onclick=()=>{fcList=shuffle(fcList);fcI=0;fcFlip=false;fcDraw();};
+$$("[data-set]").forEach(b=>b.onclick=()=>{ $$("[data-set]").forEach(x=>x.setAttribute("aria-pressed",x===b)); fcSet=b.dataset.set; fcBuild(); });
+$$("[data-front]").forEach(b=>b.onclick=()=>{ $$("[data-front]").forEach(x=>x.setAttribute("aria-pressed",x===b)); fcFront=b.dataset.front; fcFlip=false; fcDraw(); });
+fcBuild();
+
+/* ---------- vocab quiz ---------- */
+const VQ=[
+ {q:`This website ${B} lots of information about the K-pop band.`,o:["contains","digests","doubts","shortens"],a:"contains"},
+ {q:`Phoebe added a small ${B} of salt to the steak before she ate it.`,o:["amount","term","plot","policy"],a:"amount"},
+ {q:`Frank told me too many secrets at one time. It was hard to ${B} them all.`,o:["digest","contain","balance","complicate"],a:"digest"},
+ {q:`Gary loves the buffet restaurant because he can enjoy a great ${B} of dishes there.`,o:["variety","preference","film","creator"],a:"variety"},
+ {q:`I love this novel because the development of its ${B} is very good.`,o:["plot","policy","term","amount"],a:"plot"},
+ {q:`The plot of this movie was too ${B}, so I had to watch it again.`,o:["complicated","balanced","frequent","risky"],a:"complicated"},
+ {q:`The government has a new ${B} on the use of plastic bags in shops.`,o:["policy","plot","creator","doubt"],a:"policy"},
+ {q:`Charlotte has a ${B} for five-toe socks rather than normal ones.`,o:["preference","variety","misunderstanding","amount"],a:"preference"},
+ {q:`It can be ${B} to buy shoes online since you cannot try them on.`,o:["risky","balanced","frequent","complicated"],a:"risky"},
+ {q:`There are ${B} buses between the two towns. They run every fifteen minutes.`,o:["frequent","risky","complicated","balanced"],a:"frequent"},
+ {q:`This LINE ${B} has uploaded some funny stickers, and they have become very popular.`,o:["creator","janitor","newcomer","savior"],a:"creator"},
+ {q:`Sarah said she called me, but I didn't receive any calls. There must be some ${B}.`,o:["misunderstanding","preference","overview","variety"],a:"misunderstanding"},
+ {q:`The article presents a ${B} view of the latest debates in society.`,o:["balanced","risky","inexperienced","frequent"],a:"balanced"},
+ {q:`“Overweight” is a more polite ${B} than “fat.”`,o:["term","plot","film","policy"],a:"term"},
+ {q:`Jessie and I have a lot in common. There is no ${B} that we will become good friends.`,o:["doubt","term","risk","policy"],a:"doubt"},
+ {q:`Lucy is going to see the latest British ${B} at a new theater.`,o:["film","plot","term","amount"],a:"film"}
+];
+const vqInit=()=>mcq("#vq",shuffle(VQ),"#vq-score",{fill:true}); vqInit(); $("#vq-reset").onclick=vqInit;
+
+/* ---------- spelling ---------- */
+const SP=Object.keys(V).filter(k=>V[k].set==="prod");
+function spInit(){
+  const box=$("#sp"); box.innerHTML=""; $("#sp-score").textContent="";
+  shuffle(SP).slice(0,8).forEach((k,i)=>{
+    const v=V[k]; const d=el("div",{class:"qitem"});
+    d.innerHTML=`<div class="qtext"><span class="num">${i+1}</span>${v.zh} <span class="hint">(${v.pos})</span>　<b>${v.w[0]}</b><input class="fill" data-a="${v.w}" aria-label="${v.zh}" autocomplete="off" autocapitalize="off" spellcheck="false"> <button class="say" aria-label="聽發音">${SPK}</button></div>`;
+    d.querySelector(".say").onclick=()=>play("w:"+k);
+    d.querySelector("input").onkeydown=e=>{ if(e.key==="Enter") $("#sp-check").click(); };
+    box.appendChild(d);
+  });
+}
+$("#sp-check").onclick=()=>{ let r=0; const ins=$$("#sp input"); ins.forEach(i=>{ const ok=norm(i.dataset.a[0]+i.value)===i.dataset.a||norm(i.value)===i.dataset.a; i.classList.toggle("ok",ok); i.classList.toggle("no",!ok); if(ok) r++; }); $("#sp-score").textContent=`${r} / ${ins.length}`; };
+$("#sp-show").onclick=()=>$$("#sp input").forEach(i=>{i.value=i.dataset.a.slice(1);i.classList.remove("no");i.classList.add("ok");});
+spInit();
+
+/* ---------- phrases ---------- */
+const PH=["cross one's mind","catch up on","tell...apart","without (a) doubt","rely on","keep in mind"];
+function matchInit(){
+  const L=$("#m-l"),Rr=$("#m-r"); L.innerHTML=""; Rr.innerHTML=""; let sel=null, got=0; $("#m-score").textContent=`0 / ${PH.length}`;
+  shuffle(PH).forEach(k=>{ const b=el("button",{class:"mbtn","data-k":k},V[k].w); b.onclick=()=>{ if(b.classList.contains("done"))return; $$("#m-l .mbtn").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); sel=k; }; L.appendChild(b); });
+  shuffle(PH).forEach(k=>{ const b=el("button",{class:"mbtn","data-k":k},V[k].zh); b.onclick=()=>{ if(!sel||b.classList.contains("done"))return;
+      if(sel===k){ b.classList.add("done"); const l=$(`#m-l .mbtn[data-k="${CSS.escape(k)}"]`); l.classList.remove("sel"); l.classList.add("done"); sel=null; got++; $("#m-score").textContent=`${got} / ${PH.length}`+(got===PH.length?"，完成！":""); }
+      else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); } };
+    Rr.appendChild(b); });
+}
+matchInit(); $("#m-reset").onclick=matchInit;
+
+const PQ=[
+ {q:`When you cross the road, ${B} that you should pay attention to the passing cars.`,zh:"穿越馬路時，記得要注意往來車輛。",o:["keep in mind","rely on","catch up on","tell apart"],a:"keep in mind"},
+ {q:`It is hard to ${B} the twin sisters by their appearances.`,zh:"從外表很難分辨這對雙胞胎姊妹。",o:["tell ... apart","catch up on","rely on","keep in mind"],a:"tell ... apart",fb:"It is hard to tell the twin sisters apart by their appearances."},
+ {q:`Nick read all the international magazines to ${B} the current trends.`,zh:"Nick 讀了所有國際雜誌以跟上目前潮流。",o:["catch up on","rely on","cross his mind","tell apart"],a:"catch up on"},
+ {q:`When I feel like having late-night snacks, Taiwanese fried chicken always ${B} first.`,zh:"當我想吃宵夜時，總是先想到鹹酥雞。",o:["crosses my mind","catches up on","relies on","keeps in mind"],a:"crosses my mind"},
+ {q:`Cindy ${B} a wheelchair to get around when she had an injured leg.`,zh:"Cindy 腿受傷時依靠輪椅移動。",o:["relied on","kept in mind","caught up on","told apart"],a:"relied on"},
+ {q:`This hot pot is still boiling. ${B}, it is very hot right now.`,zh:"這鍋火鍋還在滾。毫無疑問地，它現在非常燙。",o:["Without a doubt","Keep in mind","Rely on","Catch up on"],a:"Without a doubt"},
+ {q:`Rick and I haven't seen each other for a long time, so we have a lot to ${B}.`,zh:"Rick 和我很久沒見，有很多近況要聊。",o:["catch up on","tell apart","cross our minds","rely on"],a:"catch up on"},
+ {q:`It never ${B} that I would work for NASA one day.`,zh:"我從沒想過有一天會在 NASA 工作。",o:["crossed my mind","kept in mind","relied on","caught up on"],a:"crossed my mind"}
+];
+const pqInit=()=>mcq("#pq",PQ,"#pq-score",{fill:true}); pqInit(); $("#pq-reset").onclick=pqInit;
+
+/* ---------- grammar A ---------- */
+const GA=[
+ ["If I ",["am","were"],"were"," a famous actor, I ",["will","would"],"would"," be very popular."],
+ ["If I ",["become","became"],"became"," popular, I ",["can","could"],"could"," catch Lily's attention."],
+ ["If Lily ",["were","is"],"were"," attracted to me, she ",["may","might"],"might"," be my girlfriend."],
+ ["Then, if I ",["earning","earned"],"earned"," a lot of money, we ",["can","could"],"could"," travel around the world together."],
+ ["If we ",["traveled","traveling"],"traveled"," around the world, we ",["would","will"],"would"," be very happy."],
+ ["If I ",["were","am"],"were"," a bird, I ",["could","can"],"could"," fly in the sky."],
+ ["If Tina ",["were","is"],"were"," me, she ",["would","will"],"would"," know how I feel."]
+];
+function gaInit(){
+  const box=$("#ga"); box.innerHTML=""; $("#ga-score").textContent="";
+  GA.forEach((g,i)=>{
+    const mk=(opts,a)=>`<select class="pick" data-a="${a}"><option value="">—</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select>`;
+    box.appendChild(el("div",{class:"qitem"},`<div class="qtext"><span class="num">${i+1}</span>${g[0]}${mk(g[1],g[2])}${g[3]}${mk(g[4],g[5])}${g[6]}</div>`));
+  });
+}
+$("#ga-check").onclick=()=>{ let r=0; const s=$$("#ga select"); s.forEach(x=>{ const ok=x.value===x.dataset.a; x.classList.toggle("ok",ok); x.classList.toggle("no",!ok); if(ok)r++; }); $("#ga-score").textContent=`${r} / ${s.length}`+(r===s.length?"，全對！":""); };
+$("#ga-reset").onclick=gaInit; gaInit();
+
+/* ---------- grammar B scramble ---------- */
+const SC=[
+ {c:["If the movie","were not exciting,","it would not","attract","a lot of people"],zh:"如果這部電影不精彩，就不會吸引很多人。"},
+ {c:["If","this novel","were a best-seller,","Chris might","want to buy it"],zh:"如果這本小說是暢銷書，Chris 可能會想買。"},
+ {c:["If Helen","were a millionaire,","she could buy","a new house"],zh:"如果 Helen 是百萬富翁，她就能買新房子。"},
+ {c:["If","the typhoon","didn't come,","we could","go on a picnic","in the park"],zh:"如果颱風沒來，我們就能去公園野餐。"},
+ {c:["If Justin","owned a car,","he would drive you","to the train station"],zh:"如果 Justin 有車，他就會載你去火車站。"}
+];
+(function(){
+  const box=$("#sc");
+  SC.forEach((s,i)=>{
+    const d=el("div",{class:"qitem"});
+    d.innerHTML=`<div class="qtext"><span class="num">${i+1}</span><span class="hint">${s.zh}</span></div><div class="tiles answer-line"></div><div class="tiles bank"></div><div class="row"><button class="btn ghost" data-r>重來</button><span class="fb"></span></div>`;
+    const ans=d.querySelector(".answer-line"), bank=d.querySelector(".bank"), fb=d.querySelector(".fb");
+    const build=()=>{ ans.innerHTML=""; bank.innerHTML=""; ans.classList.remove("ok","no"); fb.textContent="";
+      shuffle(s.c.map((t,j)=>({t,j}))).forEach(o=>{ const t=el("button",{class:"tile","data-j":o.j},o.t);
+        t.onclick=()=>{ if(t.parentElement===bank) ans.appendChild(t); else bank.appendChild(t); ans.classList.remove("ok","no"); fb.textContent="";
+          if(!bank.children.length){ const ok=[...ans.children].every((x,k)=>+x.dataset.j===k); ans.classList.add(ok?"ok":"no"); fb.textContent= ok? "正確！ "+s.c.join(" ").replace(/,?$/,".") : "順序不對，點字塊調整看看。"; } };
+        bank.appendChild(t); }); };
+    d.querySelector("[data-r]").onclick=build; build(); box.appendChild(d);
+  });
+})();
+
+/* ---------- grammar C active/passive ---------- */
+mcq("#gc",[
+ {q:"Tony makes his brother <b>mop</b> the floor every Sunday.",o:["主動","被動"],a:"主動",fb:"his brother 自己去拖地 → 主動，接原形動詞。"},
+ {q:"Ms. Wang made the policy <b>known</b> to all the team members.",o:["主動","被動"],a:"被動",fb:"the policy 被大家知道 → 被動，接 Vpp。"},
+ {q:"Joe has his hair <b>cut</b> every two months.",o:["主動","被動"],a:"被動",fb:"頭髮被剪 → 被動，cut 的 Vpp 還是 cut。"},
+ {q:"My grandma had the bottle <b>opened</b> carefully.",o:["主動","被動"],a:"被動",fb:"瓶子被打開 → 被動。"},
+ {q:"The teacher had the students <b>read</b> the Lan Ren Bao.",o:["主動","被動"],a:"主動",fb:"學生自己讀 → 主動，接原形動詞。"},
+ {q:"Some kind users had the information <b>shortened</b> into an article.",o:["主動","被動"],a:"被動",fb:"資訊被縮短 → 被動（課文第 3 段）。"}
+],"#gc-dummy",{noShuffle:true});
+
+/* ---------- grammar D Vpp ---------- */
+const GD=[
+ ["Mark will have his bedroom ","paint","painted"," this weekend."],
+ ["Lily had the package ","send","sent"," this afternoon."],
+ ["Martin had the bicycle ","fix","fixed"," by his father."],
+ ["Climate change made environmental issues ","recognize","recognized"," by the public."],
+ ["Workers organized a strike to make their voices ","hear","heard"," by the government."],
+ ["To make myself easily ","understand","understood",", I use graphs to show the research results."],
+ ["Remember to have the illustrations ","adjust","adjusted"," to match the theme of the project."],
+ ["Get Mark to have the final draft ","review","reviewed"," by the teacher."]
+];
+(function(){ const box=$("#gd"); GD.forEach((g,i)=>box.appendChild(el("div",{class:"qitem"},`<div class="qtext"><span class="num">${i+1}</span>${g[0]}<input class="fill" data-a="${g[2]}" aria-label="${g[1]}" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(${g[1]})</span>${g[3]}</div>`)));
+  $$("#gd input").forEach(i=>i.onkeydown=e=>{ if(e.key==="Enter")$("#gd-check").click(); }); })();
+$("#gd-check").onclick=()=>{ let r=0; const ins=$$("#gd input"); ins.forEach(i=>{ const ok=norm(i.value)===i.dataset.a; i.classList.toggle("ok",ok); i.classList.toggle("no",!ok); if(ok)r++; }); $("#gd-score").textContent=`${r} / ${ins.length}`; };
+$("#gd-show").onclick=()=>$$("#gd input").forEach(i=>{i.value=i.dataset.a;i.classList.remove("no");i.classList.add("ok");});
+
+/* ---------- text practice: T/F ---------- */
+const TF=[
+ {q:"Frank's friend thinks a Lan Ren Bao usually contains everything in a short page.",a:"T"},
+ {q:"The idea of a Lan Ren Bao started in Taiwan in 2017.",a:"F",fb:"是 2007 年。"},
+ {q:"Lan Ren Bao became popular on PTT, a social networking site.",a:"T"},
+ {q:"The first Lan Ren Baos were made by newcomers on PTT.",a:"F",fb:"是熱心的使用者 (kind users) 為新手製作的。"},
+ {q:"A fifteen-minute Lan Ren Bao video can explain the plots of more than twenty Marvel movies.",a:"T"},
+ {q:"The government never uses Lan Ren Baos.",a:"F",fb:"政府也用懶人包解釋複雜的政策、澄清誤解。"},
+ {q:"The information in Lan Ren Baos is always balanced.",a:"F",fb:"可能受創作者的個人偏好影響，不一定周全。"},
+ {q:"The writer suggests double-checking Lan Ren Baos before completely trusting them.",a:"T"}
+];
+const tfInit=()=>mcq("#tf",TF.map(t=>({q:t.q,o:["T","F"],a:t.a,fb:t.fb})),"#tf-score",{noShuffle:true}); tfInit(); $("#tf-reset").onclick=tfInit;
+
+/* ---------- cloze ---------- */
+const CZ=`Lan Ren Bao is a Chinese {term} for a large {amount} of information that has been organized to help people {digest} it easily. In 2007, many {newcomers} on PTT had trouble {catching up on} the discussions, so some kind users had the information {shortened} into an article. Now there are a {variety} of Lan Ren Baos. A short video can explain the {plots} of more than twenty Marvel movies, and a picture can help a janitor {tell} light bulbs apart. {Without a doubt}, Lan Ren Baos are convenient. The government also uses them to explain {complicated} {policies}. However, Lan Ren Baos may be influenced by their creators' {preferences}, so the information may not be {balanced}. It can be {risky} to {rely on} them as the only way to learn. {Keep in mind} that you should double-check them.`;
+(function(){ let n=0;
+  $("#cz").innerHTML=CZ.replace(/\{([^}]+)\}/g,(m,a)=>{ n++; const w=Math.max(4,a.length*.62); return `<input class="fill" data-a="${a}" style="width:${w}em" placeholder="${a[0]}…" aria-label="空格 ${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
+  $$("#cz input").forEach(i=>i.onkeydown=e=>{ if(e.key==="Enter")$("#cz-check").click(); });
+})();
+$("#cz-check").onclick=()=>{ let r=0; const ins=$$("#cz input"); ins.forEach(i=>{ const ok=norm(i.value)===norm(i.dataset.a); i.classList.toggle("ok",ok); i.classList.toggle("no",!ok&&i.value!==""); if(ok)r++; }); $("#cz-score").textContent=`${r} / ${ins.length}`; };
+$("#cz-show").onclick=()=>$$("#cz input").forEach(i=>{i.value=i.dataset.a;i.classList.remove("no");i.classList.add("ok");});
+
+/* ---------- paragraph order ---------- */
+const PO=["Frank 的朋友建議他找懶人包","懶人包的定義","懶人包的起源：PTT","懶人包的種類與主題","懶人包的優點與風險","作者的建議：要再查證"];
+function poInit(){
+  const A=$("#po-ans"),Bk=$("#po-bank"); A.innerHTML=""; Bk.innerHTML=""; A.classList.remove("ok","no"); $("#po-score").textContent="";
+  shuffle(PO.map((t,i)=>({t,i}))).forEach(o=>{ const t=el("button",{class:"tile","data-j":o.i},o.t); t.style.fontFamily="var(--font-ui)";
+    t.onclick=()=>{ (t.parentElement===Bk?A:Bk).appendChild(t); A.classList.remove("ok","no"); $("#po-score").textContent="";
+      if(!Bk.children.length){ const ok=[...A.children].every((x,k)=>+x.dataset.j===k); A.classList.add(ok?"ok":"no"); $("#po-score").textContent=ok?"順序正確！":"有段落順序不對"; } };
+    Bk.appendChild(t); });
+}
+poInit(); $("#po-reset").onclick=poInit;
+</script>
+</body>
+</html>
