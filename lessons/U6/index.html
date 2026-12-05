@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6 海生館夜宿互動課文</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a study sheet. Sticky tab bar on top, reading column ~68ch, practice areas as stacked worksheet blocks. Marker-yellow = vocabulary, blue underline = spend/cost/take, magenta underline = had + Vpp. The tour info table is set like a ticket. */
+:root{
+  --paper:#f5f7f6;
+  --card:#ffffff;
+  --ink:#17242c;
+  --muted:#5b6b73;
+  --line:#d8e0e2;
+  --accent:#0d6b66;
+  --accent-soft:#dcefed;
+  --marker:#ffe680;
+  --g-if:#2f64d6;
+  --g-vpp:#c2338a;
+  --ok:#1f8a4c;
+  --ok-soft:#e1f4e8;
+  --bad:#c8402f;
+  --bad-soft:#fbe5e1;
+  --font-display:"Bricolage Grotesque", "Noto Sans TC", system-ui, sans-serif;
+  --font-read:"Source Serif 4", Georgia, "Noto Serif TC", serif;
+  --font-ui:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", sans-serif;
+  --scale:1;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111a1f; --card:#18242b; --ink:#e6eef0; --muted:#9aaab1; --line:#2c3b43;
+    --accent:#4cc3b8; --accent-soft:#173a3a; --marker:#6b5a12; --g-if:#7fa6ff; --g-vpp:#f17cc4;
+    --ok:#56c987; --ok-soft:#173326; --bad:#ff8a78; --bad-soft:#3a1f1b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111a1f; --card:#18242b; --ink:#e6eef0; --muted:#9aaab1; --line:#2c3b43;
+  --accent:#4cc3b8; --accent-soft:#173a3a; --marker:#6b5a12; --g-if:#7fa6ff; --g-vpp:#f17cc4;
+  --ok:#56c987; --ok-soft:#173326; --bad:#ff8a78; --bad-soft:#3a1f1b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:calc(16px * var(--scale))}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);line-height:1.6}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.2;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.title-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:22px 0 14px}
+.unit-tag{font-family:var(--font-display);font-weight:800;font-size:.85rem;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+h1{font-size:2rem;font-weight:800}
+.sub{color:var(--muted);font-size:.95rem}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;font-size:.85rem}
+.tbtn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;font-size:.95rem}
+nav.tabs a.on{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs a .n{font-family:var(--font-display);font-weight:800;color:var(--accent);margin-right:6px}
+
+main{padding:24px 0 120px}
+section.view{display:none}
+section.view.on{display:block}
+.block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.block h2{font-size:1.35rem;margin-bottom:4px}
+.block .hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:7px 14px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--accent)}
+.score{font-family:var(--font-display);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:12px;border-radius:3px}
+
+/* reading */
+.para{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.para:first-of-type{border-top:none}
+.pnum{font-family:var(--font-display);font-weight:800;color:var(--accent);font-size:1.1rem;padding-top:4px}
+.en{font-family:var(--font-read);font-size:1.22rem;line-height:1.85;margin:0;max-width:68ch}
+.zh{margin:8px 0 0;padding:10px 14px;background:var(--accent-soft);border-radius:8px;font-size:1rem;max-width:68ch}
+.zh[hidden]{display:none}
+.pctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pctl button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 12px;font-size:.82rem;color:var(--muted)}
+.pctl button:hover{border-color:var(--accent);color:var(--accent)}
+.q{margin-top:8px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--paper);border-radius:0 8px 8px 0;font-size:.98rem;max-width:68ch}
+.q[hidden]{display:none}
+.q .ans{color:var(--accent);font-weight:500}
+.q .ans[hidden]{display:none}
+
+.w{background:linear-gradient(transparent 55%, var(--marker) 55%);cursor:pointer;border-radius:2px;padding:0 1px}
+.w.rec{background:linear-gradient(transparent 70%, var(--line) 70%)}
+.w.ph{background:linear-gradient(transparent 55%, color-mix(in srgb, var(--accent) 30%, transparent) 55%)}
+.w:hover{outline:1px dashed var(--accent)}
+body.no-vocab .w{background:none}
+.g-if{text-decoration:underline 2px var(--g-if);text-underline-offset:5px}
+.g-vpp{text-decoration:underline 2px var(--g-vpp);text-underline-offset:5px}
+body.no-gram .g-if, body.no-gram .g-vpp{text-decoration:none}
+.gtag{font-family:var(--font-ui);font-size:.7rem;font-weight:700;border-radius:4px;padding:1px 5px;vertical-align:2px;color:#fff;cursor:pointer}
+.gtag.if{background:var(--g-if)}
+.gtag.vpp{background:var(--g-vpp)}
+body.no-gram .gtag{display:none}
+
+/* word card */
+#wordcard{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px, calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:16px 18px;z-index:50}
+#wordcard[hidden]{display:none}
+#wordcard .wc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#wordcard .wc-word{font-family:var(--font-display);font-weight:800;font-size:1.6rem}
+#wordcard .wc-kk{color:var(--muted)}
+#wordcard .wc-pos{font-size:.85rem;color:var(--accent);font-weight:700}
+#wordcard .wc-zh{font-size:1.15rem;font-weight:700;margin:4px 0}
+#wordcard .wc-en{color:var(--muted);font-size:.92rem}
+#wordcard .wc-ex{font-family:var(--font-read);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+#wordcard .wc-rel{font-size:.88rem;color:var(--muted);margin-top:6px}
+.wc-close{position:absolute;top:8px;right:10px;border:none;background:none;font-size:1.4rem;color:var(--muted);line-height:1}
+.say{border:1px solid var(--line);background:transparent;border-radius:999px;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;color:var(--accent)}
+.say svg{width:16px;height:16px}
+
+/* grammar boxes */
+.gbox{border-radius:10px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line)}
+.gbox.if{border-left:5px solid var(--g-if)}
+.gbox.vpp{border-left:5px solid var(--g-vpp)}
+.formula{font-family:var(--font-display);font-weight:600;font-size:1.15rem;margin:4px 0 6px}
+.gbox ul{margin:6px 0 0;padding-left:1.2rem}
+
+/* organizer */
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;text-align:left;font-size:.95rem;max-width:100%}
+.chip b{font-family:var(--font-display);color:var(--accent);margin-right:4px}
+.chip.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.chip.ok{background:var(--ok-soft);border-color:var(--ok)}
+.chip.no{background:var(--bad-soft);border-color:var(--bad)}
+.org{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.org .center{grid-column:1/-1;justify-self:center;font-family:var(--font-display);font-weight:800;font-size:1.3rem;background:var(--accent);color:#fff;border-radius:999px;padding:8px 22px}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:10px;min-height:110px;background:var(--paper);cursor:pointer}
+.slot.target{border-color:var(--accent)}
+.slot h3{font-size:1rem;margin-bottom:8px;color:var(--accent)}
+.slot h3 small{color:var(--muted);font-family:var(--font-ui);font-weight:400}
+@media (max-width:620px){.org{grid-template-columns:minmax(0,1fr)}}
+
+/* quiz */
+.qitem{padding:12px 0;border-top:1px solid var(--line)}
+.qitem:first-child{border-top:none}
+.qtext{font-size:1.05rem;margin-bottom:8px}
+.qtext .num{font-family:var(--font-display);font-weight:800;color:var(--accent);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 14px}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{font-size:.9rem;margin-top:6px;color:var(--muted)}
+.blank{display:inline-block;min-width:6em;border-bottom:2px solid var(--ink);text-align:center;font-weight:700;color:var(--accent)}
+input.fill{border:none;border-bottom:2px solid var(--ink);background:transparent;width:8.5em;text-align:center;font-weight:700;padding:0 4px;color:var(--accent)}
+input.fill.ok{border-bottom-color:var(--ok);color:var(--ok)}
+input.fill.no{border-bottom-color:var(--bad);color:var(--bad)}
+select.pick{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:2px 6px}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.flash{width:min(520px,100%);min-height:240px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.flash .big{font-family:var(--font-display);font-weight:800;font-size:2.4rem}
+.flash .kk{color:var(--muted)}
+.flash .zh2{font-size:1.5rem;font-weight:700}
+.flash .ex{font-family:var(--font-read);font-size:1.02rem;margin-top:10px;color:var(--muted)}
+.fc-count{font-variant-numeric:tabular-nums;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;background:transparent;padding:6px 12px;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+/* match */
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.mbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px;text-align:left}
+.mbtn.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.mbtn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);cursor:default}
+.mbtn.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.mbtn.shake{animation:none}}
+
+/* scramble */
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:8px;border-radius:8px}
+.answer-line{border:2px dashed var(--line);background:var(--paper)}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;font-family:var(--font-read);font-size:1.02rem}
+.answer-line.ok{border-color:var(--ok);background:var(--ok-soft)}
+.answer-line.no{border-color:var(--bad);background:var(--bad-soft)}
+
+.tf{display:inline-flex;gap:6px;margin-left:8px}
+.talk{font-family:var(--font-read);font-size:1.15rem}
+
+.plabel{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:2px}
+.tour{margin:8px 0 8px 3.15rem;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:68ch}
+.tour-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--accent);color:#fff;padding:10px 16px;font-family:var(--font-display);font-weight:800;font-size:1.2rem}
+.tour-head small{font-family:var(--font-ui);font-weight:400;font-size:.8rem;opacity:.85}
+.tt{width:100%;border-collapse:collapse;font-family:var(--font-read);font-size:1.05rem}
+.tt th{text-align:left;vertical-align:top;padding:10px 14px;width:9.5em;background:var(--accent-soft);font-family:var(--font-ui);font-size:.95rem;border-top:1px solid var(--line)}
+.tt td{padding:10px 14px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sched,.notice{margin:0;padding-left:1.1rem}
+.sched{list-style:none;padding-left:0}
+.sched li{padding:2px 0}
+.sched b{display:inline-block;width:3.2em;color:var(--accent);font-family:var(--font-ui)}
+@media (max-width:620px){.tour{margin-left:0}.tt th{width:6.5em}}
+.go-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--paper)}
+.go-box h3{font-size:1.05rem;color:var(--accent);margin-bottom:8px}
+.go-box p{margin:4px 0}
+.go-steps{margin:0;padding-left:1.4rem;display:grid;gap:8px}
+.go-steps li{padding-left:4px}
+.go-steps b{display:block}
+sup{color:var(--accent);font-weight:700;margin-right:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap title-row">
+    <div>
+      <div class="unit-tag">Unit 6 · Reading</div>
+      <h1>Spend a Night with Ocean Animals Around You</h1>
+      <div class="sub">和海洋動物共度一晚｜課文 p.136–138 互動教材｜<a href="../../#/home" style="color:var(--accent)">到複習平台練習 →</a></div>
+    </div>
+    <div class="tools" role="group" aria-label="顯示設定">
+      <button class="tbtn" id="fs-down" title="字變小">A−</button>
+      <button class="tbtn" id="fs-up" title="字變大（投影用）">A＋</button>
+      <button class="tbtn" id="t-vocab" aria-pressed="true">單字標示</button>
+      <button class="tbtn" id="t-gram" aria-pressed="true">文法標示</button>
+      <button class="tbtn" id="t-zh" aria-pressed="false">全部翻譯</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="單元">
+    <div class="wrap">
+      <a href="#reading" data-v="reading"><span class="n">1</span>課文</a>
+      <a href="#organizer" data-v="organizer"><span class="n">2</span>理解與組織圖</a>
+      <a href="#vocab" data-v="vocab"><span class="n">3</span>單字練習</a>
+      <a href="#phrases" data-v="phrases"><span class="n">4</span>片語練習</a>
+      <a href="#grammar" data-v="grammar"><span class="n">5</span>文法練習</a>
+      <a href="#text-practice" data-v="text-practice"><span class="n">6</span>課文練習</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 1 READING ============ -->
+<section class="view" id="v-reading">
+  <div class="block">
+    <h2>暖身 Warm-up</h2>
+    <p class="hint">上課前先問全班：</p>
+    <p class="talk">Have you ever been to an aquarium? Which sea animal do you like best?<br>如果可以在水族館過夜，你最想睡在哪一區？</p>
+  </div>
+
+  <div class="block">
+    <div class="legend">
+      <span><i class="sw" style="background:var(--marker)"></i>重點單字（點擊看解釋）</span>
+      <span><i class="sw" style="background:color-mix(in srgb, var(--accent) 30%, transparent)"></i>片語</span>
+      <span><i class="sw" style="background:var(--line)"></i>認識用單字</span>
+      <span><i class="sw" style="background:var(--g-if)"></i>spend / cost / take</span>
+      <span><i class="sw" style="background:var(--g-vpp)"></i>過去完成式 had + Vpp</span>
+    </div>
+    <div id="reading"></div>
+  </div>
+
+  <div class="block">
+    <h2>本課文法句</h2>
+    <p class="hint">課文中出現的兩個文法重點。點課文裡的彩色標籤也能跳到這裡。</p>
+    <div class="gbox if" id="gram-if">
+      <div class="formula" style="color:var(--g-if)">spend / cost / take 表示「花費」</div>
+      <ul>
+        <li><b>spend</b>：<b>人</b> + spend + 時間／錢 + V-ing ／ on + N</li>
+        <li><b>cost</b>：<b>事物</b> + cost (+ 人) + 錢 ／ It + costs (+ 人) + 錢 + to V</li>
+        <li><b>take</b>：<b>事物</b> + take (+ 人) + 時間 ／ It + takes (+ 人) + 時間 + to V</li>
+      </ul>
+      <ul>
+        <li>日記第 1 段：<i>The tour only <b>cost</b> me NT$2,080.</i>（事物 + cost + 人 + 錢）</li>
+        <li>日記第 2 段：<i>We <b>spent</b> about thirty minutes <b>looking</b> at each display.</i>（人 + spend + 時間 + V-ing）</li>
+      </ul>
+    </div>
+    <div class="gbox vpp" id="gram-vpp">
+      <div class="formula" style="color:var(--g-vpp)">S + had + Vpp（過去完成式）</div>
+      <div>兩件過去的事，<b>先發生</b>的用 had + Vpp，<b>後發生</b>的用過去式。也用來說「過去某時間點之前已完成／一直持續／曾有過的經驗」。</div>
+      <ul>
+        <li>日記第 1 段：<i>The tour only cost me NT$2,080 because I <b>had bought</b> a discounted ticket online a few months before.</i>（先買票，後參加）</li>
+        <li>日記第 2 段：<i>I <b>had always wondered</b> what sea animals felt like.</i>（摸到之前一直很好奇）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ORGANIZER ============ -->
+<section class="view" id="v-organizer">
+  <div class="block">
+    <h2>Graphic Organizer 組織圖</h2>
+    <p class="hint">依照課文填入正確的字詞，按「檢查」。</p>
+    <div class="org-sheet" id="go"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="go-check">檢查</button>
+      <button class="btn ghost" id="go-show">顯示答案</button>
+      <span class="score" id="go-score"></span>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Time Sequence 時間順序</h2>
+    <p class="hint">依照日記中發生的先後順序，點選 A–E。點上面的卡片可以拿回來。</p>
+    <div class="tiles answer-line" id="ts-ans"></div>
+    <div class="tiles" id="ts-bank"></div>
+    <div class="row"><button class="btn ghost" id="ts-reset">重來</button><span class="score" id="ts-score"></span></div>
+  </div>
+
+  <div class="block">
+    <h2>夜宿行程表快問快答</h2>
+    <p class="hint">看課文中的 Night Tour 資訊表回答。</p>
+    <div id="tq"></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="tq-score"></span><button class="btn ghost" id="tq-reset">重新作答</button></div>
+  </div>
+
+  <div class="block">
+    <h2>Let's Talk!</h2>
+    <p class="talk">Have you ever been to a marine museum before?</p>
+    <p class="hint">句型提示：Yes, I have. I went to ___ with ___. My favorite part was ___. ／ No, I haven't, but I would like to see ___.</p>
+  </div>
+</section>
+
+<!-- ============ 3 VOCAB ============ -->
+<section class="view" id="v-vocab">
+  <div class="block">
+    <h2>單字閃卡</h2>
+    <p class="hint">點卡片翻面。可切換先看英文或先看中文。</p>
+    <div class="fc-wrap">
+      <div class="row">
+        <div class="seg" role="group" aria-label="卡片範圍">
+          <button data-set="prod" aria-pressed="true">課本單字 15</button>
+          <button data-set="rec" aria-pressed="false">認識用 11</button>
+        </div>
+        <div class="seg" role="group" aria-label="正面">
+          <button data-front="en" aria-pressed="true">英→中</button>
+          <button data-front="zh" aria-pressed="false">中→英</button>
+        </div>
+      </div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="翻面"></div>
+      <div class="row">
+        <button class="btn ghost" id="fc-prev">← 上一張</button>
+        <span class="fc-count" id="fc-count"></span>
+        <button class="btn ghost" id="fc-next">下一張 →</button>
+        <button class="btn ghost" id="fc-shuf">洗牌</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>單字選擇題</h2>
+    <p class="hint">選出最適合的單字（例句取自課本單字頁）。</p>
+    <div id="vq"></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="vq-score"></span><button class="btn ghost" id="vq-reset">重新作答</button></div>
+  </div>
+
+  <div class="block">
+    <h2>拼字挑戰</h2>
+    <p class="hint">看中文和第一個字母，拼出完整單字，按 Enter 或「檢查」。</p>
+    <div id="sp"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="sp-check">檢查</button><button class="btn ghost" id="sp-show">顯示答案</button><span class="score" id="sp-score"></span></div>
+  </div>
+</section>
+
+<!-- ============ 4 PHRASES ============ -->
+<section class="view" id="v-phrases">
+  <div class="block">
+    <h2>片語配對</h2>
+    <p class="hint">左邊點一個片語，右邊點它的意思。（sell out 是課文出現的補充片語）</p>
+    <div class="match" id="match"><div class="col" id="m-l"></div><div class="col" id="m-r"></div></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="m-score"></span><button class="btn ghost" id="m-reset">重新配對</button></div>
+  </div>
+  <div class="block">
+    <h2>片語填空</h2>
+    <p class="hint">依照中文意思，選出正確的片語（注意動詞變化）。</p>
+    <div id="pq"></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="pq-score"></span><button class="btn ghost" id="pq-reset">重新作答</button></div>
+  </div>
+  <div class="block">
+    <h2>字首 a-</h2>
+    <p class="hint">a- 加在動詞或名詞前，變成形容詞。點選正確的形容詞。</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<!-- ============ 5 GRAMMAR ============ -->
+<section class="view" id="v-grammar">
+  <div class="block">
+    <h2>A. spend / cost / take：選出正確的字</h2>
+    <p class="hint">先看主詞是「人」還是「事物」，再看花的是「時間」還是「錢」。</p>
+    <div id="ga"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="ga-check">檢查</button><button class="btn ghost" id="ga-reset">重來</button><span class="score" id="ga-score"></span></div>
+  </div>
+  <div class="block">
+    <h2>B. 句子重組</h2>
+    <p class="hint">依序點選字塊組成句子。點上面的字塊可以拿回來。</p>
+    <div id="sc"></div>
+  </div>
+  <div class="block">
+    <h2>C. 哪件事先發生？</h2>
+    <p class="hint">用 had + Vpp 的那件事比較早發生。</p>
+    <div id="gc"></div>
+  </div>
+  <div class="block">
+    <h2>D. 過去完成式：填入正確的動詞</h2>
+    <p class="hint">依提示寫出 had + Vpp（有 never／always 時要放在 had 後面）。</p>
+    <div id="gd"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="gd-check">檢查</button><button class="btn ghost" id="gd-show">顯示答案</button><span class="score" id="gd-score"></span></div>
+  </div>
+</section>
+
+<!-- ============ 6 TEXT PRACTICE ============ -->
+<section class="view" id="v-text-practice">
+  <div class="block">
+    <h2>是非題 True or False</h2>
+    <p class="hint">根據課文內容判斷。</p>
+    <div id="tf"></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="tf-score"></span><button class="btn ghost" id="tf-reset">重新作答</button></div>
+  </div>
+  <div class="block">
+    <h2>課文挖空</h2>
+    <p class="hint">回想課文，填入缺少的單字或片語（字首已提示）。可以先回「課文」分頁複習。</p>
+    <div id="cz" style="font-family:var(--font-read);font-size:1.12rem;line-height:2.2"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="cz-check">檢查</button><button class="btn ghost" id="cz-show">顯示答案</button><span class="score" id="cz-score"></span></div>
+  </div>
+  <div class="block">
+    <h2>段落排序</h2>
+    <p class="hint">依照課文順序，點選各部分的大意。</p>
+    <div class="tiles answer-line" id="po-ans"></div>
+    <div class="tiles" id="po-bank"></div>
+    <div class="row"><button class="btn ghost" id="po-reset">重來</button><span class="score" id="po-score"></span></div>
+  </div>
+</section>
+</main>
+
+<div id="wordcard" hidden role="dialog" aria-label="單字解釋">
+  <button class="wc-close" aria-label="關閉">×</button>
+  <div id="wc-body"></div>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const V = {
+ biology:{w:"biology",kk:"[baɪ`ɑlədʒɪ]",pos:"n. [U]",zh:"生物學",en:"the scientific study of living things",ex:"In high school, Harvey's favorite subject was biology because he was interested in learning about different creatures.",set:"prod",n:1},
+ unique:{w:"unique",kk:"[ju`nik]",pos:"adj.",zh:"獨特的；特有的",en:"unusual, very special; belonging to one person or place",ex:"The kiwi, which is unique to New Zealand, is a kind of bird that cannot fly.",rel:"be unique to… ……特有的",set:"prod",n:2},
+ staff:{w:"staff",kk:"[stæf]",pos:"n. [sing.][C]",zh:"(全體) 工作人員，職員",en:"all of the workers in an organization",ex:"The boss thanked the staff for their hard work and treated them to a big meal.",set:"prod",n:3},
+ interact:{w:"interact",kk:"[͵ɪntɚ`ækt]",pos:"vi.",zh:"互動，交流",en:"to talk or spend time with someone",ex:"Gary is friendly and always interacts well with others at school.",rel:"interact with ＋ 人／物 ／ interaction (n.) 互動",set:"prod",n:4},
+ regular:{w:"regular",kk:"[`rɛgjəlɚ]",pos:"adj.",zh:"一般的，正常的",en:"ordinary or usual",ex:"The library's regular hours are 9 a.m. to 5 p.m. on weekdays.",set:"prod",n:5},
+ fee:{w:"fee",kk:"[fi]",pos:"n. [C]",zh:"費用",en:"money paid for something",ex:"Ashley did not return the book on time, so she had to pay a late fee of NT$100.",set:"prod",n:6},
+ discount:{w:"discount",kk:"[`dɪskaʊnt]",pos:"n. [C]",zh:"折扣",en:"a reduction in the price of something",ex:"Ella used the money she saved from the discount on plane tickets to pay for her hotel room.",rel:"discount [dɪs`kaʊnt] (vt.) 打折扣 ／ discounted (adj.) 打折的",set:"prod",n:7},
+ schedule:{w:"schedule",kk:"[`skɛdʒʊl]",pos:"n. [C]",zh:"行程表；時刻表",en:"a list of planned activities or times",ex:"I won't be able to meet you for lunch because I have a very busy schedule today.",rel:"schedule (vt.) 安排，排定日程",set:"prod",n:8},
+ arrival:{w:"arrival",kk:"[ə`raɪvl̩]",pos:"n. [C][U]",zh:"抵達",en:"the moment when people get to a place",ex:"The team's arrival at the meeting was delayed due to traffic on the highway.",rel:"arrive (vi.) 抵達",set:"prod",n:9},
+ tunnel:{w:"tunnel",kk:"[`tʌnl̩]",pos:"n. [C]",zh:"隧道",en:"an underground passage",ex:"When a train goes into a tunnel, passengers can see nothing but darkness outside the window.",set:"prod",n:10},
+ souvenir:{w:"souvenir",kk:"[`suvə͵nɪr]",pos:"n. [C]",zh:"紀念品",en:"something that can remind someone of a place or an event",ex:"Tina bought a coffee mug as a souvenir of her trip to London.",rel:"a souvenir of… ……的紀念品",set:"prod",n:11},
+ university:{w:"university",kk:"[͵junə`vɝsətɪ]",pos:"n. [C][U]",zh:"大學",en:"a place where people study for a degree or do academic research",ex:"It usually takes four years to finish university in Taiwan.",rel:"SYN college",set:"prod",n:12},
+ retire:{w:"retire",kk:"[rɪ`taɪr]",pos:"vi.",zh:"退休",en:"to stop working, usually because you are older",ex:"Emma is planning to retire from her company this year because she is already sixty-five years old.",rel:"retired (adj.) 退休的 ／ retirement (n.) 退休生活",set:"prod",n:13},
+ last:{w:"last",kk:"[læst]",pos:"vi.",zh:"持續",en:"to continue happening",ex:"Remember to bring an umbrella when you go out. The heavy rain may last for several hours.",set:"prod",n:14},
+ memory:{w:"memory",kk:"[`mɛmərɪ]",pos:"n. [C]",zh:"回憶；記憶力",en:"something someone remembers from the past; the ability to remember things",ex:"The elementary school photo brought back lots of memories of Steven's childhood.",rel:"have a good memory 記憶力很好",set:"prod",n:15},
+ unforgettable:{w:"unforgettable",kk:"[͵ʌnfɚ`gɛtəbl̩]",pos:"adj.",zh:"難忘的",en:"hard to forget",ex:"Traveling alone was an unforgettable experience for Cindy. She learned a lot during her trip.",rel:"SYN memorable ↔ ANT forgettable",set:"rec"},
+ adventure:{w:"adventure",kk:"[əd`vɛntʃɚ]",pos:"n. [C][U]",zh:"冒險",en:"exciting and sometimes dangerous activities",ex:"Going on a working holiday to America was a great adventure for Ian.",set:"rec"},
+ generation:{w:"generation",kk:"[͵dʒɛnə`reʃən]",pos:"n. [C]",zh:"世代，一代",en:"all the people of a similar age",ex:"Many families have lived in this small town for generations. They don't want to move away.",set:"rec"},
+ marine:{w:"marine",kk:"[mə`rin]",pos:"adj.",zh:"海洋的",en:"relating to the sea",ex:"Marine animals need clean oceans.",set:"rec"},
+ aquarium:{w:"aquarium",kk:"[ə`kwɛrɪəm]",pos:"n. [C]",zh:"水族館",en:"a building where people can see fish and sea animals",ex:"We saw sharks at the aquarium.",set:"rec"},
+ "behind-the-scenes":{w:"behind-the-scenes",kk:"[bɪ`haɪnd ðə `sinz]",pos:"adj.",zh:"幕後的",en:"happening where the public cannot usually see",ex:"Visitors can get a behind-the-scenes look at the aquarium.",set:"rec"},
+ penguin:{w:"penguin",kk:"[`pɛngwɪn]",pos:"n. [C]",zh:"企鵝",en:"a black and white sea bird that cannot fly",ex:"The penguins could swim underwater so well.",set:"rec"},
+ crab:{w:"crab",kk:"[kræb]",pos:"n. [C]",zh:"螃蟹",en:"a sea animal with a hard shell and ten legs",ex:"The crab walked sideways on the sand.",set:"rec"},
+ starfish:{w:"starfish",kk:"[`stɑr͵fɪʃ]",pos:"n. [C]",zh:"海星",en:"a sea animal shaped like a star",ex:"The starfish felt rough but amazing.",set:"rec"},
+ "sea cucumber":{w:"sea cucumber",kk:"[si `kjukʌmbɚ]",pos:"n. [C]",zh:"海參",en:"a soft sea animal shaped like a cucumber",ex:"Sea cucumbers live on the sea floor.",set:"rec"},
+ seal:{w:"seal",kk:"[sil]",pos:"n. [C]",zh:"海豹",en:"a sea animal with smooth fur that eats fish",ex:"We watched the seal feeding show at 1:30.",set:"rec"},
+ "hurry up":{w:"hurry up",pos:"phr.",zh:"趕快",en:"to ask someone to be quicker",ex:"The guests are waiting for you. Hurry up and meet them downstairs.",set:"ph"},
+ "used to":{w:"used to",pos:"phr.",zh:"過去曾經",en:"showing what was true in the past but is not true now",ex:"Bill used to be my neighbor, but he moved away after he got a new job.",rel:"used to + 原形動詞；注意 be used to + V-ing 是「習慣於」",set:"ph"},
+ "fall asleep":{w:"fall asleep",pos:"phr.",zh:"睡著",en:"to start sleeping",ex:"Ivy was so tired that she fell asleep on the school bus.",rel:"fall-fell-fallen ／ 字首 a- + sleep → asleep",set:"ph"},
+ "watch over":{w:"watch over",pos:"phr.",zh:"保護；照顧",en:"to protect or to care for",ex:"Norton watched over his daughter as she played on the slide in the park.",set:"ph"},
+ "sell out":{w:"sell out",pos:"phr.",zh:"賣完（補充）",en:"to be all sold",ex:"The discounted tickets are likely to be sold out quickly.",rel:"be sold out 被賣光",set:"ph"}
+};
+
+/* paragraphs: [[text|key]] = vocab ; {if: ...} = spend/cost/take ; {vpp: ...} = had + Vpp */
+const P = [
+ {label:"廣告",en:`Are you interested in spending a night with fish and other [[marine|marine]] animals? The National Museum of Marine [[Biology|biology]] and [[Aquarium|aquarium]] offers night tours to people who want to have such a [[unique|unique]] experience. Visitors can get a [[behind-the-scenes|behind-the-scenes]] look at the aquarium after opening hours. Plenty of activities, such as watching the [[staff|staff]] feed animals or [[interacting|interact]] with ocean creatures, are also available for guests of all ages. The discounted tickets are likely to be [[sold out|sell out]] quickly, so [[hurry up|hurry up]]! Book your night tour today!`,
+  zh:"你有興趣和魚類及其他海洋動物共度一晚嗎？國立海洋生物博物館為想擁有這種獨特體驗的人提供夜宿行程。遊客可以在閉館後一窺水族館的幕後樣貌。還有許多活動，例如觀看工作人員餵食動物，或和海洋生物互動，適合各年齡層的旅客。優惠票很可能很快就會賣光，所以要趕快！今天就預訂你的夜宿行程吧！",
+  q:"What can visitors do on the night tour?",a:"They can get a behind-the-scenes look at the aquarium after opening hours, watch the staff feed animals, and interact with ocean creatures."},
+ {label:"日記 1",en:`Last night, I went on a night tour at the National Museum of Marine Biology and Aquarium. {if:The tour only cost me NT$2,080} because {vpp:I had bought a discounted ticket online} a few months before.`,
+  zh:"親愛的日記：昨晚我參加了國立海洋生物博物館的夜宿行程。這趟行程只花了我新臺幣 2,080 元，因為我幾個月前就在網路上買了優惠票。",
+  q:"Why did the tour only cost the writer NT$2,080?",a:"Because the writer had bought a discounted (early-bird) ticket online a few months before."},
+ {label:"日記 2",en:`Our tour guide, Jason, knew everything about marine animals. He [[used to|used to]] teach [[biology|biology]] at a [[university|university]], but he [[retired|retire]] last year. The guided tour [[lasted|last]] one and a half hours, and {if:we spent about thirty minutes looking at each display}. At the beginning of the tour, I enjoyed watching colorful fish swimming among the rocks and water plants in the Underwater [[Tunnel|tunnel]]. Then, we got to the Touch Pool. I thought that we wouldn't be able to touch anything in the museum, but Jason said we could gently touch the sea animals there. {vpp:I had always wondered} what sea animals felt like, so I was quite excited. The [[crabs|crab]], [[starfish|starfish]], and [[sea cucumbers|sea cucumber]] felt strange but amazing. My favorite [[memory|memory]] of the tour was our visit to the [[Penguin|penguin]] Island. I was surprised that the penguins could swim underwater so well. I could never get tired of watching them. After dinner, I even made my own sand painting of the island. It was a [[souvenir|souvenir]] of this [[unforgettable|unforgettable]] experience.`,
+  zh:"我們的導覽員 Jason 對海洋動物無所不知。他以前在大學教生物學，但去年退休了。導覽持續了一個半小時，我們在每個展區大約花三十分鐘參觀。導覽一開始，我很喜歡看色彩繽紛的魚在海底隧道的岩石和水草之間游動。接著我們來到觸摸池。我原本以為博物館裡什麼都不能摸，但 Jason 說我們可以輕輕觸摸那裡的海洋動物。我一直很好奇海洋動物摸起來是什麼感覺，所以相當興奮。螃蟹、海星和海參摸起來很奇怪，但很神奇。這趟行程我最喜歡的回憶是參觀企鵝島。我很驚訝企鵝在水裡游得那麼好，我怎麼看都看不膩。晚餐後，我甚至做了一幅企鵝島的沙畫。它是這次難忘經驗的紀念品。",
+  q:"What was the writer's favorite memory? What souvenir did the writer make?",a:"The visit to the Penguin Island. The writer made a sand painting of the island."},
+ {label:"日記 3",en:`At night, I slept on the floor next to the Whale Pool. I watched the whale dance in the water for a few minutes before I [[fell asleep|fall asleep]]. This [[adventure|adventure]] made me realize the beauty of marine life and the importance of [[watching over|watch over]] our oceans for future [[generations|generation]].`,
+  zh:"晚上，我睡在鯨魚池旁的地板上。睡著前，我看鯨魚在水中跳舞了幾分鐘。這次冒險讓我體會到海洋生物的美，以及為了後代子孫守護海洋的重要性。",
+  q:"What did the writer learn from this adventure?",a:"The beauty of marine life and the importance of watching over our oceans for future generations."}
+];
+/* 夜宿資訊表（課本 p.137） */
+const TOUR = {
+ rows:[["Time","All year","全年"],["[[Regular|regular]] [[fee|fee]]","NT$2,480 / adult; NT$1,190 / child","一般票價"],["Early-bird [[discount|discount]]","NT$2,080 / adult; NT$790 / child","早鳥優惠"]],
+ sched:[["16:20","[[Arrival|arrival]] at the museum"],["16:30","Guided tour begins: Underwater [[Tunnel|tunnel]], Whale Pool"],["17:00","Touch Pool"],["17:30","[[Penguin|penguin]] Island"],["18:00","Guided tour ends: dinner and free time"],["19:00","DIY course: make your own [[souvenir|souvenir]]"],["20:00","Enjoy late-night snacks and a big-screen movie"],["22:00","Bedtime"]],
+ notice:["Guests can choose where to sleep. Sleeping bags and pillows will be provided.","The lights will be turned off at 12:30 a.m.","Don't forget to bring a change of clothes, a toothbrush, and toothpaste."]
+};
+</script>
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, attrs={}, html="") => { const e=document.createElement(tag); for(const k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html) e.innerHTML=html; return e; };
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const norm = s => s.trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").replace(/[.!]$/,"");
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let AUD={}, cur=null;
+fetch("audio.json").then(r=>r.json()).then(j=>AUD=j).catch(()=>{});
+function play(key){ try{ if(cur){cur.pause();} const b=AUD[key]; if(!b) return speakFallback(key); cur=new Audio("data:audio/mpeg;base64,"+b); cur.play().catch(()=>speakFallback(key)); }catch(e){} }
+/* 沒有錄好的語音時，改用裝置的英文聲音（有 Aaron 就用 Aaron） */
+function speakFallback(key){ try{ const t=key.slice(0,1), k=key.slice(2); let text="";
+  if(t==="w") text=V[k].w; else if(t==="x") text=V[k].ex; else if(t==="p") text=document.querySelectorAll(".para .en")[+k].textContent.replace(/\b(spend\/cost\/take|had \+ Vpp)\s/g,"");
+  speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=.9;
+  const a=speechSynthesis.getVoices().find(v=>/^Aaron\b/.test(v.name)); if(a) u.voice=a;
+  speechSynthesis.speak(u); }catch(e){} }
+
+/* ---------- reading ---------- */
+function vocabSpans(s){ return s.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,t,k)=>{ const c = V[k].set==="rec"?"w rec":V[k].set==="ph"?"w ph":"w"; return `<span class="${c}" data-k="${k}" tabindex="0" role="button">${t}</span>`; }); }
+function renderPara(s){
+  s = vocabSpans(s);
+  s = s.replace(/\{if:([^}]+)\}/g,'<span class="gtag if" data-jump="gram-if" title="spend / cost / take">spend/cost/take</span> <span class="g-if">$1</span>');
+  s = s.replace(/\{vpp:([^}]+)\}/g,'<span class="gtag vpp" data-jump="gram-vpp" title="過去完成式">had + Vpp</span> <span class="g-vpp">$1</span>');
+  return s;
+}
+const R = $("#reading");
+function addPara(p,i){
+  const d = el("div",{class:"para"});
+  d.innerHTML = `<div class="pnum">${i+1}</div><div>
+    <div class="plabel">${p.label}</div>
+    ${p.label.startsWith("日記 1")?'<p class="en" style="margin-bottom:4px"><i>Dear Diary,</i></p>':''}
+    <p class="en">${renderPara(p.en)}</p>
+    <div class="pctl">
+      <button data-act="zh">中文翻譯</button>
+      <button data-act="q">段落提問</button>
+      <button data-act="read">朗讀本段</button>
+    </div>
+    <p class="zh" hidden>${p.zh}</p>
+    <div class="q" hidden><b>Q:</b> ${p.q}<br><button class="tbtn" data-act="ans" style="margin-top:6px">看參考答案</button> <span class="ans" hidden>${p.a}</span></div>
+  </div>`;
+  d.querySelector('[data-act="zh"]').onclick=()=>{const z=d.querySelector(".zh"); z.hidden=!z.hidden;};
+  d.querySelector('[data-act="q"]').onclick=()=>{const z=d.querySelector(".q"); z.hidden=!z.hidden;};
+  d.querySelector('[data-act="ans"]').onclick=()=>{const z=d.querySelector(".ans"); z.hidden=!z.hidden;};
+  d.querySelector('[data-act="read"]').onclick=()=>play("p:"+i);
+  R.appendChild(d);
+}
+addPara(P[0],0);
+/* 資訊表 */
+(function(){
+  const d=el("div",{class:"tour"});
+  d.innerHTML=`<div class="tour-head"><span>Night Tour</span><small>課本 p.137 夜宿資訊</small></div>
+   <table class="tt"><tbody>${TOUR.rows.map(r=>`<tr><th>${vocabSpans(r[0])}</th><td>${r[1]} <span class="hint">${r[2]}</span></td></tr>`).join("")}
+   <tr><th>${vocabSpans("[[Schedule|schedule]]")}</th><td><ul class="sched">${TOUR.sched.map(s=>`<li><b>${s[0]}</b> ${vocabSpans(s[1])}</li>`).join("")}</ul></td></tr>
+   <tr><th>Notice</th><td><ol class="notice">${TOUR.notice.map(n=>`<li>${n}</li>`).join("")}</ol></td></tr></tbody></table>`;
+  R.appendChild(d);
+})();
+P.slice(1).forEach((p,i)=>addPara(p,i+1));
+
+function showWord(k){
+  const v=V[k];
+  $("#wc-body").innerHTML = `<div class="wc-head"><span class="wc-word">${v.w}</span>${v.kk?`<span class="wc-kk">${v.kk}</span>`:""}<span class="wc-pos">${v.pos}</span><button class="say" aria-label="發音">${SPK}</button></div>
+   <div class="wc-zh">${v.zh}</div><div class="wc-en">${v.en}</div>
+   ${v.rel?`<div class="wc-rel">${v.rel}</div>`:""}
+   <div class="wc-ex"><button class="say say-ex" aria-label="朗讀例句" style="width:26px;height:26px;margin-right:6px;vertical-align:-6px">${SPK}</button>${v.ex}</div>`;
+  $("#wc-body .say").onclick=()=>play("w:"+k); $("#wc-body .say-ex").onclick=()=>play("x:"+k);
+  $("#wordcard").hidden=false;
+}
+document.addEventListener("click",e=>{
+  const w=e.target.closest(".w"); if(w){ showWord(w.dataset.k); return; }
+  const j=e.target.closest("[data-jump]"); if(j){ document.getElementById(j.dataset.jump).scrollIntoView({behavior:"smooth",block:"center"}); }
+});
+document.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ") && e.target.classList?.contains("w")){ e.preventDefault(); showWord(e.target.dataset.k); }
+  if(e.key==="Escape") $("#wordcard").hidden=true;
+});
+$(".wc-close").onclick=()=>$("#wordcard").hidden=true;
+
+/* ---------- toolbar ---------- */
+let scale=1;
+try{ const s=parseFloat(localStorage.getItem("u6scale")); if(s) scale=s; }catch(e){}
+const applyScale=()=>{ document.documentElement.style.setProperty("--scale",scale); try{localStorage.setItem("u6scale",scale);}catch(e){} };
+applyScale();
+$("#fs-up").onclick=()=>{scale=Math.min(1.6,+(scale+.1).toFixed(2));applyScale();};
+$("#fs-down").onclick=()=>{scale=Math.max(.8,+(scale-.1).toFixed(2));applyScale();};
+function toggleBtn(id,fn){ const b=$(id); b.onclick=()=>{ const on=b.getAttribute("aria-pressed")!=="true"; b.setAttribute("aria-pressed",on); fn(on); }; }
+toggleBtn("#t-vocab",on=>document.body.classList.toggle("no-vocab",!on));
+toggleBtn("#t-gram",on=>document.body.classList.toggle("no-gram",!on));
+toggleBtn("#t-zh",on=>$$(".zh").forEach(z=>z.hidden=!on));
+
+/* ---------- routing ---------- */
+const views=["reading","organizer","vocab","phrases","grammar","text-practice"];
+function route(){ const h=location.hash.slice(1); const v=views.includes(h)?h:"reading";
+  $$("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  $$("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+  $("#wordcard").hidden=true; }
+addEventListener("hashchange",()=>{route();scrollTo({top:0});}); route();
+
+/* ---------- generic MCQ ---------- */
+function mcq(container, items, scoreEl, opts={}){
+  const box=$(container); box.innerHTML=""; let right=0;
+  const upd=()=>{ const se=scoreEl&&$(scoreEl); if(se) se.textContent=`${right} / ${items.length}`; };
+  items.forEach((it,i)=>{
+    const q=el("div",{class:"qitem"});
+    q.innerHTML=`<div class="qtext"><span class="num">${i+1}</span>${it.q}${it.zh?`<div class="hint" style="margin:2px 0 0">${it.zh}</div>`:""}</div><div class="opts"></div><div class="fb"></div>`;
+    const o=q.querySelector(".opts");
+    (opts.noShuffle?it.o:shuffle(it.o)).forEach(op=>{
+      const b=el("button",{class:"opt"},op);
+      b.onclick=()=>{
+        if(q.dataset.done) return;
+        if(op===it.a){ b.classList.add("ok"); q.dataset.done=1; if(!q.dataset.miss) right++;
+          o.querySelectorAll("button").forEach(x=>x.disabled=true);
+          if(it.fb) q.querySelector(".fb").textContent=it.fb;
+          if(opts.fill && q.querySelector(".blank")) q.querySelector(".blank").textContent=op;
+        } else { b.classList.add("no"); b.disabled=true; q.dataset.miss=1; }
+        upd();
+      };
+      o.appendChild(b);
+    });
+    box.appendChild(q);
+  });
+  upd();
+}
+const B='<span class="blank">　</span>';
+/* 填空檢查（可接受多個答案，用 | 分隔） */
+function checkInputs(sel, scoreSel){ let r=0; const ins=$$(sel); ins.forEach(i=>{ const ok=i.dataset.a.split("|").some(a=>norm(a)===norm(i.value)); i.classList.toggle("ok",ok); i.classList.toggle("no",!ok); if(ok) r++; }); $(scoreSel).textContent=`${r} / ${ins.length}`+(r===ins.length?"，全對！":""); }
+function showInputs(sel){ $$(sel).forEach(i=>{ i.value=i.dataset.a.split("|")[0]; i.classList.remove("no"); i.classList.add("ok"); }); }
+const inp=(ans,w=8)=>`<input class="fill" data-a="${ans}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+
+/* ---------- order game (tiles) ---------- */
+function orderGame(ansSel, bankSel, scoreSel, items, okMsg){
+  const A=$(ansSel),Bk=$(bankSel); A.innerHTML=""; Bk.innerHTML=""; A.classList.remove("ok","no"); $(scoreSel).textContent="";
+  shuffle(items.map((t,i)=>({t,i}))).forEach(o=>{ const t=el("button",{class:"tile","data-j":o.i},o.t); t.style.fontFamily="var(--font-ui)";
+    t.onclick=()=>{ (t.parentElement===Bk?A:Bk).appendChild(t); A.classList.remove("ok","no"); $(scoreSel).textContent="";
+      if(!Bk.children.length){ const ok=[...A.children].every((x,k)=>+x.dataset.j===k); A.classList.add(ok?"ok":"no"); $(scoreSel).textContent=ok?okMsg:"順序不對，點卡片調整看看。"; } };
+    Bk.appendChild(t); });
+}
+
+/* ---------- organizer ---------- */
+$("#go").innerHTML=`
+ <div class="go-box"><h3>The Introduction of the Night Tour</h3>
+  <p>· Place: The National Museum of Marine Biology and Aquarium</p>
+  <p>· Selling Point: Guests can take part in various activities at the museum after <sup>1</sup>${inp("opening hours|closing time",8)}.</p></div>
+ <div class="go-box"><h3>The Experience of the Night Tour</h3>
+  <ol class="go-steps">
+   <li><b>Underwater Tunnel</b>The writer enjoyed watching colorful fish swim.</li>
+   <li><b>Touch Pool</b>The writer touched the sea animals, such as crabs and starfish.</li>
+   <li><b><sup>2</sup>${inp("Penguin Island|the Penguin Island",8)}</b>The writer saw the penguins swim.</li>
+   <li><b>Sand Painting Class</b>The writer made a <sup>3</sup>${inp("souvenir|sand painting",7)}.</li>
+   <li><b>Next to the Whale Pool</b>The writer watched the whale dance before <sup>4</sup>${inp("falling asleep|fell asleep|the writer fell asleep|he fell asleep|she fell asleep|sleeping",8)}.</li>
+  </ol></div>
+ <div class="go-box"><h3>The Thoughts on this Special Experience</h3>
+  <p>· The writer learned to appreciate the beauty of marine life.</p>
+  <p>· It's important to <sup>5</sup>${inp("watch over|protect",7)} oceans for future generations.</p></div>`;
+$$("#go input").forEach(i=>i.onkeydown=e=>{ if(e.key==="Enter") $("#go-check").click(); });
+$("#go-check").onclick=()=>checkInputs("#go input","#go-score");
+$("#go-show").onclick=()=>{ showInputs("#go input"); $("#go-score").textContent="1 opening hours｜2 Penguin Island｜3 souvenir（sand painting）｜4 falling asleep｜5 watch over"; };
+
+/* time sequence */
+const TS=["C  I watched colorful fish swim in the Underwater Tunnel.","B  I gently touched the sea animals in the Touch Pool.","D  I saw penguins swim underwater at the Penguin Island.","A  I made my own souvenir in the sand painting class.","E  I slept in a sleeping bag on the floor next to the Whale Pool."];
+const tsInit=()=>orderGame("#ts-ans","#ts-bank","#ts-score",TS,"正確！C → B → D → A → E"); tsInit(); $("#ts-reset").onclick=tsInit;
+
+/* tour quiz */
+const TQ=[
+ {q:"How much is a <b>regular</b> ticket for an adult?",o:["NT$2,480","NT$2,080","NT$1,190","NT$790"],a:"NT$2,480"},
+ {q:"How much is an <b>early-bird</b> ticket for a child?",o:["NT$790","NT$1,190","NT$2,080","NT$2,480"],a:"NT$790"},
+ {q:"What time does the guided tour begin?",o:["16:30","16:20","17:00","18:00"],a:"16:30",fb:"16:20 是抵達時間，16:30 導覽才開始。"},
+ {q:"What can guests do at 19:00?",o:["Make their own souvenir","Visit the Touch Pool","Watch a movie","Go to bed"],a:"Make their own souvenir"},
+ {q:"When will the lights be turned off?",o:["12:30 a.m.","10:00 p.m.","8:00 p.m.","6:00 p.m."],a:"12:30 a.m.",fb:"22:00 是 Bedtime，但熄燈時間是 12:30 a.m.。"},
+ {q:"Betty books early-bird tickets for one adult and one child. How much does she pay?",o:["NT$2,870","NT$3,670","NT$2,080","NT$3,270"],a:"NT$2,870",fb:"2,080 + 790 = 2,870（課本 Conversation）"}
+];
+const tqInit=()=>mcq("#tq",TQ,"#tq-score"); tqInit(); $("#tq-reset").onclick=tqInit;
+
+/* ---------- flashcards ---------- */
+let fcSet="prod", fcFront="en", fcList=[], fcI=0, fcFlip=false;
+function fcBuild(){ fcList=Object.keys(V).filter(k=>V[k].set===fcSet).sort((a,b)=>(V[a].n||0)-(V[b].n||0)); fcI=0; fcFlip=false; fcDraw(); }
+function fcDraw(){
+  const v=V[fcList[fcI]]; const f=$("#flash");
+  const enSide=`<div><div class="big">${v.w}</div><div class="kk">${v.kk||""} <span style="color:var(--accent);font-weight:700">${v.pos}</span></div><div style="margin-top:10px"><button class="say" aria-label="發音">${SPK}</button></div></div>`;
+  const zhSide=`<div><div class="zh2">${v.zh}</div><div class="hint" style="margin:4px 0 0">${v.en}</div>${fcFlip?`<div class="ex">${v.ex}</div>`:""}</div>`;
+  const showEn = (fcFront==="en") !== fcFlip;
+  f.innerHTML = showEn ? (fcFlip? `<div>${enSide}<div class="zh2" style="font-size:1.1rem;margin-top:8px">${v.zh}</div></div>`: enSide) : zhSide;
+  const say=f.querySelector(".say"); if(say) say.onclick=e=>{e.stopPropagation();play("w:"+fcList[fcI]);};
+  $("#fc-count").textContent=`${fcI+1} / ${fcList.length}`;
+}
+$("#flash").onclick=()=>{fcFlip=!fcFlip;fcDraw();};
+$("#flash").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();fcFlip=!fcFlip;fcDraw();} if(e.key==="ArrowRight")$("#fc-next").click(); if(e.key==="ArrowLeft")$("#fc-prev").click(); };
+$("#fc-next").onclick=()=>{fcI=(fcI+1)%fcList.length;fcFlip=false;fcDraw();};
+$("#fc-prev").onclick=()=>{fcI=(fcI-1+fcList.length)%fcList.length;fcFlip=false;fcDraw();};
+$("#fc-shuf").onclick=()=>{fcList=shuffle(fcList);fcI=0;fcFlip=false;fcDraw();};
+$$("[data-set]").forEach(b=>b.onclick=()=>{ $$("[data-set]").forEach(x=>x.setAttribute("aria-pressed",x===b)); fcSet=b.dataset.set; fcBuild(); });
+$$("[data-front]").forEach(b=>b.onclick=()=>{ $$("[data-front]").forEach(x=>x.setAttribute("aria-pressed",x===b)); fcFront=b.dataset.front; fcFlip=false; fcDraw(); });
+fcBuild();
+
+/* ---------- vocab quiz ---------- */
+const VQ=[
+ {q:`In high school, Harvey's favorite subject was ${B} because he was interested in learning about different creatures.`,o:["biology","memory","adventure","souvenir"],a:"biology"},
+ {q:`The kiwi, which is ${B} to New Zealand, is a kind of bird that cannot fly.`,o:["unique","regular","retired","unforgettable"],a:"unique"},
+ {q:`The boss thanked the ${B} for their hard work and treated them to a big meal.`,o:["staff","generation","tunnel","fee"],a:"staff"},
+ {q:`Gary is friendly and always ${B} well with others at school.`,o:["interacts","retires","lasts","schedules"],a:"interacts"},
+ {q:`The library's ${B} hours are 9 a.m. to 5 p.m. on weekdays.`,o:["regular","unique","marine","unforgettable"],a:"regular"},
+ {q:`Ashley did not return the book on time, so she had to pay a late ${B} of NT$100.`,o:["fee","discount","memory","schedule"],a:"fee"},
+ {q:`Ella used the money she saved from the ${B} on plane tickets to pay for her hotel room.`,o:["discount","arrival","tunnel","generation"],a:"discount"},
+ {q:`I won't be able to meet you for lunch because I have a very busy ${B} today.`,o:["schedule","souvenir","staff","biology"],a:"schedule"},
+ {q:`The team's ${B} at the meeting was delayed due to traffic on the highway.`,o:["arrival","adventure","fee","memory"],a:"arrival"},
+ {q:`When a train goes into a ${B}, passengers can see nothing but darkness outside the window.`,o:["tunnel","university","souvenir","discount"],a:"tunnel"},
+ {q:`Tina bought a coffee mug as a ${B} of her trip to London.`,o:["souvenir","schedule","fee","staff"],a:"souvenir"},
+ {q:`It usually takes four years to finish ${B} in Taiwan.`,o:["university","biology","generation","arrival"],a:"university"},
+ {q:`Emma is planning to ${B} from her company this year because she is already sixty-five years old.`,o:["retire","interact","last","discount"],a:"retire"},
+ {q:`Remember to bring an umbrella. The heavy rain may ${B} for several hours.`,o:["last","retire","interact","schedule"],a:"last"},
+ {q:`The elementary school photo brought back lots of ${B} of Steven's childhood.`,o:["memories","fees","tunnels","schedules"],a:"memories"},
+ {q:`Traveling alone was an ${B} experience for Cindy. She learned a lot during her trip.`,o:["unforgettable","regular","marine","retired"],a:"unforgettable"},
+ {q:`Many families have lived in this small town for ${B}. They don't want to move away.`,o:["generations","memories","discounts","souvenirs"],a:"generations"}
+];
+const vqInit=()=>mcq("#vq",shuffle(VQ),"#vq-score",{fill:true}); vqInit(); $("#vq-reset").onclick=vqInit;
+
+/* ---------- spelling ---------- */
+const SP=Object.keys(V).filter(k=>V[k].set==="prod"||["unforgettable","adventure","generation"].includes(k));
+function spInit(){
+  const box=$("#sp"); box.innerHTML=""; $("#sp-score").textContent="";
+  shuffle(SP).slice(0,8).forEach((k,i)=>{
+    const v=V[k]; const d=el("div",{class:"qitem"});
+    d.innerHTML=`<div class="qtext"><span class="num">${i+1}</span>${v.zh} <span class="hint">(${v.pos})</span>　<b>${v.w[0]}</b><input class="fill" data-a="${v.w}" aria-label="${v.zh}" autocomplete="off" autocapitalize="off" spellcheck="false"> <button class="say" aria-label="聽發音">${SPK}</button></div>`;
+    d.querySelector(".say").onclick=()=>play("w:"+k);
+    d.querySelector("input").onkeydown=e=>{ if(e.key==="Enter") $("#sp-check").click(); };
+    box.appendChild(d);
+  });
+}
+$("#sp-check").onclick=()=>{ let r=0; const ins=$$("#sp input"); ins.forEach(i=>{ const ok=norm(i.dataset.a[0]+i.value)===i.dataset.a||norm(i.value)===i.dataset.a; i.classList.toggle("ok",ok); i.classList.toggle("no",!ok); if(ok) r++; }); $("#sp-score").textContent=`${r} / ${ins.length}`; };
+$("#sp-show").onclick=()=>$$("#sp input").forEach(i=>{i.value=i.dataset.a.slice(1);i.classList.remove("no");i.classList.add("ok");});
+spInit();
+
+/* ---------- phrases ---------- */
+const PH=["hurry up","used to","fall asleep","watch over","sell out"];
+function matchInit(){
+  const L=$("#m-l"),Rr=$("#m-r"); L.innerHTML=""; Rr.innerHTML=""; let sel=null, got=0; $("#m-score").textContent=`0 / ${PH.length}`;
+  shuffle(PH).forEach(k=>{ const b=el("button",{class:"mbtn","data-k":k},V[k].w); b.onclick=()=>{ if(b.classList.contains("done"))return; $$("#m-l .mbtn").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); sel=k; }; L.appendChild(b); });
+  shuffle(PH).forEach(k=>{ const b=el("button",{class:"mbtn","data-k":k},V[k].zh); b.onclick=()=>{ if(!sel||b.classList.contains("done"))return;
+      if(sel===k){ b.classList.add("done"); const l=$(`#m-l .mbtn[data-k="${CSS.escape(k)}"]`); l.classList.remove("sel"); l.classList.add("done"); sel=null; got++; $("#m-score").textContent=`${got} / ${PH.length}`+(got===PH.length?"，完成！":""); }
+      else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); } };
+    Rr.appendChild(b); });
+}
+matchInit(); $("#m-reset").onclick=matchInit;
+
+const PQ=[
+ {q:`The guests are waiting for you. ${B} and meet them downstairs.`,zh:"客人在等你了。快點下樓去見他們。",o:["Hurry up","Fall asleep","Watch over","Used to"],a:"Hurry up"},
+ {q:`Bill ${B} be my neighbor, but he moved away after he got a new job.`,zh:"Bill 以前是我的鄰居，但他找到新工作後搬走了。",o:["used to","hurried up","fell asleep","watched over"],a:"used to"},
+ {q:`Ivy was so tired that she ${B} on the school bus.`,zh:"Ivy 累到在校車上睡著了。",o:["fell asleep","hurried up","watched over","sold out"],a:"fell asleep"},
+ {q:`Norton ${B} his daughter as she played on the slide in the park.`,zh:"Norton 在女兒玩溜滑梯時照看著她。",o:["watched over","used to","fell asleep","sold out"],a:"watched over"},
+ {q:`The concert tickets were all ${B} in ten minutes.`,zh:"演唱會門票十分鐘內就全部賣完了。",o:["sold out","fallen asleep","hurried up","watched over"],a:"sold out"},
+ {q:`We should ${B} our oceans for future generations.`,zh:"我們應該為後代子孫守護海洋。",o:["watch over","sell out","fall asleep","hurry up"],a:"watch over"},
+ {q:`Jason ${B} teach biology at a university, but he retired last year.`,zh:"Jason 以前在大學教生物，但他去年退休了。",o:["used to","watched over","fell asleep","hurried up"],a:"used to"},
+ {q:`I watched the whale dance for a few minutes before I ${B}.`,zh:"睡著之前，我看鯨魚跳舞了幾分鐘。",o:["fell asleep","sold out","used to","hurried up"],a:"fell asleep"}
+];
+const pqInit=()=>mcq("#pq",PQ,"#pq-score",{fill:true}); pqInit(); $("#pq-reset").onclick=pqInit;
+
+mcq("#pre",[
+ {q:"a + sleep → ?",o:["asleep","sleepy","sleeping","slept"],a:"asleep",fb:"asleep 睡著的（fall asleep）"},
+ {q:"a + live → ?",o:["alive","lively","living","lived"],a:"alive",fb:"alive 活著的"},
+ {q:"a + part → ?",o:["apart","partly","parted","party"],a:"apart",fb:"apart 分開的（tell…apart）"},
+ {q:"a + wake → ?（醒著的）",o:["awake","wakeful","woken","waking"],a:"awake",fb:"awake 醒著的"},
+ {q:"a + float → ?（漂浮的）",o:["afloat","floaty","floated","floating"],a:"afloat",fb:"afloat 漂浮的"}
+],null,{noShuffle:false});
+
+/* ---------- grammar A ---------- */
+const GA=[
+ ["It ",["cost","took"],"cost"," me NT$800 to buy the new Bluetooth headset."],
+ ["Paul ",["spent","cost"],"spent"," two hours cleaning his bedroom yesterday."],
+ ["It ",["spent","took"],"took"," the girl five hours to finish the 1,000-piece puzzle."],
+ ["The new watch and the sunglasses ",["cost","took"],"cost"," Owen NT$2,000."],
+ ["It ",["spent","took"],"took"," Karen thirty minutes to get the homework done."],
+ ["The night tour only ",["cost","spent"],"cost"," me NT$2,080."],
+ ["We spent about thirty minutes ",["looking","to look"],"looking"," at each display."],
+ ["Lily spent a lot of money ",["on","with"],"on"," the souvenir."],
+ ["Getting to the aquarium ",["took","spent"],"took"," us an hour."],
+ ["It takes Anita an hour ",["to take","taking"],"to take"," a bath."]
+];
+function gaInit(){
+  const box=$("#ga"); box.innerHTML=""; $("#ga-score").textContent="";
+  GA.forEach((g,i)=>{
+    const mk=(opts,a)=>`<select class="pick" data-a="${a}" aria-label="第 ${i+1} 題"><option value="">—</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select>`;
+    box.appendChild(el("div",{class:"qitem"},`<div class="qtext"><span class="num">${i+1}</span>${g[0]}${mk(g[1],g[2])}${g[3]}</div>`));
+  });
+}
+$("#ga-check").onclick=()=>{ let r=0; const s=$$("#ga select"); s.forEach(x=>{ const ok=x.value===x.dataset.a; x.classList.toggle("ok",ok); x.classList.toggle("no",!ok); if(ok)r++; }); $("#ga-score").textContent=`${r} / ${s.length}`+(r===s.length?"，全對！":""); };
+$("#ga-reset").onclick=gaInit; gaInit();
+
+/* ---------- grammar B scramble ---------- */
+const SC=[
+ {c:["It took me","an hour","to get","to the aquarium"],zh:"我花了一小時才到水族館。"},
+ {c:["The night tour","cost","my family","NT$6,000"],zh:"這趟夜宿行程花了我們家新臺幣六千元。"},
+ {c:["We","spent","thirty minutes","looking at","each display"],zh:"我們在每個展區花了三十分鐘參觀。"},
+ {c:["When we arrived,","the feeding show","had already","started"],zh:"我們抵達時，餵食秀已經開始了。"},
+ {c:["I had never seen","a penguin","before I visited","the museum"],zh:"在參觀博物館之前，我從沒看過企鵝。"}
+];
+(function(){
+  const box=$("#sc");
+  SC.forEach((s,i)=>{
+    const d=el("div",{class:"qitem"});
+    d.innerHTML=`<div class="qtext"><span class="num">${i+1}</span><span class="hint">${s.zh}</span></div><div class="tiles answer-line"></div><div class="tiles bank"></div><div class="row"><button class="btn ghost" data-r>重來</button><span class="fb"></span></div>`;
+    const ans=d.querySelector(".answer-line"), bank=d.querySelector(".bank"), fb=d.querySelector(".fb");
+    const build=()=>{ ans.innerHTML=""; bank.innerHTML=""; ans.classList.remove("ok","no"); fb.textContent="";
+      shuffle(s.c.map((t,j)=>({t,j}))).forEach(o=>{ const t=el("button",{class:"tile","data-j":o.j},o.t);
+        t.onclick=()=>{ if(t.parentElement===bank) ans.appendChild(t); else bank.appendChild(t); ans.classList.remove("ok","no"); fb.textContent="";
+          if(!bank.children.length){ const ok=[...ans.children].every((x,k)=>+x.dataset.j===k); ans.classList.add(ok?"ok":"no"); fb.textContent= ok? "正確！ "+s.c.join(" ")+"." : "順序不對，點字塊調整看看。"; } };
+        bank.appendChild(t); }); };
+    d.querySelector("[data-r]").onclick=build; build(); box.appendChild(d);
+  });
+})();
+
+/* ---------- grammar C which first ---------- */
+mcq("#gc",[
+ {q:"The bus <b>had left</b> when Alex <b>arrived</b> at the bus stop.",o:["公車開走","Alex 抵達公車站"],a:"公車開走",fb:"had left 先發生，arrived 後發生。"},
+ {q:"Duke suddenly <b>realized</b> that he <b>had left</b> his wallet in the taxi.",o:["把錢包留在計程車上","發現錢包不見"],a:"把錢包留在計程車上",fb:"先把錢包忘在車上（had left），後來才發現（realized）。"},
+ {q:"When I <b>arrived</b> at the theater, Ruby <b>had already bought</b> the tickets.",o:["Ruby 買好票","我抵達戲院"],a:"Ruby 買好票"},
+ {q:"Tom <b>had worked</b> as a police officer for thirty years before he <b>retired</b>.",o:["當警察三十年","退休"],a:"當警察三十年"},
+ {q:"The tour only <b>cost</b> me NT$2,080 because I <b>had bought</b> a discounted ticket online.",o:["在網路上買優惠票","參加夜宿行程"],a:"在網路上買優惠票",fb:"課文日記第 1 段。"},
+ {q:"By the time Dana <b>turned</b> 25, she <b>had become</b> a famous artist.",o:["成為知名藝術家","滿 25 歲"],a:"成為知名藝術家",fb:"by the time + 過去式，主要子句用 had + Vpp。"}
+],null,{noShuffle:true});
+
+/* ---------- grammar D past perfect ---------- */
+const GD=[
+ ["Susan ","study","had studied"," German for three years when she went to Berlin."],
+ ["Frank told his best friends yesterday that he ","fall","had fallen"," in love with a girl."],
+ ["Before the baseball game was held, the players ","practice","had practiced"," for it several times."],
+ ["By the time Amber turned 30, she ","be","had been"," to Japan six times."],
+ ["Ted ","never try","had never tried"," bubble tea before he took a trip to Taiwan."],
+ ["When we arrived at the museum, the staff ","prepare","had prepared"," a map for everyone."],
+ ["I ","always wonder","had always wondered"," what sea animals felt like."],
+ ["The bus ","leave","had left"," when Alex arrived at the bus stop."]
+];
+(function(){ const box=$("#gd"); GD.forEach((g,i)=>box.appendChild(el("div",{class:"qitem"},`<div class="qtext"><span class="num">${i+1}</span>${g[0]}<input class="fill" data-a="${g[2]}" style="width:10em" aria-label="${g[1]}" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(${g[1]})</span>${g[3]}</div>`)));
+  $$("#gd input").forEach(i=>i.onkeydown=e=>{ if(e.key==="Enter")$("#gd-check").click(); }); })();
+$("#gd-check").onclick=()=>checkInputs("#gd input","#gd-score");
+$("#gd-show").onclick=()=>showInputs("#gd input");
+
+/* ---------- T/F ---------- */
+const TF=[
+ {q:"The night tour lets visitors see the aquarium after opening hours.",a:"T"},
+ {q:"The regular fee for an adult is NT$2,080.",a:"F",fb:"一般票價是 NT$2,480；NT$2,080 是早鳥優惠價。"},
+ {q:"The writer paid less because of an early-bird ticket bought online.",a:"T"},
+ {q:"Jason still teaches biology at a university.",a:"F",fb:"他以前（used to）在大學教書，去年退休了。"},
+ {q:"The guided tour lasted two hours.",a:"F",fb:"導覽持續一個半小時（one and a half hours）。"},
+ {q:"Visitors were not allowed to touch any animals in the museum.",a:"F",fb:"在觸摸池可以輕輕觸摸海洋動物。"},
+ {q:"The writer's favorite memory was the visit to the Penguin Island.",a:"T"},
+ {q:"The lights are turned off at 10 p.m.",a:"F",fb:"22:00 是 Bedtime，熄燈時間是 12:30 a.m.。"},
+ {q:"The writer slept on the floor next to the Whale Pool.",a:"T"}
+];
+const tfInit=()=>mcq("#tf",TF.map(t=>({q:t.q,o:["T","F"],a:t.a,fb:t.fb})),"#tf-score",{noShuffle:true}); tfInit(); $("#tf-reset").onclick=tfInit;
+
+/* ---------- cloze ---------- */
+const CZ=`The National Museum of Marine {Biology} and Aquarium offers a {unique} night tour. Visitors can watch the {staff} feed animals and {interact} with ocean creatures. The {regular} {fee} for an adult is NT$2,480, but the writer got a {discount} and paid only NT$2,080. The tour guide, Jason, {used to} teach at a {university}, but he {retired} last year. The guided tour {lasted} one and a half hours. The writer's favorite {memory} was the Penguin Island, and the sand painting became a {souvenir}. The whale danced in the water before the writer {fell asleep}. It was an {unforgettable} {adventure}, and it reminded the writer to {watch over} our oceans for future {generations}.`;
+(function(){ let n=0;
+  $("#cz").innerHTML=CZ.replace(/\{([^}]+)\}/g,(m,a)=>{ n++; const w=Math.max(4,a.length*.62); return `<input class="fill" data-a="${a}" style="width:${w}em" placeholder="${a[0]}…" aria-label="空格 ${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
+  $$("#cz input").forEach(i=>i.onkeydown=e=>{ if(e.key==="Enter")$("#cz-check").click(); });
+})();
+$("#cz-check").onclick=()=>checkInputs("#cz input","#cz-score");
+$("#cz-show").onclick=()=>showInputs("#cz input");
+
+/* ---------- part order ---------- */
+const PO=["廣告：介紹海生館夜宿行程","資訊表：票價、行程與注意事項","日記：用優惠價參加夜宿","日記：導覽、觸摸池、企鵝島、沙畫","日記：睡在鯨魚池旁與心得"];
+const poInit=()=>orderGame("#po-ans","#po-bank","#po-score",PO,"順序正確！"); poInit(); $("#po-reset").onclick=poInit;
+</script>
+</body>
+</html>
