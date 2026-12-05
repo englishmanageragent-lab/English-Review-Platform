@@ -18,6 +18,12 @@
       "file": "U5.json",
       "title": "Unit 5 A Savior for Lazy People",
       "published": true
+    },
+    {
+      "id": "U6",
+      "file": "U6.json",
+      "title": "Unit 6 Spend a Night with Ocean Animals Around You",
+      "published": true
     }
   ]
 }

@@ -1,0 +1,885 @@
+{
+  "schemaVersion": 1,
+  "id": "U6",
+  "book": "【請填入課本名稱／冊次】",
+  "unit": 6,
+  "title": "Spend a Night with Ocean Animals Around You",
+  "pages": "p.134–159",
+  "grammar": [
+    {
+      "id": "U6-G1",
+      "title": "spend / cost / take（花費）",
+      "pattern": "人 + spend + 時間／錢 + V-ing／on + N；事物 + cost (+ 人) + 錢；事物 + take (+ 人) + 時間；It + costs／takes (+ 人) + 錢／時間 + to V",
+      "rule": [
+        "spend 的主詞是「人」：spend + 時間／錢 + V-ing，或 spend + 時間／錢 + on + 名詞",
+        "cost 的主詞是「事物」或虛主詞 It，後面接「錢」：It costs (+ 人) + 錢 + to V",
+        "take 的主詞是「事物」或虛主詞 It，後面通常接「時間」：It takes (+ 人) + 時間 + to V",
+        "cost 的三態都是 cost；take-took-taken；spend-spent-spent"
+      ],
+      "examples": [
+        "I spent thirty minutes buying the ticket.",
+        "The ticket cost me NT$1,000.",
+        "It took me an hour to get to the museum.",
+        "The tour only cost me NT$2,080.",
+        "We spent about thirty minutes looking at each display."
+      ],
+      "textbookPages": "p.146–148"
+    },
+    {
+      "id": "U6-G2",
+      "title": "過去完成式 S + had + Vpp",
+      "pattern": "S + had + Vpp",
+      "rule": [
+        "兩件過去的事：先發生的用 had + Vpp，後發生的用過去簡單式",
+        "表示在過去某時間點以前「已經完成」的動作（By the time…, …had + Vpp）",
+        "表示到過去某時間點為止「一直持續」的動作或「曾有過／未曾有過」的經驗",
+        "never／always／already 放在 had 和 Vpp 中間"
+      ],
+      "examples": [
+        "The bus had left when Alex arrived at the bus stop this morning.",
+        "By the time Dana turned 25, she had become a famous artist.",
+        "I had never seen a sea cucumber before I went to the marine museum.",
+        "The tour only cost me NT$2,080 because I had bought a discounted ticket online a few months before."
+      ],
+      "textbookPages": "p.149–151"
+    }
+  ],
+  "grammarQuestions": [
+    {
+      "id": "U6-G-01",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "It ______ me NT$800 to buy the new Bluetooth headset.",
+      "options": [
+        "cost",
+        "took",
+        "spent",
+        "paid"
+      ],
+      "answer": 0,
+      "hint": "It + ___ + 人 + 錢 + to V",
+      "explanation": "花「錢」又用虛主詞 It，用 It costs／cost + 人 + 錢 + to V。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-02",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "Paul ______ two hours cleaning his bedroom yesterday.",
+      "options": [
+        "spent",
+        "cost",
+        "took",
+        "paid"
+      ],
+      "answer": 0,
+      "hint": "主詞是「人」，後面是時間 + V-ing。",
+      "explanation": "人 + spend + 時間 + V-ing，yesterday 用過去式 spent。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-03",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "It ______ the girl five hours to finish the 1,000-piece puzzle.",
+      "options": [
+        "took",
+        "cost",
+        "spent",
+        "paid"
+      ],
+      "answer": 0,
+      "hint": "It + ___ + 人 + 時間 + to V",
+      "explanation": "花「時間」又用虛主詞 It，用 It takes／took + 人 + 時間 + to V。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-04",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "The night tour only ______ me NT$2,080.",
+      "options": [
+        "cost",
+        "took",
+        "spent",
+        "paid"
+      ],
+      "answer": 0,
+      "hint": "主詞是「事物」，後面是錢。",
+      "explanation": "事物 + cost + 人 + 錢。這是課文日記第 1 段的句子。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-05",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "We spent about thirty minutes ______ at each display.",
+      "options": [
+        "looking",
+        "to look",
+        "look",
+        "looked"
+      ],
+      "answer": 0,
+      "hint": "spend + 時間 + ？",
+      "explanation": "spend + 時間 + V-ing，所以用 looking。這是課文日記第 2 段的句子。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-06",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "Lily spent a lot of money ______ the souvenir.",
+      "options": [
+        "on",
+        "with",
+        "at",
+        "to"
+      ],
+      "answer": 0,
+      "hint": "spend + 錢 + 介系詞 + 名詞",
+      "explanation": "spend + 錢／時間 + on + 名詞。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-07",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "Getting to the aquarium ______ us an hour.",
+      "options": [
+        "took",
+        "spent",
+        "paid",
+        "spends"
+      ],
+      "answer": 0,
+      "hint": "主詞是一件事（Getting to…），後面是時間。",
+      "explanation": "事物 + take + 人 + 時間；spend 的主詞必須是人。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-08",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "下列哪一句是正確的？",
+      "options": [
+        "I spent NT$500 to buy the book.",
+        "I spent NT$500 on the book.",
+        "The book spent me NT$500.",
+        "It spent me NT$500 to buy the book."
+      ],
+      "answer": 1,
+      "hint": "spend 的主詞是誰？後面接什麼？",
+      "explanation": "spend 的主詞是人，後接 on + 名詞或 V-ing；事物或 It 當主詞時要用 cost。",
+      "difficulty": 2
+    },
+    {
+      "id": "U6-G-09",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "It usually takes Anita an hour ______ a bath.",
+      "options": [
+        "to take",
+        "taking",
+        "take",
+        "took"
+      ],
+      "answer": 0,
+      "hint": "It takes + 人 + 時間 + ？",
+      "explanation": "It takes + 人 + 時間 + to V。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-10",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "The new motorcycle ______ Emily a lot of money last year.",
+      "options": [
+        "cost",
+        "spent",
+        "took",
+        "costed"
+      ],
+      "answer": 0,
+      "hint": "主詞是事物，花的是錢；注意 cost 的過去式。",
+      "explanation": "事物 + cost + 人 + 錢。cost 的三態都是 cost，沒有 costed。",
+      "difficulty": 2
+    },
+    {
+      "id": "U6-G-11",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "George spent NT$5,000 ______ a new camera.",
+      "options": [
+        "buying",
+        "to buy",
+        "buy",
+        "bought"
+      ],
+      "answer": 0,
+      "hint": "spend + 錢 + ？",
+      "explanation": "spend + 錢 + V-ing，所以用 buying。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-12",
+      "points": [
+        "U6-G1"
+      ],
+      "prompt": "I spent three hours on the puzzle. = It ______ me three hours to finish the puzzle.",
+      "options": [
+        "took",
+        "cost",
+        "spent",
+        "paid"
+      ],
+      "answer": 0,
+      "hint": "換成 It 當主詞，花的是時間。",
+      "explanation": "花時間：人 + spend + 時間 + on N = It takes + 人 + 時間 + to V。",
+      "difficulty": 2
+    },
+    {
+      "id": "U6-G-13",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "The bus ______ when Alex arrived at the bus stop this morning.",
+      "options": [
+        "has left",
+        "had left",
+        "leaves",
+        "leave"
+      ],
+      "answer": 1,
+      "hint": "公車是在 Alex 抵達「之前」開走的。",
+      "explanation": "兩件過去的事，先發生的用 had + Vpp：had left；後發生的用過去式 arrived。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-14",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "Duke suddenly realized that he ______ his wallet in the taxi.",
+      "options": [
+        "had left",
+        "has left",
+        "leaves",
+        "leave"
+      ],
+      "answer": 0,
+      "hint": "先忘了錢包，後來才發現。",
+      "explanation": "先發生的「把錢包留在計程車上」用過去完成式 had left。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-15",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "When I arrived at the theater, Ruby ______ already ______ the tickets.",
+      "options": [
+        "had / bought",
+        "has / bought",
+        "had / buy",
+        "was / bought"
+      ],
+      "answer": 0,
+      "hint": "Ruby 是在我抵達之前就買好票。",
+      "explanation": "had + already + Vpp：had already bought。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-16",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "Tom had worked as a police officer for thirty years before he ______.",
+      "options": [
+        "retired",
+        "retires",
+        "has retired",
+        "will retire"
+      ],
+      "answer": 0,
+      "hint": "後發生的事用什麼時態？",
+      "explanation": "先發生的「當警察三十年」用 had worked；後發生的「退休」用過去式 retired。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-17",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "By the time Dana turned 25, she ______ a famous artist.",
+      "options": [
+        "had become",
+        "has become",
+        "becomes",
+        "become"
+      ],
+      "answer": 0,
+      "hint": "By the time + 過去式，主要子句要用？",
+      "explanation": "在過去某時間點以前已經完成：By the time + 過去式, S + had + Vpp。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-18",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "I ______ a sea cucumber before I went to the marine museum.",
+      "options": [
+        "had never seen",
+        "have never seen",
+        "never see",
+        "will never see"
+      ],
+      "answer": 0,
+      "hint": "去海生館之前的「經驗」。",
+      "explanation": "過去某時間點之前不曾有過的經驗：had never + Vpp。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-19",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "Amy knew the way to the aquarium because she ______ there twice before.",
+      "options": [
+        "had been",
+        "has been",
+        "is",
+        "will be"
+      ],
+      "answer": 0,
+      "hint": "先去過，所以後來才認得路。",
+      "explanation": "「認得路」是過去式 knew，在那之前去過兩次，用 had been。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-20",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "The tour only cost me NT$2,080 because I ______ a discounted ticket online a few months before.",
+      "options": [
+        "had bought",
+        "have bought",
+        "buy",
+        "will buy"
+      ],
+      "answer": 0,
+      "hint": "買票比參加行程更早。",
+      "explanation": "先發生的「在網路上買優惠票」用 had bought。這是課文日記第 1 段的句子。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-21",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "下列哪一句是正確的？",
+      "options": [
+        "When we got to the station, the train had already left.",
+        "When we got to the station, the train has already left.",
+        "When we had got to the station, the train already leaves.",
+        "When we get to the station, the train had already left."
+      ],
+      "answer": 0,
+      "hint": "先發生的用 had + Vpp，後發生的用過去式。",
+      "explanation": "火車先開走（had already left），我們後到車站（got），所以第一句正確。",
+      "difficulty": 2
+    },
+    {
+      "id": "U6-G-22",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "Susan had studied German for three years when she ______ to Berlin.",
+      "options": [
+        "went",
+        "had gone",
+        "goes",
+        "has gone"
+      ],
+      "answer": 0,
+      "hint": "後發生的事用過去簡單式。",
+      "explanation": "學德文三年（先，had studied），然後才去柏林（後，went）。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-23",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "“When Mom came home, I had finished my homework.” 哪件事先發生？",
+      "options": [
+        "我寫完功課",
+        "媽媽回家",
+        "兩件事同時發生",
+        "無法判斷"
+      ],
+      "answer": 0,
+      "hint": "看哪個動詞用 had + Vpp。",
+      "explanation": "had finished 是過去完成式，表示比 came 更早發生。",
+      "difficulty": 2
+    },
+    {
+      "id": "U6-G-24",
+      "points": [
+        "U6-G2"
+      ],
+      "prompt": "Ted ______ bubble tea before he took a trip to Taiwan.",
+      "options": [
+        "had never tried",
+        "has never tried",
+        "never tries",
+        "will never try"
+      ],
+      "answer": 0,
+      "hint": "來臺灣之前沒喝過。",
+      "explanation": "過去某時間點之前不曾有過的經驗：had never + Vpp，never 放在 had 後面。",
+      "difficulty": 1
+    },
+    {
+      "id": "U6-G-25",
+      "points": [
+        "U5-G1",
+        "U6-G1"
+      ],
+      "prompt": "If I had more money, I ______ more time traveling around the world.",
+      "options": [
+        "would spend",
+        "will spend",
+        "spent",
+        "had spent"
+      ],
+      "answer": 0,
+      "hint": "If 子句用過去式 had，主要子句要搭配？",
+      "explanation": "與現在事實相反的假設：主要子句用 would + 原形動詞；spend + 時間 + V-ing。",
+      "difficulty": 2
+    },
+    {
+      "id": "U6-G-26",
+      "points": [
+        "U5-G2",
+        "U6-G1"
+      ],
+      "prompt": "It took me two hours to have my hair ______ yesterday.",
+      "options": [
+        "cut",
+        "cutting",
+        "to cut",
+        "cuts"
+      ],
+      "answer": 0,
+      "hint": "頭髮是被剪的。",
+      "explanation": "It takes + 人 + 時間 + to V；have + O + Vpp，cut 的過去分詞還是 cut。",
+      "difficulty": 2
+    },
+    {
+      "id": "U6-G-27",
+      "points": [
+        "U3-G2",
+        "U6-G2"
+      ],
+      "prompt": "Can you tell me where ______ before you moved to Taipei?",
+      "options": [
+        "you had lived",
+        "had you lived",
+        "did you live",
+        "you have lived"
+      ],
+      "answer": 0,
+      "hint": "間接問句要用直述句語序；搬家之前住哪裡。",
+      "explanation": "間接問句：where + S + V；搬到臺北之前住的地方，用過去完成式 had lived。",
+      "difficulty": 3
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "U6-V-biology",
+      "word": "biology",
+      "type": "word",
+      "pos": "n.",
+      "zh": "生物學",
+      "form": "biology",
+      "sentence": "He used to teach [biology] at a university, but he retired last year.",
+      "location": {
+        "page": 138,
+        "paragraph": 4,
+        "line": "13"
+      },
+      "why": "teach + 科目；Jason 以前在大學教「生物學」。",
+      "tip": "biologist (n.) 生物學家"
+    },
+    {
+      "id": "U6-V-unique",
+      "word": "unique",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "獨特的；特有的",
+      "form": "unique",
+      "sentence": "…people who want to have such a [unique] experience.",
+      "location": {
+        "page": 136,
+        "paragraph": 1,
+        "line": "3"
+      },
+      "why": "such a + 形容詞 + 名詞；unique 以子音 /j/ 開頭，所以用 a 不用 an。",
+      "tip": "be unique to… ……特有的"
+    },
+    {
+      "id": "U6-V-staff",
+      "word": "staff",
+      "type": "word",
+      "pos": "n.",
+      "zh": "(全體) 工作人員",
+      "form": "staff",
+      "sentence": "…such as watching the [staff] feed animals…",
+      "location": {
+        "page": 136,
+        "paragraph": 1,
+        "line": "5"
+      },
+      "why": "watch + 受詞 + 原形動詞：看「工作人員」餵動物。staff 指全體員工，是集合名詞。",
+      "tip": "staff 是集合名詞，不加 s"
+    },
+    {
+      "id": "U6-V-interact",
+      "word": "interact",
+      "type": "word",
+      "pos": "vi.",
+      "zh": "互動，交流",
+      "form": "interacting",
+      "sentence": "…such as watching the staff feed animals or [interacting] with ocean creatures…",
+      "location": {
+        "page": 136,
+        "paragraph": 1,
+        "line": "5"
+      },
+      "why": "與前面的 watching 對等（or 連接），所以也用 V-ing；interact with + 對象。",
+      "tip": "interact with…；interaction (n.) 互動"
+    },
+    {
+      "id": "U6-V-hurry-up",
+      "word": "hurry up",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "趕快",
+      "form": "hurry up",
+      "sentence": "The discounted tickets are likely to be sold out quickly, so [hurry up]!",
+      "location": {
+        "page": 136,
+        "paragraph": 1,
+        "line": "7"
+      },
+      "why": "祈使句用原形動詞：hurry up「趕快」。",
+      "tip": ""
+    },
+    {
+      "id": "U6-V-regular",
+      "word": "regular",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "一般的，正常的",
+      "form": "Regular",
+      "sentence": "[Regular] fee: NT$2,480 / adult; NT$1,190 / child",
+      "location": {
+        "page": 137,
+        "paragraph": 2,
+        "line": "資訊表"
+      },
+      "why": "形容詞修飾 fee：「一般」票價，和早鳥優惠價相對。",
+      "tip": "ANT irregular"
+    },
+    {
+      "id": "U6-V-fee",
+      "word": "fee",
+      "type": "word",
+      "pos": "n.",
+      "zh": "費用",
+      "form": "fee",
+      "sentence": "Regular [fee]: NT$2,480 / adult; NT$1,190 / child",
+      "location": {
+        "page": 137,
+        "paragraph": 2,
+        "line": "資訊表"
+      },
+      "why": "參加行程要付的「費用」。",
+      "tip": "a late fee 逾期費；an entry fee 入場費"
+    },
+    {
+      "id": "U6-V-discount",
+      "word": "discount",
+      "type": "word",
+      "pos": "n.",
+      "zh": "折扣",
+      "form": "discount",
+      "sentence": "Early-bird [discount]: NT$2,080 / adult; NT$790 / child",
+      "location": {
+        "page": 137,
+        "paragraph": 2,
+        "line": "資訊表"
+      },
+      "why": "早鳥「折扣」價比一般票價便宜。",
+      "tip": "discount [dɪs`kaʊnt] (vt.) 打折；discounted (adj.) 打折的"
+    },
+    {
+      "id": "U6-V-schedule",
+      "word": "schedule",
+      "type": "word",
+      "pos": "n.",
+      "zh": "行程表；時刻表",
+      "form": "Schedule",
+      "sentence": "[Schedule]: 16:20 Arrival at the museum…",
+      "location": {
+        "page": 137,
+        "paragraph": 2,
+        "line": "資訊表"
+      },
+      "why": "列出各時段活動的「行程表」。",
+      "tip": "schedule (vt.) 安排"
+    },
+    {
+      "id": "U6-V-arrival",
+      "word": "arrival",
+      "type": "word",
+      "pos": "n.",
+      "zh": "抵達",
+      "form": "Arrival",
+      "sentence": "16:20 [Arrival] at the museum",
+      "location": {
+        "page": 137,
+        "paragraph": 2,
+        "line": "資訊表"
+      },
+      "why": "arrival at + 地點：「抵達」博物館。",
+      "tip": "arrive (vi.) 抵達"
+    },
+    {
+      "id": "U6-V-tunnel",
+      "word": "tunnel",
+      "type": "word",
+      "pos": "n.",
+      "zh": "隧道",
+      "form": "Tunnel",
+      "sentence": "16:30 Guided tour begins: Underwater [Tunnel], Whale Pool",
+      "location": {
+        "page": 137,
+        "paragraph": 2,
+        "line": "資訊表"
+      },
+      "why": "Underwater Tunnel 海底「隧道」，是展區名稱，所以大寫。",
+      "tip": ""
+    },
+    {
+      "id": "U6-V-used-to",
+      "word": "used to",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "過去曾經",
+      "form": "used to",
+      "sentence": "He [used to] teach biology at a university, but he retired last year.",
+      "location": {
+        "page": 138,
+        "paragraph": 4,
+        "line": "12–13"
+      },
+      "why": "以前教書、現在已退休，用 used to + 原形動詞 teach。",
+      "tip": "注意 be used to + V-ing 是「習慣於」"
+    },
+    {
+      "id": "U6-V-university",
+      "word": "university",
+      "type": "word",
+      "pos": "n.",
+      "zh": "大學",
+      "form": "university",
+      "sentence": "He used to teach biology at a [university], but he retired last year.",
+      "location": {
+        "page": 138,
+        "paragraph": 4,
+        "line": "13"
+      },
+      "why": "at a ___：在一所「大學」教書；university 以 /j/ 音開頭，用 a。",
+      "tip": "SYN college"
+    },
+    {
+      "id": "U6-V-retire",
+      "word": "retire",
+      "type": "word",
+      "pos": "vi.",
+      "zh": "退休",
+      "form": "retired",
+      "sentence": "He used to teach biology at a university, but he [retired] last year.",
+      "location": {
+        "page": 138,
+        "paragraph": 4,
+        "line": "13"
+      },
+      "why": "last year 是過去時間，用過去式 retired。",
+      "tip": "retired (adj.) 退休的；retirement (n.) 退休生活"
+    },
+    {
+      "id": "U6-V-last",
+      "word": "last",
+      "type": "word",
+      "pos": "vi.",
+      "zh": "持續",
+      "form": "lasted",
+      "sentence": "The guided tour [lasted] one and a half hours.",
+      "location": {
+        "page": 138,
+        "paragraph": 4,
+        "line": "14"
+      },
+      "why": "這裡的 last 是動詞「持續」，發生在過去，用 lasted。",
+      "tip": "last 也可當形容詞「最後的」，注意分辨"
+    },
+    {
+      "id": "U6-V-memory",
+      "word": "memory",
+      "type": "word",
+      "pos": "n.",
+      "zh": "回憶",
+      "form": "memory",
+      "sentence": "My favorite [memory] of the tour was our visit to the Penguin Island.",
+      "location": {
+        "page": 138,
+        "paragraph": 4,
+        "line": "21"
+      },
+      "why": "my favorite + 名詞：最喜歡的「回憶」。",
+      "tip": "memory 也有「記憶力」的意思"
+    },
+    {
+      "id": "U6-V-souvenir",
+      "word": "souvenir",
+      "type": "word",
+      "pos": "n.",
+      "zh": "紀念品",
+      "form": "souvenir",
+      "sentence": "It was a [souvenir] of this unforgettable experience.",
+      "location": {
+        "page": 138,
+        "paragraph": 4,
+        "line": "24"
+      },
+      "why": "a souvenir of…：……的「紀念品」，指自己做的沙畫。",
+      "tip": ""
+    },
+    {
+      "id": "U6-V-unforgettable",
+      "word": "unforgettable",
+      "type": "word",
+      "pos": "adj.",
+      "zh": "難忘的",
+      "form": "unforgettable",
+      "sentence": "It was a souvenir of this [unforgettable] experience.",
+      "location": {
+        "page": 138,
+        "paragraph": 4,
+        "line": "24"
+      },
+      "why": "名詞 experience 前用形容詞：「難忘的」經驗。",
+      "tip": "un- + forget + -able；SYN memorable"
+    },
+    {
+      "id": "U6-V-fall-asleep",
+      "word": "fall asleep",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "睡著",
+      "form": "fell asleep",
+      "sentence": "I watched the whale dance in the water for a few minutes before I [fell asleep].",
+      "location": {
+        "page": 138,
+        "paragraph": 5,
+        "line": "26"
+      },
+      "why": "日記寫過去的事，用過去式 fell asleep（fall-fell-fallen）。",
+      "tip": "字首 a- + sleep → asleep"
+    },
+    {
+      "id": "U6-V-adventure",
+      "word": "adventure",
+      "type": "word",
+      "pos": "n.",
+      "zh": "冒險",
+      "form": "adventure",
+      "sentence": "This [adventure] made me realize the beauty of marine life…",
+      "location": {
+        "page": 138,
+        "paragraph": 5,
+        "line": "26"
+      },
+      "why": "This + 名詞：指這次夜宿的「冒險」經驗。",
+      "tip": "adventurous (adj.) 愛冒險的"
+    },
+    {
+      "id": "U6-V-watch-over",
+      "word": "watch over",
+      "type": "phrase",
+      "pos": "phr.",
+      "zh": "保護；照顧",
+      "form": "watching over",
+      "sentence": "…the importance of [watching over] our oceans for future generations.",
+      "location": {
+        "page": 138,
+        "paragraph": 5,
+        "line": "27–28"
+      },
+      "why": "介系詞 of 後面接 V-ing，所以用 watching over。",
+      "tip": "SYN protect"
+    },
+    {
+      "id": "U6-V-generation",
+      "word": "generation",
+      "type": "word",
+      "pos": "n.",
+      "zh": "世代，一代",
+      "form": "generations",
+      "sentence": "…the importance of watching over our oceans for future [generations].",
+      "location": {
+        "page": 138,
+        "paragraph": 5,
+        "line": "28"
+      },
+      "why": "future generations「後代子孫」，指很多世代，用複數。",
+      "tip": "for generations 好幾代"
+    }
+  ],
+  "reading": {
+    "paragraphs": [
+      "Are you interested in spending a night with fish and other marine animals? The National Museum of Marine Biology and Aquarium offers night tours to people who want to have such a [[unique]] experience. Visitors can get a behind-the-scenes look at the aquarium after opening hours. Plenty of activities, such as watching the [[staff]] feed animals or [[interacting]] with ocean creatures, are also available for guests of all ages. The discounted tickets are likely to be sold out quickly, so [[hurry up]]! Book your night tour today!",
+      "Night Tour|Time: All year|[[Regular]] [[fee]]: NT$2,480 / adult; NT$1,190 / child|Early-bird [[discount]]: NT$2,080 / adult; NT$790 / child|[[Schedule]]|16:20 [[Arrival]] at the museum|16:30 Guided tour begins: Underwater [[Tunnel]], Whale Pool|17:00 Touch Pool|17:30 Penguin Island|18:00 Guided tour ends: dinner and free time|19:00 DIY course: make your own souvenir|20:00 Enjoy late-night snacks and a big-screen movie|22:00 Bedtime|Notice:|1. Guests can choose where to sleep. Sleeping bags and pillows will be provided.|2. The lights will be turned off at 12:30 a.m.|3. Don't forget to bring a change of clothes, a toothbrush, and toothpaste.",
+      "Dear Diary, Last night, I went on a night tour at the National Museum of Marine Biology and Aquarium. The tour only cost me NT$2,080 because I had bought a discounted ticket online a few months before.",
+      "Our tour guide, Jason, knew everything about marine animals. He [[used to]] teach [[biology]] at a [[university]], but he [[retired]] last year. The guided tour [[lasted]] one and a half hours, and we spent about thirty minutes looking at each display. At the beginning of the tour, I enjoyed watching colorful fish swimming among the rocks and water plants in the Underwater Tunnel. Then, we got to the Touch Pool. I thought that we wouldn't be able to touch anything in the museum, but Jason said we could gently touch the sea animals there. I had always wondered what sea animals felt like, so I was quite excited. The crabs, starfish, and sea cucumbers felt strange but amazing. My favorite [[memory]] of the tour was our visit to the Penguin Island. I was surprised that the penguins could swim underwater so well. I could never get tired of watching them. After dinner, I even made my own sand painting of the island. It was a [[souvenir]] of this [[unforgettable]] experience.",
+      "At night, I slept on the floor next to the Whale Pool. I watched the whale dance in the water for a few minutes before I [[fell asleep]]. This [[adventure]] made me realize the beauty of marine life and the importance of [[watching over]] our oceans for future [[generations]]."
+    ],
+    "parts": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "note": "[[ ]] 內為挖空字，需與 vocabulary.form 完全相同（不分大小寫）；| 表示換行（課本中的框內句）；第 2 段是課本 p.137 的夜宿資訊表"
+  }
+}
