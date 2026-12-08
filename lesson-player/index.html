@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>互動課文產生頁</title>
+<title>互動教材產生頁</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -371,7 +371,7 @@ body.no-gram .g-g3{text-decoration:none}
 </div>
 
 <script>
-const PROMPT="你是高中英文老師的備課助理。我會上傳一課英文課本的 PDF。請讀完整課，產生這一課「互動課文教材」的內容資料。這份資料會貼進一個固定的網頁產生器，所以格式必須完全正確。\n\n【輸出方式】\n資料分兩次輸出，每次只輸出一個 ```json 程式碼區塊，不要有其他說明：\n‧ 第一次：資料 A（unit、title、subtitle、pageTitle、warmup、grammar、reading、vocab）\n‧ 我說「繼續」後：資料 B（其餘所有欄位）\nJSON 規則：全部用雙引號、不要註解、最後一個項目後面不要逗號。文字裡需要雙引號時改用 “ ” 。\n\n【資料 A 格式】\n{\n \"unit\": 6,\n \"title\": \"課名（英文）\",\n \"subtitle\": \"中文課名｜課文 p.○–○ 互動教材\",\n \"pageTitle\": \"Unit 6 中文短標題\",\n \"warmup\": \"英文暖身問題<br>中文暖身問題\",\n \"grammar\": [\n  {\"tag\": \"標籤短字，如 had + Vpp\", \"formula\": \"句型\", \"explain\": \"中文規則說明，可用 <b>\", \"examples\": [\"課文中用到此句型的句子，重點用 <b>\"]}\n ],\n \"reading\": [\n  {\"label\": \"段落小標（可省略）\", \"en\": \"課文原文\", \"zh\": \"整段中文翻譯\", \"q\": \"段落提問（英文）\", \"a\": \"參考答案\"},\n  {\"type\": \"table\", \"title\": \"表格標題\", \"note\": \"課本頁碼\", \"rows\": [[\"欄名\", \"內容，可用 \\n 換行\"]]}\n ],\n \"vocab\": {\n  \"retire\": {\"w\": \"retire\", \"kk\": \"[rɪ`taɪr]\", \"pos\": \"vi.\", \"zh\": \"退休\", \"en\": \"英文解釋\", \"ex\": \"例句\", \"rel\": \"衍生字／同反義字\", \"set\": \"prod\", \"n\": 13, \"img\": \"🧓🏖️\"}\n }\n}\n‧ reading 依課本順序；課本的表格、資訊框才用 type:\"table\"，一般段落不要寫 type。\n‧ 課文 en 裡：每個課本有標號的單字、片語都寫成 [[課文中的樣子|vocab的key]]，例如 [[retired|retire]]、[[fell asleep|fall asleep]]；用到本課文法句型的句子寫成 {g1:句子}、{g2:句子}（g1 對應 grammar 第 1 個，最多 g3）。\n‧ vocab 的 key 用單字原形，片語用整個片語。set：prod＝課本 Words for Production，rec＝Words for Recognition 或課文中有註解的字，ph＝片語。n 是課本編號。img 放 1–2 個 emoji，要讓學生一看就聯想到字義（抽象字用兩個組合，例如 generation → 🧓👶）。\n‧ 音標、詞性、中文、例句盡量照課本單字頁；課本沒有例句就自己寫一句簡單的。\n\n【資料 B 格式】\n{\n \"comprehension\": [ 練習區塊（見下方） ],\n \"vocabQuiz\": [{\"k\": \"retire\", \"t\": \"Emma is planning to ___ from her company.\", \"o\": [\"retire\",\"interact\",\"last\",\"discount\"], \"a\": \"retire\"}],\n \"phraseQuiz\": [{\"t\": \"Ivy was so tired that she ___ on the bus.\", \"zh\": \"中文意思\", \"o\": [\"fell asleep\",\"hurried up\",\"watched over\",\"used to\"], \"a\": \"fell asleep\"}],\n \"phraseExtra\": [ 練習區塊（選用，例如課本的字首字尾） ],\n \"grammarPractice\": [ 練習區塊 ],\n \"trueFalse\": [{\"q\": \"敘述\", \"a\": \"T\", \"fb\": \"答案是 F 時說明正確內容\"}],\n \"cloze\": \"課文摘要（約 120–180 字），挖空寫成 {答案}，可接受多個答案寫 {watch over|protect}\",\n \"paragraphOrder\": [\"第 1 段大意（中文）\", \"第 2 段大意\", \"……依正確順序\"]\n}\n\n練習區塊（每個都要有 \"type\"、\"title\"、\"hint\"）：\n‧ {\"type\":\"mcq\", \"items\":[{\"q\":\"題目\",\"o\":[\"選項\"],\"a\":\"答案\",\"fb\":\"中文解析\"}]}（加 \"noShuffle\": true 選項就不打亂）\n‧ {\"type\":\"select\", \"items\":[\"It {cost*|took} me NT$800 to buy it.\"]}（句中下拉選字，大括號內用 | 分隔，正確答案後加 *）\n‧ {\"type\":\"fill\", \"items\":[{\"t\":\"Susan ___ German for three years.\",\"hint\":\"study\",\"a\":\"had studied\"}]}\n‧ {\"type\":\"scramble\", \"items\":[{\"c\":[\"字塊1\",\"字塊2\",\"字塊3\"],\"zh\":\"中文意思\"}]}（c 照正確順序寫）\n‧ {\"type\":\"order\", \"items\":[\"正確順序第 1 項\",\"第 2 項\"], \"okMsg\":\"正確！\"}\n‧ {\"type\":\"organizer-fill\", \"title\":\"Graphic Organizer 組織圖\", \"boxes\":[{\"title\":\"小標\",\"lines\":[\"文字 {{答案|可接受答案}} 文字\"]}]}\n‧ {\"type\":\"organizer-sort\", \"center\":\"中心主題\", \"cats\":[{\"id\":\"adv\",\"label\":\"Advantages 優點\",\"n\":2}], \"items\":[{\"id\":\"A\",\"t\":\"句子\",\"c\":\"adv\"}]}\n‧ {\"type\":\"talk\", \"title\":\"Let's Talk!\", \"q\":\"英文討論問題\", \"hint\":\"句型提示\"}\n\n【各部分要放什麼】\n‧ comprehension：課本的組織圖（填空用 organizer-fill、分類用 organizer-sort）、課本的閱讀理解題型（排序用 order、選擇用 mcq）、最後放課本的 Let's Talk（talk）。\n‧ vocabQuiz：每個 Words for Production 一題（約 12–18 題），優先改寫課本單字頁的例句。k 必須是 vocab 的 key，t 用 ___ 表示空格。\n‧ phraseQuiz：約 6–8 題，注意動詞變化。\n‧ grammarPractice：每個文法點至少 2 種練習（select、scramble、mcq、fill 混用），共約 20–30 題，用常見錯誤當干擾選項。\n‧ trueFalse：約 8 題。\n\n【品質要求】\n1. 課文要一字不差照課本轉錄。PDF 的文字常常漏字母，請對照頁面圖片仔細核對。\n2. 每題答案必須唯一、不能有爭議；選擇題的 a 要和其中一個選項一字不差。\n3. 不要照抄課本「Do It Yourself」或練習題的原題（留給老師當作業），可以改寫課本例句和句型出題。\n4. 課本沒有的部分就省略（例如沒有組織圖、沒有片語），不要硬湊。\n5. 中文一律用繁體中文（臺灣用語），解析要簡短白話，適合高中／高職學生。\n\n如果回答太長被截斷，我會說「繼續」，請從中斷的地方接著輸出，不要重來。\n";
+const PROMPT="你是國中英文老師的備課助理。我會提供教學材料，可能是課本的某一課、一份考卷（例如段考、會考模擬題、小考）、一篇文章或閱讀測驗（PDF、圖片或直接貼上的文字）。請把它變成學生可以在電腦或手機上操作的「互動練習教材」的內容資料。這份資料會貼進一個固定的網頁產生器，所以格式必須完全正確。\n\n【輸出方式】\n資料分兩次輸出，每次只輸出一個 ```json 程式碼區塊，不要有其他說明：\n‧ 第一次：資料 A（tag、title、subtitle、pageTitle、warmup、grammar、reading、vocab）\n‧ 我說「繼續」後：資料 B（其餘所有欄位）\nJSON 規則：全部用雙引號、不要註解、最後一個項目後面不要逗號。文字裡需要雙引號時改用 “ ” 。\n如果材料很短、內容不多，也可以一次輸出全部資料。\n\n【資料 A 格式】\n{\n \"tag\": \"標題上方的小標，例如 Lesson 3 · Reading、第一次段考複習、閱讀練習\",\n \"title\": \"標題（英文課名、文章標題，或考卷名稱）\",\n \"subtitle\": \"一句中文說明，例如：七年級下 Lesson 3 互動練習\",\n \"pageTitle\": \"瀏覽器分頁和下載檔名用的短標題\",\n \"warmup\": \"英文暖身問題<br>中文暖身問題（可省略）\",\n \"grammar\": [\n  {\"tag\": \"標籤短字，如 現在進行式\", \"formula\": \"句型，如 be 動詞 + V-ing\", \"explain\": \"中文規則說明，可用 <b>\", \"examples\": [\"材料中用到此句型的句子，重點用 <b>\"]}\n ],\n \"reading\": [\n  {\"label\": \"段落小標（可省略）\", \"en\": \"英文原文\", \"zh\": \"整段中文翻譯\", \"q\": \"段落提問（簡單英文）\", \"a\": \"參考答案\"},\n  {\"type\": \"table\", \"title\": \"表格標題\", \"note\": \"出處\", \"rows\": [[\"欄名\", \"內容，可用 \\n 換行\"]]}\n ],\n \"vocab\": {\n  \"library\": {\"w\": \"library\", \"kk\": \"[ˋlaɪ͵brɛrɪ]\", \"pos\": \"n.\", \"zh\": \"圖書館\", \"en\": \"a place where you can read or borrow books\", \"ex\": \"I often study in the library after school.\", \"rel\": \"複數 libraries\", \"set\": \"prod\", \"n\": 1, \"img\": \"📚\"}\n }\n}\n‧ reading 放要讓學生閱讀的英文：課文、文章、對話、閱讀測驗或克漏字的文章（依原本順序分段）。表格、海報、公告等資訊才用 type:\"table\"，一般段落不要寫 type。沒有可閱讀的文章就給空陣列 []。\n‧ 英文 en 裡：重點單字、片語寫成 [[文中的樣子|vocab的key]]，例如 [[went|go]]、[[looked for|look for]]；用到重點文法的句子寫成 {g1:句子}、{g2:句子}（g1 對應 grammar 第 1 個，最多 g3）。克漏字的空格處先填回正確答案再標示。\n‧ vocab 的 key 用單字原形，片語用整個片語。set：prod＝要會拼寫的重點單字，rec＝認得意思就好的單字，ph＝片語。n 是順序編號。img 放 1–2 個 emoji，要讓學生一看就聯想到字義（抽象字用兩個組合，例如 hungry → 😋🍽️）。\n‧ 音標用 KK 音標。例句要短、簡單，國中生看得懂。\n\n【資料 B 格式】\n{\n \"comprehension\": [ 練習區塊（見下方） ],\n \"vocabQuiz\": [{\"k\": \"library\", \"t\": \"I often borrow books from the school ___.\", \"o\": [\"library\",\"kitchen\",\"hospital\",\"station\"], \"a\": \"library\"}],\n \"phraseQuiz\": [{\"t\": \"Tom is ___ his lost key.\", \"zh\": \"Tom 正在找他遺失的鑰匙。\", \"o\": [\"looking for\",\"looking at\",\"looking like\",\"looking after\"], \"a\": \"looking for\"}],\n \"phraseExtra\": [ 練習區塊（選用） ],\n \"grammarPractice\": [ 練習區塊 ],\n \"trueFalse\": [{\"q\": \"敘述\", \"a\": \"T\", \"fb\": \"答案是 F 時說明正確內容\"}],\n \"cloze\": \"內容摘要（約 60–120 字），挖空寫成 {答案}，可接受多個答案寫 {big|large}\",\n \"paragraphOrder\": [\"第 1 段大意（中文）\", \"第 2 段大意\", \"……依正確順序\"]\n}\n\n練習區塊（每個都要有 \"type\"、\"title\"、\"hint\"）：\n‧ {\"type\":\"mcq\", \"items\":[{\"q\":\"題目\",\"o\":[\"選項\"],\"a\":\"答案\",\"fb\":\"中文解析\"}]}（加 \"noShuffle\": true 選項就不打亂，考卷原題建議加上）\n‧ {\"type\":\"select\", \"items\":[\"He {goes*|go|going} to school by bus.\"]}（句中下拉選字，大括號內用 | 分隔，正確答案後加 *）\n‧ {\"type\":\"fill\", \"items\":[{\"t\":\"She ___ TV now.\",\"hint\":\"watch\",\"a\":\"is watching\"}]}\n‧ {\"type\":\"scramble\", \"items\":[{\"c\":[\"字塊1\",\"字塊2\",\"字塊3\"],\"zh\":\"中文意思\"}]}（c 照正確順序寫）\n‧ {\"type\":\"order\", \"items\":[\"正確順序第 1 項\",\"第 2 項\"], \"okMsg\":\"正確！\"}\n‧ {\"type\":\"tf\", \"items\":[{\"q\":\"敘述\",\"a\":\"T\",\"fb\":\"說明\"}]}\n‧ {\"type\":\"organizer-fill\", \"title\":\"組織圖\", \"boxes\":[{\"title\":\"小標\",\"lines\":[\"文字 {{答案|可接受答案}} 文字\"]}]}\n‧ {\"type\":\"organizer-sort\", \"center\":\"中心主題\", \"cats\":[{\"id\":\"good\",\"label\":\"優點\",\"n\":2}], \"items\":[{\"id\":\"A\",\"t\":\"句子\",\"c\":\"good\"}]}\n‧ {\"type\":\"talk\", \"title\":\"Let's Talk!\", \"q\":\"英文討論問題\", \"hint\":\"句型提示\"}\n\n【依材料種類安排內容】\n‧ 課本一課：課文放 reading；新單字、片語放 vocab；本課句型放 grammar 和 grammarPractice；課本的閱讀理解題型放 comprehension。課本的練習題不要照抄（留給老師當作業），可以改寫例句出題。\n‧ 考卷：這是老師自己的考卷，原題可以直接使用，並且每題都要有清楚的中文解析（fb）。\n  ‧ 字彙題、文法題 → 放進 grammarPractice 或 comprehension 的 mcq（加 noShuffle）。\n  ‧ 克漏字 → 文章放 reading（空格填回正確答案並標示重點），題目改成 select 或 mcq 放進 comprehension。\n  ‧ 閱讀測驗 → 文章放 reading，題目放 comprehension 的 mcq。\n  ‧ 從考卷整理出學生需要會的重點單字、片語和文法，放進 vocab、grammar，再額外出一些類似題，讓學生練到觀念，不只是背答案。\n‧ 文章：分段放 reading；挑出國中生需要學的單字片語（約 10–20 個）；出理解題（mcq、tf、order）、單字題，文章中有明顯的國中文法就加文法練習。\n\n【建議題數】\nvocabQuiz 約 8–15 題；phraseQuiz 約 4–8 題；grammarPractice 共約 12–20 題（每個文法點至少 2 種練習）；trueFalse 約 5–8 題。材料內容少就少出，沒有的部分直接省略（例如沒有片語就不要 phraseQuiz），網頁會自動隱藏沒有內容的分頁。\n\n【品質要求】\n1. 程度是國中生：單字以國中常用 2000 字為主，句子短、題目清楚；中文解析簡短白話，像老師在旁邊提醒。\n2. 英文原文要一字不差照材料轉錄。PDF 或圖片的文字常常有錯漏，請仔細核對。\n3. 每題答案必須唯一、不能有爭議；選擇題的 a 要和其中一個選項一字不差。\n4. 干擾選項要合理，最好是國中生常犯的錯（例如第三人稱單數忘了加 s、be 動詞和一般動詞混用、時態錯誤）。\n5. 中文一律用繁體中文（臺灣用語）。\n\n如果回答太長被截斷，我會說「繼續」，請從中斷的地方接著輸出，不要重來。\n";
 /* ===== 產生頁：貼上 Claude 給的課文資料 → 產生互動教材 ===== */
 function extractObjects(text){ if(/```/.test(text)){ const parts=[...text.matchAll(/```[a-zA-Z]*\s*\n([\s\S]*?)(?:```|$)/g)].map(m=>m[1].replace(/\n$/,"")); if(parts.length) text=parts.join(""); } const objs=[]; let depth=0,start=-1,inStr=false,esc=false;
   for(let i=0;i<text.length;i++){ const c=text[i];
@@ -384,16 +384,16 @@ function extractObjects(text){ if(/```/.test(text)){ const parts=[...text.matchA
 function looseParse(s){ try{ return JSON.parse(s); }catch(e){ const t=s.replace(/\/\/[^\n"]*$/gm,"").replace(/,\s*([}\]])/g,"$1"); return JSON.parse(t); } }
 function parseLesson(text){ const objs=extractObjects(text); if(!objs.length) throw new Error("找不到資料。請把 Claude 回答中的資料（大括號 { } 包起來的部分）整段複製貼上。");
   const L={}; objs.forEach((o,i)=>{ let v; try{ v=looseParse(o); }catch(e){ throw new Error(`第 ${i+1} 段資料格式有錯（${e.message}）。可以請 Claude「檢查 JSON 格式後重新輸出」。`); } Object.assign(L,v); });
-  const miss=["unit","title","reading","vocab"].filter(k=>!(k in L)); if(miss.length) throw new Error("資料缺少："+miss.join("、")+"。請確認資料 A 和資料 B 都有貼上。");
+  if(!L.title) throw new Error("資料缺少標題（title）。請確認資料 A 有貼上。");
   return L; }
 function showInput(){ document.querySelector("header.top").style.display="none"; document.querySelector("main").style.display="none";
   const d=document.createElement("div"); d.className="wrap"; d.id="player-input";
-  d.innerHTML=`<div class="block" style="margin-top:28px"><div class="unit-tag">互動課文產生頁</div><h1 style="margin:6px 0 10px">用 Claude 做互動課文教材</h1>
+  d.innerHTML=`<div class="block" style="margin-top:28px"><div class="unit-tag">互動教材產生頁</div><h1 style="margin:6px 0 10px">用 Claude 做互動英文練習教材</h1>
    <ol class="pl-steps">
-     <li>按「複製給 Claude 的指令」，開一個新的 Claude 對話，貼上指令，並上傳某一課的課本 PDF。</li>
+     <li>按「複製給 Claude 的指令」，開一個新的 Claude 對話，貼上指令，再上傳或貼上教學材料（課本某一課、考卷、文章都可以）。</li>
      <li>Claude 會先給「資料 A」。你回覆「繼續」，它會再給「資料 B」。回答如果中途斷掉，也是回覆「繼續」。</li>
      <li>把每個資料框右上角的「複製」按下去，依序全部貼到下面的框框（直接整段回答都貼上也可以）。</li>
-     <li>按「產生互動教材」。做好後可以按「下載 HTML 檔」分享給學生。</li>
+     <li>按「產生互動教材」。做好後可以按「下載 HTML 檔」分享給學生，學生用瀏覽器打開就能練習。</li>
    </ol>
    <div class="row" style="margin:6px 0 14px"><button class="btn ghost" id="pl-copy">複製給 Claude 的指令</button><span id="pl-copied" class="hint" style="margin:0"></span></div>
    <details style="margin-bottom:14px"><summary class="hint" style="cursor:pointer">看指令內容</summary><pre id="pl-prompt" style="white-space:pre-wrap;font:13px/1.6 var(--font-ui);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:360px;overflow:auto"></pre></details>
@@ -410,7 +410,7 @@ function addPlayerBar(){ const bar=document.createElement("div"); bar.className=
   document.getElementById("pl-new").onclick=()=>{ if(window.confirmNew) return; bar.querySelector("#pl-new").textContent="再按一次確認清除"; window.confirmNew=true; document.getElementById("pl-new").onclick=()=>{ localStorage.removeItem(STORE); location.hash=""; location.reload(); }; };
   document.getElementById("pl-dl").onclick=async()=>{ const src=await fetch(location.href.split("#")[0],{cache:"no-store"}).then(r=>r.text());
     const out=src.replace(PH_L, JSON.stringify(L).replace(/<\//g,"<\\/"));
-    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([out],{type:"text/html"})); a.download=`Unit ${L.unit} 互動教材.html`; document.body.appendChild(a); a.click(); a.remove(); }; }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([out],{type:"text/html"})); a.download=`${String(L.pageTitle||L.title||"互動教材").replace(/[\\/:*?"<>|]/g,"")}.html`; document.body.appendChild(a); a.click(); a.remove(); }; }
 </script>
 <script id="lesson-data" type="application/json">/*LESSON_JSON*/</script>
 <script id="audio-data" type="application/json">/*AUDIO_JSON*/</script>
@@ -423,7 +423,7 @@ let L=null; try{ L = EMBED ? JSON.parse(rawL) : JSON.parse(localStorage.getItem(
 let AUD = {}; try{ const ra=document.getElementById("audio-data").textContent.trim(); if(ra && ra!==PH_A) AUD=JSON.parse(ra)||{}; }catch(e){}
 if(!L){ showInput(); throw new Error("waiting for lesson data"); }
 if(!EMBED) addPlayerBar();
-const V = L.vocab;
+const V = L.vocab || {}; L.reading = L.reading || [];
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const el = (tag, attrs={}, html="") => { const e=document.createElement(tag); for(const k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html) e.innerHTML=html; return e; };
@@ -455,8 +455,8 @@ function speak(text){ try{ const u=new SpeechSynthesisUtterance(text); u.lang="e
 function pics(k,size=""){ const im=V[k]&&V[k].img; if(!im) return ""; return `<div class="pics ${size}" aria-hidden="true">${[...im.matchAll(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*/gu)].map(m=>`<span class="emo">${m[0]}</span>`).join("")}</div>`; }
 
 /* ---------- header ---------- */
-document.title = L.pageTitle || `Unit ${L.unit} 互動課文`;
-$("#unit-tag").textContent = `Unit ${L.unit} · Reading`;
+document.title = L.pageTitle || L.title || "互動練習";
+$("#unit-tag").textContent = L.tag || (L.unit ? `Unit ${L.unit} · Reading` : "互動練習");
 $("#title").textContent = L.title;
 $("#subtitle").textContent = L.subtitle || "";
 if(L.warmup) $("#warmup").innerHTML = L.warmup; else $("#warmup-block").remove();
@@ -468,6 +468,7 @@ $("#legend").innerHTML = `<span><i class="sw" style="background:var(--marker)"><
  <span><i class="sw" style="background:var(--line)"></i>認識用單字</span>` + G.map((g,i)=>`<span><i class="sw" style="background:var(--g-${GCLASS[i]})"></i>${esc(g.tag)}</span>`).join("");
 function vocabSpans(s){ return s.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,t,k)=>{ if(!V[k]) return t; const c = V[k].set==="rec"?"w rec":V[k].set==="ph"?"w ph":"w"; return `<span class="${c}" data-k="${esc(k)}" tabindex="0" role="button">${t}</span>`; }); }
 function renderPara(s){ s=vocabSpans(s); G.forEach((g,i)=>{ s=s.replace(new RegExp(`\\{g${i+1}:([^}]+)\\}`,"g"),`<span class="gtag ${GCLASS[i]}" data-jump="gram-${i}">${esc(g.tag)}</span> <span class="g-${GCLASS[i]}">$1</span>`); }); return s; }
+if(!L.reading.length) $("#reading").closest(".block").remove();
 let pi=0;
 L.reading.forEach(p=>{
   if(p.type==="table"){
@@ -613,7 +614,8 @@ function sortOrganizer(parent,sec){ const b=block(parent,sec.title||"Graphic Org
 (L.comprehension||[]).forEach(sec=>renderSection("#org-area",sec));
 
 /* ---------- 分頁 3：單字 ---------- */
-const SETS=[["prod","課本單字"],["rec","認識用"],["ph","片語"]].filter(([s])=>Object.values(V).some(v=>v.set===s));
+const SETS=[["prod","重點單字"],["rec","認識用"],["ph","片語"]].filter(([s])=>Object.values(V).some(v=>v.set===s));
+if(!SETS.length){ $("#flash").closest(".block").remove(); SETS.push(["prod",""]); }
 let fcSet=SETS[0][0], fcFront="en", fcList=[], fcI=0, fcFlip=false;
 $("#fc-sets").innerHTML=SETS.map(([s,l],i)=>`<button data-set="${s}" aria-pressed="${i===0}">${l} ${Object.values(V).filter(v=>v.set===s).length}</button>`).join("");
 function fcBuild(){ fcList=Object.keys(V).filter(k=>V[k].set===fcSet).sort((a,b)=>(V[a].n||99)-(V[b].n||99)); fcI=0; fcFlip=false; fcDraw(); }
@@ -630,9 +632,9 @@ $("#fc-prev").onclick=()=>{fcI=(fcI-1+fcList.length)%fcList.length;fcFlip=false;
 $("#fc-shuf").onclick=()=>{fcList=shuffle(fcList);fcI=0;fcFlip=false;fcDraw();};
 $$("[data-set]").forEach(b=>b.onclick=()=>{ $$("[data-set]").forEach(x=>x.setAttribute("aria-pressed",x===b)); fcSet=b.dataset.set; fcBuild(); });
 $$("[data-front]").forEach(b=>b.onclick=()=>{ $$("[data-front]").forEach(x=>x.setAttribute("aria-pressed",x===b)); fcFront=b.dataset.front; fcFlip=false; fcDraw(); });
-fcBuild();
+if($("#flash")) fcBuild();
 const vqInit=()=>mcq($("#vq"),shuffle(L.vocabQuiz||[]).map(v=>({q:v.t.replace("___",B),o:v.o,a:v.a,after:()=>`<div class="after">${pics(v.k,"sm")}<div><div class="full">${v.t.replace("___","<b>"+v.a+"</b>")}</div><button class="tbtn say-line" data-play="q:${esc(v.k)}">${SPK} 聽整句</button></div></div>`})),$("#vq-score"));
-vqInit(); $("#vq-reset").onclick=vqInit;
+if((L.vocabQuiz||[]).length){ vqInit(); $("#vq-reset").onclick=vqInit; } else $("#vq").closest(".block").remove();
 const SP=Object.keys(V).filter(k=>V[k].set==="prod"&&!/[\s.…]/.test(V[k].w));
 function spInit(){ const box=$("#sp"); box.innerHTML=""; $("#sp-score").textContent="";
   shuffle(SP).slice(0,8).forEach((k,i)=>{ const v=V[k]; const d=el("div",{class:"qitem"});
@@ -640,7 +642,7 @@ function spInit(){ const box=$("#sp"); box.innerHTML=""; $("#sp-score").textCont
     d.querySelector("input").onkeydown=e=>{ if(e.key==="Enter") $("#sp-check").click(); }; box.appendChild(d); }); }
 $("#sp-check").onclick=()=>{ let r=0; const ins=$$("#sp input"); ins.forEach(i=>{ const a=norm(i.dataset.a); const ok=norm(i.dataset.a[0]+i.value)===a||norm(i.value)===a; i.classList.toggle("ok",ok); i.classList.toggle("no",!ok); if(ok) r++; }); $("#sp-score").textContent=`${r} / ${ins.length}`; };
 $("#sp-show").onclick=()=>$$("#sp input").forEach(i=>{i.value=i.dataset.a.slice(1);i.classList.remove("no");i.classList.add("ok");});
-$("#sp-new").onclick=spInit; spInit();
+if(SP.length){ $("#sp-new").onclick=spInit; spInit(); } else $("#sp").closest(".block").remove();
 
 /* ---------- 分頁 4：片語 ---------- */
 const PH=Object.keys(V).filter(k=>V[k].set==="ph");
@@ -662,6 +664,9 @@ if(L.cloze){ let n=0; $("#cz").innerHTML=L.cloze.replace(/\{([^}]+)\}/g,(m,a)=>{
   $$("#cz input").forEach(i=>i.onkeydown=e=>{ if(e.key==="Enter")$("#cz-check").click(); });
   $("#cz-check").onclick=()=>checkInputs($("#cz"),$("#cz-score")); $("#cz-show").onclick=()=>showInputs($("#cz")); } else $("#cz-block").remove();
 if((L.paragraphOrder||[]).length){ const poInit=()=>orderGame($("#po-ans"),$("#po-bank"),$("#po-score"),L.paragraphOrder,"順序正確！"); poInit(); $("#po-reset").onclick=poInit; } else $("#po-block").remove();
+/* 沒有內容的分頁自動隱藏，並重新編號 */
+(function(){ let n=0; views.forEach(v=>{ const a=document.querySelector(`nav.tabs a[data-v="${v}"]`); const has=!!document.querySelector(`#v-${v} .block`); a.style.display=has?"":"none"; if(has) a.querySelector(".n").textContent=++n; });
+  const first=views.find(v=>document.querySelector(`#v-${v} .block`)); const cur=location.hash.slice(1); if(first && !(views.includes(cur)&&document.querySelector(`#v-${cur} .block`))){ history.replaceState(null,"","#"+first); route(); } })();
 </script>
 </body>
 </html>
