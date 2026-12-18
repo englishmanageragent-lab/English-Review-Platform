@@ -5,25 +5,43 @@
       "id": "U3",
       "file": "U3.json",
       "title": "Unit 3 The Museum of “Failure”",
-      "published": true
+      "published": true,
+      "lesson": "lessons/view/?u=U3"
     },
     {
       "id": "U4",
       "file": "U4.json",
       "title": "Unit 4 I Had a ‘Stick’ in My Nose",
-      "published": true
+      "published": true,
+      "lesson": "lessons/view/?u=U4"
     },
     {
       "id": "U5",
       "file": "U5.json",
       "title": "Unit 5 A Savior for Lazy People",
-      "published": true
+      "published": true,
+      "lesson": "lessons/U5/"
     },
     {
       "id": "U6",
       "file": "U6.json",
       "title": "Unit 6 Spend a Night with Ocean Animals Around You",
-      "published": true
+      "published": true,
+      "lesson": "lessons/U6/"
+    },
+    {
+      "id": "OR",
+      "file": "OR.json",
+      "title": "Outside Reading Traveling Through Time",
+      "published": true,
+      "lesson": "lessons/view/?u=OR"
+    },
+    {
+      "id": "EW",
+      "file": "EW.json",
+      "title": "English in the Workplace 會展推銷",
+      "published": true,
+      "lesson": "lessons/view/?u=EW"
     }
   ]
 }
