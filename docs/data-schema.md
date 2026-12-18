@@ -8,6 +8,7 @@
   "units": [ { "id": "U3", "file": "U3.json", "title": "Unit 3 ...", "published": true } ] }
 ```
 `published: false` 的單元不會出現在學生畫面（可以先放著備課）。
+`lesson`（選用）：這個單元互動課文頁的路徑，例如 `lessons/view/?u=U3`（資料放在 `lessons/data/U3.json`）。有填的話，首頁會出現「課文講解」連結。
 
 ## 單元檔欄位
 | 欄位 | 說明 |
