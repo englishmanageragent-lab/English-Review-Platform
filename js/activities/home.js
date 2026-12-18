@@ -7,10 +7,10 @@ import { unitTitle, rememberSelection } from '../data.js';
 import { mountVoicePicker } from '../voice-picker.js';
 
 const ACTS = [
-  { path: 'grammar', ic: '⚡', name: '文法挑戰', desc: '分關挑戰，限時加分、連擊' },
-  { path: 'flashcards', ic: '🃏', name: '單字卡', desc: '翻牌、發音、課文原句' },
-  { path: 'cloze', ic: '📝', name: '課文填空', desc: '填回課文，馬上看解析' },
-  { path: 'vocab-game', ic: '🎮', name: '單字挑戰', desc: '20 題混合題型' },
+  { path: 'flashcards', ic: '🃏', name: '單字複習', desc: '單字卡：翻牌、發音、課文原句' },
+  { path: 'vocab-game', ic: '🎮', name: '單字練習', desc: '20 題混合題型挑戰' },
+  { path: 'cloze', ic: '📝', name: '課文練習', desc: '課文填空，馬上看解析' },
+  { path: 'grammar', ic: '⚡', name: '文法練習', desc: '分關挑戰，限時加分、連擊' },
 ];
 
 export function render(root, { data, unitIds }) {
@@ -23,6 +23,7 @@ export function render(root, { data, unitIds }) {
       <div class="units" id="unitList"></div>
       <p class="err" id="unitErr"></p>
     </div>
+    <div class="card" id="lessonBox" style="margin-bottom:12px;display:none"></div>
     <div class="acts" id="acts"></div>
     <div class="card" style="margin-top:12px" id="voiceBox"></div>`;
   mountVoicePicker($('voiceBox'));
@@ -44,6 +45,17 @@ export function render(root, { data, unitIds }) {
     };
     list.appendChild(lab);
   });
+
+  // 課文講解：index.json 單元有 lesson 欄位時，顯示互動課文連結
+  const withLesson = data.published.filter(u => u._entry && u._entry.lesson);
+  if (withLesson.length) {
+    const box = $('lessonBox');
+    box.style.display = '';
+    box.innerHTML = `<b style="font-size:1.05rem">📖 課文講解（互動課文）</b>
+      <p style="margin:4px 0 10px;color:var(--muted);font-size:.85rem">點單字看解釋、逐段翻譯、文法標示，還有單字、片語、文法、課文練習</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${withLesson.map(u =>
+        `<a class="btn ghost small" href="${esc(u._entry.lesson)}">${esc(u.id)}｜${esc(u.title || '')}</a>`).join('')}</div>`;
+  }
 
   function update() {
     // 依單元原本的順序排
