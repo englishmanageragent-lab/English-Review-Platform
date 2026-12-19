@@ -301,6 +301,7 @@
       "type": "word",
       "pos": "vi.",
       "zh": "呼吸",
+      "en": "to take air into your body",
       "form": "breathe",
       "sentence": "Hooray! I can finally [breathe]!",
       "location": {
@@ -317,6 +318,7 @@
       "type": "word",
       "pos": "vt.",
       "zh": "吞",
+      "en": "to make food or drink go down your throat",
       "form": "swallowed",
       "sentence": "I [swallowed] a long and hard stick by accident.",
       "location": {
@@ -333,6 +335,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "疼痛的",
+      "en": "causing pain",
       "form": "painful",
       "sentence": "This stick went directly into my nose, and it was [painful].",
       "location": {
@@ -349,6 +352,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "惱人的",
+      "en": "making you a little angry",
       "form": "annoying",
       "sentence": "Seven days passed, and that [annoying] thing was still there.",
       "location": {
@@ -365,6 +369,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "災難",
+      "en": "something very bad that happens",
       "form": "disaster",
       "sentence": "My life was a [disaster].",
       "location": {
@@ -381,6 +386,7 @@
       "type": "word",
       "pos": "vi.",
       "zh": "活下來，倖存",
+      "en": "to stay alive",
       "form": "survive",
       "sentence": "...and I knew I would [survive]!",
       "location": {
@@ -397,6 +403,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "生物",
+      "en": "a living animal",
       "form": "creatures",
       "sentence": "...and harm ocean [creatures] as well as the environment.",
       "location": {
@@ -413,6 +420,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "自然環境",
+      "en": "the natural world",
       "form": "environment",
       "sentence": "...and harm ocean creatures as well as the [environment].",
       "location": {
@@ -429,6 +437,7 @@
       "type": "word",
       "pos": "vt.",
       "zh": "汙染",
+      "en": "to make air, water or land dirty",
       "form": "polluted",
       "sentence": "Today, plastic trash has seriously [polluted] the environment.",
       "location": {
@@ -445,6 +454,7 @@
       "type": "word",
       "pos": "vi.",
       "zh": "漂浮",
+      "en": "to stay on the surface of water",
       "form": "floats",
       "sentence": "In the oceans, plastic waste [floats] everywhere.",
       "location": {
@@ -461,6 +471,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "事件",
+      "en": "an event, often a bad one",
       "form": "Incidents",
       "sentence": "[Incidents] like these are becoming more and more common.",
       "location": {
@@ -477,6 +488,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "急迫的",
+      "en": "needing action right away",
       "form": "urgent",
       "sentence": "Therefore, there is an [urgent] need to reduce our use of plastic products.",
       "location": {
@@ -493,6 +505,7 @@
       "type": "word",
       "pos": "vt.",
       "zh": "減少",
+      "en": "to make something smaller or less",
       "form": "reduce",
       "sentence": "There is an urgent need to [reduce] our use of plastic products.",
       "location": {
@@ -509,6 +522,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "努力",
+      "en": "hard work to do something",
       "form": "efforts",
       "sentence": "People are making [efforts] to deal with this crisis.",
       "location": {
@@ -525,6 +539,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "危機",
+      "en": "a time of great danger or difficulty",
       "form": "crisis",
       "sentence": "People are making efforts to deal with this [crisis].",
       "location": {
@@ -541,6 +556,7 @@
       "type": "word",
       "pos": "adv.",
       "zh": "同時",
+      "en": "at the same time",
       "form": "Meanwhile",
       "sentence": "[Meanwhile] in London, plastic straws were banned at Wimbledon.",
       "location": {
@@ -557,6 +573,7 @@
       "type": "word",
       "pos": "vt.",
       "zh": "禁止",
+      "en": "to officially stop something",
       "form": "banned",
       "sentence": "Meanwhile in London, plastic straws were [banned] at Wimbledon.",
       "location": {
@@ -573,6 +590,7 @@
       "type": "word",
       "pos": "adv.",
       "zh": "目前",
+      "en": "now",
       "form": "currently",
       "sentence": "Many people are [currently] making changes to save the environment.",
       "location": {
@@ -589,6 +607,7 @@
       "type": "word",
       "pos": "vt.",
       "zh": "想知道",
+      "en": "to want to know",
       "form": "wondering",
       "sentence": "You may be [wondering] how to cut down on your daily plastic waste.",
       "location": {
@@ -605,6 +624,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "意外地",
+      "en": "not on purpose",
       "form": "by accident",
       "sentence": "I swallowed a long and hard stick [by accident].",
       "location": {
@@ -621,6 +641,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "吐",
+      "en": "to bring food back up from your stomach",
       "form": "throw it up",
       "sentence": "I tried to [throw it up] but failed.",
       "location": {
@@ -637,6 +658,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "分解",
+      "en": "to become smaller pieces naturally over time",
       "form": "broken down",
       "sentence": "Because plastic products cannot be [broken down] easily...",
       "location": {
@@ -653,6 +675,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "減少",
+      "en": "to use or do less of something",
       "form": "cut down on",
       "sentence": "You may be wondering how to [cut down on] your daily plastic waste.",
       "location": {

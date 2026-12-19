@@ -515,6 +515,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "生物學",
+      "en": "the scientific study of living things",
       "form": "biology",
       "sentence": "He used to teach [biology] at a university, but he retired last year.",
       "location": {
@@ -531,6 +532,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "獨特的；特有的",
+      "en": "unusual, very special; belonging to one person or place",
       "form": "unique",
       "sentence": "…people who want to have such a [unique] experience.",
       "location": {
@@ -547,6 +549,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "(全體) 工作人員",
+      "en": "all of the workers in an organization",
       "form": "staff",
       "sentence": "…such as watching the [staff] feed animals…",
       "location": {
@@ -563,6 +566,7 @@
       "type": "word",
       "pos": "vi.",
       "zh": "互動，交流",
+      "en": "to talk or spend time with someone",
       "form": "interacting",
       "sentence": "…such as watching the staff feed animals or [interacting] with ocean creatures…",
       "location": {
@@ -579,6 +583,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "趕快",
+      "en": "to ask someone to be quicker",
       "form": "hurry up",
       "sentence": "The discounted tickets are likely to be sold out quickly, so [hurry up]!",
       "location": {
@@ -595,6 +600,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "一般的，正常的",
+      "en": "ordinary or usual",
       "form": "Regular",
       "sentence": "[Regular] fee: NT$2,480 / adult; NT$1,190 / child",
       "location": {
@@ -611,6 +617,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "費用",
+      "en": "money paid for something",
       "form": "fee",
       "sentence": "Regular [fee]: NT$2,480 / adult; NT$1,190 / child",
       "location": {
@@ -627,6 +634,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "折扣",
+      "en": "a reduction in the price of something",
       "form": "discount",
       "sentence": "Early-bird [discount]: NT$2,080 / adult; NT$790 / child",
       "location": {
@@ -643,6 +651,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "行程表；時刻表",
+      "en": "a list of planned activities or times",
       "form": "Schedule",
       "sentence": "[Schedule]: 16:20 Arrival at the museum…",
       "location": {
@@ -659,6 +668,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "抵達",
+      "en": "the moment when people get to a place",
       "form": "Arrival",
       "sentence": "16:20 [Arrival] at the museum",
       "location": {
@@ -675,6 +685,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "隧道",
+      "en": "an underground passage",
       "form": "Tunnel",
       "sentence": "16:30 Guided tour begins: Underwater [Tunnel], Whale Pool",
       "location": {
@@ -691,6 +702,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "過去曾經",
+      "en": "showing what was true in the past but is not true now",
       "form": "used to",
       "sentence": "He [used to] teach biology at a university, but he retired last year.",
       "location": {
@@ -707,6 +719,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "大學",
+      "en": "a place where people study for a degree or do academic research",
       "form": "university",
       "sentence": "He used to teach biology at a [university], but he retired last year.",
       "location": {
@@ -723,6 +736,7 @@
       "type": "word",
       "pos": "vi.",
       "zh": "退休",
+      "en": "to stop working, usually because you are older",
       "form": "retired",
       "sentence": "He used to teach biology at a university, but he [retired] last year.",
       "location": {
@@ -739,6 +753,7 @@
       "type": "word",
       "pos": "vi.",
       "zh": "持續",
+      "en": "to continue happening",
       "form": "lasted",
       "sentence": "The guided tour [lasted] one and a half hours.",
       "location": {
@@ -755,6 +770,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "回憶",
+      "en": "something someone remembers from the past; the ability to remember things",
       "form": "memory",
       "sentence": "My favorite [memory] of the tour was our visit to the Penguin Island.",
       "location": {
@@ -771,6 +787,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "紀念品",
+      "en": "something that can remind someone of a place or an event",
       "form": "souvenir",
       "sentence": "It was a [souvenir] of this unforgettable experience.",
       "location": {
@@ -787,6 +804,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "難忘的",
+      "en": "hard to forget",
       "form": "unforgettable",
       "sentence": "It was a souvenir of this [unforgettable] experience.",
       "location": {
@@ -803,6 +821,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "睡著",
+      "en": "to start sleeping",
       "form": "fell asleep",
       "sentence": "I watched the whale dance in the water for a few minutes before I [fell asleep].",
       "location": {
@@ -819,6 +838,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "冒險",
+      "en": "exciting and sometimes dangerous activities",
       "form": "adventure",
       "sentence": "This [adventure] made me realize the beauty of marine life…",
       "location": {
@@ -835,6 +855,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "保護；照顧",
+      "en": "to protect or to care for",
       "form": "watching over",
       "sentence": "…the importance of [watching over] our oceans for future generations.",
       "location": {
@@ -851,6 +872,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "世代，一代",
+      "en": "all the people of a similar age",
       "form": "generations",
       "sentence": "…the importance of watching over our oceans for future [generations].",
       "location": {

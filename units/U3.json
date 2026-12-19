@@ -540,6 +540,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "失敗",
+      "en": "a lack of success",
       "form": "failures",
       "sentence": "These products are actually very cool, but they ended up as [failures]...",
       "location": {
@@ -556,6 +557,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "有趣的，好玩的",
+      "en": "funny and enjoyable",
       "form": "amusing",
       "sentence": "The other reason is that it is [amusing].",
       "location": {
@@ -572,6 +574,7 @@
       "type": "word",
       "pos": "v.",
       "zh": "收集，聚集",
+      "en": "to collect things together",
       "form": "gathering",
       "sentence": "Dr. Samuel West was interested in [gathering] some of these failed products in one place.",
       "location": {
@@ -588,6 +591,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "組織，機構",
+      "en": "a group such as a company or club",
       "form": "organizations",
       "sentence": "Dr. West wanted to know how [organizations] come up with ideas for new products.",
       "location": {
@@ -604,6 +608,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "研究，調查",
+      "en": "careful study to find new facts",
       "form": "research",
       "sentence": "So he started to do some [research] on this topic.",
       "location": {
@@ -620,6 +625,7 @@
       "type": "word",
       "pos": "v.",
       "zh": "展示",
+      "en": "to put something where people can see it",
       "form": "displays",
       "sentence": "...a museum that [displays] objects from failed relationships...",
       "location": {
@@ -636,6 +642,7 @@
       "type": "word",
       "pos": "vi.",
       "zh": "堅持",
+      "en": "to say firmly that something must happen",
       "form": "insisted",
       "sentence": "Dr. West [insisted] on putting them on display.",
       "location": {
@@ -652,6 +659,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "目的，目標",
+      "en": "something you want to achieve",
       "form": "goal",
       "sentence": "For him, the [goal] of the museum was not to laugh at failed products.",
       "location": {
@@ -668,6 +676,7 @@
       "type": "word",
       "pos": "adv.",
       "zh": "特別",
+      "en": "especially",
       "form": "particularly",
       "sentence": "Among them, three products [particularly] attract a lot of attention.",
       "location": {
@@ -684,6 +693,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "冷凍的",
+      "en": "made very cold so it becomes hard",
       "form": "frozen",
       "sentence": "The other is a [frozen] dinner which was made by Colgate.",
       "location": {
@@ -700,6 +710,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "混合（物）",
+      "en": "a combination of different things",
       "form": "mix",
       "sentence": "Coca-Cola BlāK was a [mix] of Coke and coffee.",
       "location": {
@@ -716,6 +727,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "味道",
+      "en": "the taste of food or drink",
       "form": "flavor",
       "sentence": "...but few people liked its [flavor].",
       "location": {
@@ -732,6 +744,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "一段時間，時期",
+      "en": "a length of time",
       "form": "period",
       "sentence": "Some other items at the Museum of Failure mark the end of a [period] of history.",
       "location": {
@@ -748,6 +761,7 @@
       "type": "word",
       "pos": "vt.",
       "zh": "象徵，代表",
+      "en": "to be a sign of something",
       "form": "represents",
       "sentence": "It [represents] a once-successful company that fell behind the times.",
       "location": {
@@ -764,6 +778,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "令人愉快的",
+      "en": "giving pleasure",
       "form": "enjoyable",
       "sentence": "A visit to the Museum of Failure is certainly an [enjoyable] and educational experience.",
       "location": {
@@ -780,6 +795,7 @@
       "type": "word",
       "pos": "adj.",
       "zh": "願意的",
+      "en": "happy to do something",
       "form": "willing",
       "sentence": "People may be more [willing] to embrace their failures.",
       "location": {
@@ -796,6 +812,7 @@
       "type": "word",
       "pos": "vt.",
       "zh": "欣然接受；擁抱",
+      "en": "to accept something gladly",
       "form": "embrace",
       "sentence": "People may be more willing to [embrace] their failures.",
       "location": {
@@ -812,6 +829,7 @@
       "type": "word",
       "pos": "n.",
       "zh": "道路",
+      "en": "a way that leads somewhere",
       "form": "path",
       "sentence": "...and become braver on their [path] to success!",
       "location": {
@@ -828,6 +846,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "有…共通點",
+      "en": "to share the same features or interests",
       "form": "have in common",
       "sentence": "What do an iPhone, an LED light bulb, and a Rubik's Cube [have in common]?",
       "location": {
@@ -844,6 +863,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "提出（想法）",
+      "en": "to think of an idea or a plan",
       "form": "come up with",
       "sentence": "...how organizations [come up with] ideas for new products.",
       "location": {
@@ -860,6 +880,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "厭倦",
+      "en": "to become bored with something",
       "form": "got tired of",
       "sentence": "However, he soon [got tired of] boring success stories.",
       "location": {
@@ -876,6 +897,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "由於",
+      "en": "because of",
       "form": "due to",
       "sentence": "They ended up as failures [due to] the wrong business strategies.",
       "location": {
@@ -892,6 +914,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "過時",
+      "en": "old-fashioned; not modern",
       "form": "behind the times",
       "sentence": "...a once-successful company that fell [behind the times]...",
       "location": {
@@ -908,6 +931,7 @@
       "type": "phrase",
       "pos": "phr.",
       "zh": "破產，倒閉",
+      "en": "to close because a company has failed",
       "form": "went out of business",
       "sentence": "...and [went out of business] in the end.",
       "location": {
