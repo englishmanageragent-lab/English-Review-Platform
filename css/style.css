@@ -202,3 +202,13 @@ table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 4px;text-a
 /* 作答按鈕固定在畫面底部：答完題不用往下滑，就能按「下一題」 */
 #qCard > .row:last-child, #quiz > .row:last-child{position:sticky;bottom:0;z-index:20;background:var(--card);margin:12px -20px -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0 0 18px 18px;display:flex;gap:10px;box-shadow:0 -6px 14px -10px rgba(0,0,0,.35)}
 #vNext, #gNext{flex:1}
+
+/* 題目畫面精簡：新題目出現時，A–D 選項盡量一次都看得到 */
+#qCard .qtype,#quiz .qtype{margin-top:4px}
+#qCard .prompt,#quiz .prompt{margin:8px 0 10px}
+#qCard .prompt .big{font-size:1.5rem}
+#qCard .bs{margin:6px 0;padding:8px 12px}
+#qCard .tbar,#quiz .tbar{margin:6px 0 2px}
+#qCard .opts,#quiz .opts{gap:8px}
+#qCard .opt,#quiz .opt{padding:9px 12px}
+@media (min-width:720px){#qCard .opts,#quiz .opts{display:grid;grid-template-columns:1fr 1fr}}
