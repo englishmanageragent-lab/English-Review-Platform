@@ -10,8 +10,8 @@ import { formOf } from '../data.js';
 import { isWeak, addWeak } from '../weak.js';
 import { renderResult } from '../result.js';
 
-const N = 20;
-const LABEL = { ctx: '句中字義', cloze: '課文填空', zh2en: '看中文選英文', en2zh: '看英文選中文', spell: '拼字', loc: '課文位置' };
+const N = 30;
+const LABEL = { def2w: '英英解釋', ctx: '句中字義', cloze: '課文填空', zh2en: '看中文選英文', en2zh: '看英文選中文', spell: '拼字', loc: '課文位置' };
 
 export function render(root, { units, unitIds }) {
   document.body.dataset.theme = 'vocab';
@@ -37,8 +37,12 @@ export function render(root, { units, unitIds }) {
 
   /** 為一個單字出一題（題型隨機，比例與舊版相同） */
   function makeQ(v) {
-    const types = ['ctx', 'ctx', 'ctx', 'cloze', 'cloze', 'cloze', 'cloze', 'zh2en', 'en2zh', 'spell'];
+    // 題型比例：全英文題（填空、句中字義英英、英英解釋）80%，有中文的題目 20%
+    const types = ['cloze', 'cloze', 'cloze', 'cloze', 'cloze', 'cloze', 'ctxEn', 'ctxEn', 'ctxEn', 'ctxEn', 'ctxEn', 'def2w', 'def2w', 'def2w', 'def2w', 'def2w', 'ctxZh', 'zh2en', 'en2zh', 'spell'];
     let t = pick(types);
+    const wantEn = t === 'ctxEn' || t === 'def2w';
+    if (t === 'ctxEn' || t === 'ctxZh') t = 'ctx';
+    if (t === 'def2w' && !v.en) t = 'ctx';
     if (t === 'spell' && /…|\.\.\./.test(v.word)) t = 'cloze';
     if ((t === 'cloze' || t === 'ctx') && !v.sentence) t = 'en2zh';
     const locKeys = [...new Set(all.map(locKey))];
@@ -56,7 +60,7 @@ export function render(root, { units, unitIds }) {
       const sameType = y => sameKind(y) && (isPhrase(v) || (y.pos || '')[0] === (v.pos || '')[0]);
       let key = y => y.zh;
       let opts = [v.zh, ...distractors(v, 3, sameType, key).map(key)];
-      if (v.en && Math.random() < 0.5) {
+      if (v.en && wantEn) {
         const keyEn = y => y.en || '';
         const optsEn = [...new Set([v.en, ...distractors(v, 3, y => y.en && sameType(y), keyEn).map(keyEn)])].filter(Boolean);
         if (optsEn.length === 4) { key = keyEn; opts = optsEn; }
@@ -75,6 +79,15 @@ export function render(root, { units, unitIds }) {
       return { t, v, sent: x, prompt: `Choose the best word for the blank:<div class="bs">${blankHtml(x.s)}</div>`,
         text: `選出適合填入空格的字：${blankText(x.s)}`,
         opts: shuffle([...new Set([a, ...d.map(inS)].map(lower))]), ans: lower(a), hint: v.en ? `Meaning: ${v.en}` : `It starts with “${lower(a)[0]}”.` };
+    }
+    if (t === 'def2w') {
+      // 英英解釋：看英文定義，選出正確的英文單字
+      const d = distractors(v, 3, x => sameKind(x) && (isPhrase(v) || (x.pos || '')[0] === (v.pos || '')[0]), x => lower(x.word));
+      const ex = [...prac, textSent].find(x => x.s && (x.s.match(/\[/g) || []).length === 1);
+      return { t, v, prompt: `Which word or phrase matches this meaning?<div class="bs">${esc(v.en)} <span class="muted">(${esc(v.pos || '')})</span></div>`,
+        text: `英英解釋：${v.en}`,
+        opts: shuffle([v.word, ...d.map(x => x.word)].map(lower)), ans: lower(v.word),
+        hint: ex ? `Example: ${blankText(ex.s)}` : `It starts with “${lower(v.word)[0]}”.`, say: v.en };
     }
     if (t === 'zh2en') {
       const d = distractors(v, 3, sameKind, x => lower(x.word));
