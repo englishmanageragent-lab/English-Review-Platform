@@ -1,6 +1,6 @@
 // ============================================================
 // 單字挑戰（玩法來自 reference/vocab-review.html 的單字挑戰）
-// 20 題混合題型：課文填空、看中文選英文、看英文選中文、拼字、課文位置
+// 20 題混合題型：句中字義、課文填空、看中文選英文、看英文選中文、拼字（少量）
 // 選項一律小寫，避免用大寫字母猜出句首答案
 // ============================================================
 import { $, esc, shuffle, fmt, pick, norm, speak, hl, blankHtml, blankText, plain, locText, OK_WORDS, replayPop } from '../util.js';
@@ -11,7 +11,7 @@ import { isWeak, addWeak } from '../weak.js';
 import { renderResult } from '../result.js';
 
 const N = 20;
-const LABEL = { cloze: '課文填空', zh2en: '看中文選英文', en2zh: '看英文選中文', spell: '拼字', loc: '課文位置' };
+const LABEL = { ctx: '句中字義', cloze: '課文填空', zh2en: '看中文選英文', en2zh: '看英文選中文', spell: '拼字', loc: '課文位置' };
 
 export function render(root, { units, unitIds }) {
   document.body.dataset.theme = 'vocab';
@@ -37,35 +37,41 @@ export function render(root, { units, unitIds }) {
 
   /** 為一個單字出一題（題型隨機，比例與舊版相同） */
   function makeQ(v) {
-    const types = ['cloze', 'cloze', 'cloze', 'zh2en', 'zh2en', 'en2zh', 'en2zh', 'spell', 'spell', 'loc'];
+    const types = ['ctx', 'ctx', 'ctx', 'ctx', 'cloze', 'cloze', 'zh2en', 'en2zh', 'en2zh', 'spell'];
     let t = pick(types);
     if (t === 'spell' && /…|\.\.\./.test(v.word)) t = 'cloze';
-    if (t === 'cloze' && !v.sentence) t = 'zh2en';
+    if ((t === 'cloze' || t === 'ctx') && !v.sentence) t = 'en2zh';
     const locKeys = [...new Set(all.map(locKey))];
     if (t === 'loc' && (locKeys.length < 4 || !v.location)) t = 'en2zh';
     const sameKind = x => isPhrase(x) === isPhrase(v);
 
+    if (t === 'ctx') {
+      const d = distractors(v, 3, x => sameKind(x) && (isPhrase(v) || (x.pos || '')[0] === (v.pos || '')[0]), x => x.zh);
+      return { t, v, prompt: `What does the underlined word mean here?<div class="bs">${hl(v.sentence)}</div><span class="loc">📍 ${esc(locText(v))}</span>`,
+        text: `句中字義：${plain(v.sentence)}（${inS(v)}）`,
+        opts: shuffle([v.zh, ...d.map(x => x.zh)]), ans: v.zh, hint: v.en ? `Meaning: ${v.en}` : `Base form: ${v.word}`, say: plain(v.sentence) };
+    }
     if (t === 'cloze') {
       const d = distractors(v, 3, x => sameKind(x) && (isPhrase(v) || (x.pos || '')[0] === (v.pos || '')[0]), x => lower(inS(x)));
-      return { t, v, prompt: `選出適合填入空格的字：<div class="bs">${blankHtml(v.sentence)}</div><span class="loc">📍 ${esc(locText(v))}</span>`,
+      return { t, v, prompt: `Choose the best word for the blank:<div class="bs">${blankHtml(v.sentence)}</div><span class="loc">📍 ${esc(locText(v))}</span>`,
         text: `選出適合填入空格的字：${blankText(v.sentence)}`,
-        opts: shuffle([inS(v), ...d.map(inS)].map(lower)), ans: lower(inS(v)), hint: `中文意思：${v.zh}` };
+        opts: shuffle([inS(v), ...d.map(inS)].map(lower)), ans: lower(inS(v)), hint: v.en ? `Meaning: ${v.en}` : `It starts with “${lower(inS(v))[0]}”.` };
     }
     if (t === 'zh2en') {
       const d = distractors(v, 3, sameKind, x => lower(x.word));
       return { t, v, prompt: `<span class="big">${esc(v.zh)}</span> <span class="muted">${esc(v.pos || '')}</span>`, text: `${v.zh} ${v.pos || ''}`.trim(),
-        opts: shuffle([v.word, ...d.map(x => x.word)].map(lower)), ans: lower(v.word), hint: `第一個字母是「${lower(v.word)[0]}」` };
+        opts: shuffle([v.word, ...d.map(x => x.word)].map(lower)), ans: lower(v.word), hint: `It starts with “${lower(v.word)[0]}”.${v.en ? ' Meaning: ' + v.en : ''}` };
     }
     if (t === 'en2zh') {
       const d = distractors(v, 3, sameKind, x => x.zh);
       return { t, v, prompt: `<span class="big">${esc(v.word)}</span> <span class="muted">${esc(v.pos || '')}</span>`, text: `${v.word} ${v.pos || ''}`.trim(),
-        opts: shuffle([v.zh, ...d.map(x => x.zh)]), ans: v.zh, hint: `課文：${plain(v.sentence || '')}`, say: v.word };
+        opts: shuffle([v.zh, ...d.map(x => x.zh)]), ans: v.zh, hint: v.en ? `Meaning: ${v.en}` : `Sentence: ${plain(v.sentence || '')}`, say: v.word };
     }
     if (t === 'spell') {
       const w = v.word;
-      return { t, v, prompt: `拼出這個字（原形）：<span class="big">${esc(v.zh)}</span> <span class="muted">${esc(v.pos || '')}</span>${v.sentence ? `<div class="bs">${blankHtml(v.sentence)}</div>` : ''}`,
+      return { t, v, prompt: `拼出這個字（原形）：<span class="big">${esc(v.zh)}</span> <span class="muted">${esc(v.pos || '')}</span><div style="margin-top:6px">第一個字母：<b class="big">${esc(w[0])}</b></div>${v.sentence ? `<div class="bs">${blankHtml(v.sentence)}</div>` : ''}`,
         text: `拼字：${v.zh} ${v.pos || ''}`.trim(), ans: w,
-        hint: `${w[0]} ${w.slice(1).replace(/[a-z]/gi, '_ ')}（共 ${w.replace(/[^a-z]/gi, '').length} 個字母）` };
+        hint: `${w[0]} ${w.slice(1).replace(/[a-z]/gi, '_ ')} (${w.replace(/[^a-z]/gi, '').length} letters)${v.en ? ' · ' + v.en : ''}` };
     }
     const others = shuffle(locKeys.filter(k => k !== locKey(v))).slice(0, 3);
     return { t: 'loc', v, prompt: `<span class="big">${esc(v.word)}</span>（${esc(v.zh)}）出現在課文的哪一段？`, text: `${v.word}（${v.zh}）出現在課文的哪一段？`,
@@ -80,7 +86,7 @@ export function render(root, { units, unitIds }) {
       <div class="card">
         <span class="tag">${unitIds.join(' ＋ ')} 單字</span>
         <h1>單字挑戰 ⚡</h1>
-        <p class="muted" style="margin:0 0 8px">題型混合：課文填空、看中文選英文、看英文選中文、拼字、課文位置</p>
+        <p class="muted" style="margin:0 0 8px">題型混合：句中字義、課文填空、看中文選英文、看英文選中文、拼字（少量，有第一個字母提示）</p>
         <ul class="rules">
           <li>每回 ${N} 題，範圍是所選單元的 ${all.length} 個單字</li>
           <li>答對可得 100 分，答得越快加分越多，連續答對還有連擊加分</li>
@@ -228,7 +234,7 @@ export function render(root, { units, unitIds }) {
       fb.className = 'fb bad'; fb.innerHTML = `<strong>${timeout ? '⏰ 時間到！' : '差一點！'} 正確答案：${esc(cur.ans)}</strong>`;
     }
     fb.insertAdjacentHTML('beforeend', `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:4px">
-      <div><b>${esc(v.word)}</b> <span class="muted">${esc(v.pos || '')}</span> ${esc(v.zh)}<br><span class="loc">📍 ${esc(locText(v))}</span></div>
+      <div><b>${esc(v.word)}</b> <span class="muted">${esc(v.pos || '')}</span> ${esc(v.zh)}${v.en ? `<br><span class="muted">${esc(v.en)}</span>` : ''}<br><span class="loc">📍 ${esc(locText(v))}</span></div>
       <button class="say" id="vFbSay">🔊</button></div>${v.sentence ? `<div class="bs" style="margin:8px 0 0">${hl(v.sentence)}</div>` : ''}`);
     $('vFbSay').onclick = () => speak(plain(v.sentence || v.word));
     records.push({ q: cur, given: timeout ? '' : given, ok, usedHint, timedOut: timeout, timeSec: (Date.now() - qStart) / 1000 });
