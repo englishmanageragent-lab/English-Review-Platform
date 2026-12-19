@@ -198,3 +198,7 @@ table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 4px;text-a
 .voice-row label{font-weight:700;white-space:nowrap}
 .voice-row select{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .voice-row .say{width:36px;height:36px}
+
+/* 作答按鈕固定在畫面底部：答完題不用往下滑，就能按「下一題」 */
+#qCard > .row:last-child, #quiz > .row:last-child{position:sticky;bottom:0;z-index:20;background:var(--card);margin:12px -20px -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0 0 18px 18px;display:flex;gap:10px;box-shadow:0 -6px 14px -10px rgba(0,0,0,.35)}
+#vNext, #gNext{flex:1}
