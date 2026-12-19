@@ -317,6 +317,13 @@ body.no-gram .g-g3{text-decoration:none}
     <div class="row" style="margin-top:12px"><span class="score" id="vq-score"></span><button class="btn ghost" id="vq-reset">重新作答</button></div>
   </div>
   <div class="block">
+    <h2>句中字義</h2>
+    <p class="hint">看句子中畫底線的單字，選出它在這個句子裡的中文意思。</p>
+    <div id="cm"></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="cm-score"></span><button class="btn ghost" id="cm-reset">換一組</button></div>
+  </div>
+
+  <div class="block">
     <h2>拼字挑戰</h2>
     <p class="hint">看圖片、中文和第一個字母，拼出完整單字。不會的話可以先聽例句。</p>
     <div id="sp"></div>
@@ -639,9 +646,25 @@ $$("[data-front]").forEach(b=>b.onclick=()=>{ $$("[data-front]").forEach(x=>x.se
 if($("#flash")) fcBuild();
 const vqInit=()=>mcq($("#vq"),shuffle(L.vocabQuiz||[]).map(v=>({q:v.t.replace("___",B),o:v.o,a:v.a,after:()=>`<div class="after">${pics(v.k,"sm")}<div><div class="full">${v.t.replace("___","<b>"+v.a+"</b>")}</div><button class="tbtn say-line" data-play="q:${esc(v.k)}">${SPK} 聽整句</button></div></div>`})),$("#vq-score"));
 if((L.vocabQuiz||[]).length){ vqInit(); $("#vq-reset").onclick=vqInit; } else $("#vq").closest(".block").remove();
+/* ---------- 句中字義：看例句中畫底線的字，選出中文意思 ---------- */
+const cmEsc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function ctxMatch(v){ const s=String(v.ex||""); if(!s) return null;
+  const ws=String(v.w).replace(/\(.*?\)/g," ").split(/[\s….\/]+/).map(x=>x.replace(/[^A-Za-z'-]/g,"")).filter(Boolean);
+  if(!ws.length) return null;
+  const part=x=>x.length<=4?x:x.slice(0,x.length-2);
+  const re=new RegExp("(^|[^A-Za-z])("+ws.map(x=>part(x).replace(/[-']/g,"\\$&")+"[A-Za-z'-]*").join("(?:\\s+[A-Za-z']+){0,2}?\\s+")+")","i");
+  const m=s.match(re); if(!m) return null; const st=m.index+m[1].length; return [s.slice(0,st),m[2],s.slice(st+m[2].length)]; }
+const CMK=Object.keys(V).filter(k=>V[k].set!=="rec"&&ctxMatch(V[k]));
+function cmItems(){ return shuffle(CMK).slice(0,10).map(k=>{ const v=V[k], p=ctxMatch(v), ph=v.set==="ph";
+  const others=shuffle(Object.keys(V).filter(x=>x!==k&&(V[x].set==="ph")===ph&&V[x].zh!==v.zh));
+  const same=others.filter(x=>String(V[x].pos||"")[0]===String(v.pos||"")[0]);
+  const pick=[...new Set([...same,...others].map(x=>V[x].zh))].slice(0,3);
+  return {k, q:cmEsc(p[0])+'<u style="text-decoration-thickness:2px;text-underline-offset:3px"><b>'+cmEsc(p[1])+'</b></u>'+cmEsc(p[2]), o:[v.zh,...pick], a:v.zh, fb:v.w+"（"+(v.pos||"")+"）："+v.zh}; }); }
+const cmInit=()=>mcq($("#cm"),cmItems().map(it=>({...it,after:()=>`<div class="after">${pics(it.k,"sm")}<div><button class="tbtn say-line" data-play="x:${esc(it.k)}">${SPK} 聽例句</button></div></div>`})),$("#cm-score"));
+if(CMK.length>=4){ cmInit(); $("#cm-reset").onclick=cmInit; } else $("#cm").closest(".block").remove();
 const SP=Object.keys(V).filter(k=>V[k].set==="prod"&&!/[\s.…]/.test(V[k].w));
 function spInit(){ const box=$("#sp"); box.innerHTML=""; $("#sp-score").textContent="";
-  shuffle(SP).slice(0,8).forEach((k,i)=>{ const v=V[k]; const d=el("div",{class:"qitem"});
+  shuffle(SP).slice(0,5).forEach((k,i)=>{ const v=V[k]; const d=el("div",{class:"qitem"});
     d.innerHTML=`<div class="sp-row">${pics(k,"sm")}<div class="qtext"><span class="num">${i+1}</span>${v.zh} <span class="hint">(${esc(v.pos||"")})</span>　<b>${esc(v.w[0])}</b><input class="fill" data-a="${esc(v.w)}" aria-label="${esc(v.zh)}" autocomplete="off" autocapitalize="off" spellcheck="false"> <button class="say" data-play="w:${esc(k)}" aria-label="聽發音">${SPK}</button> ${v.ex?`<button class="tbtn" data-play="x:${esc(k)}">${SPK} 聽例句</button>`:""}</div></div>`;
     d.querySelector("input").onkeydown=e=>{ if(e.key==="Enter") $("#sp-check").click(); }; box.appendChild(d); }); }
 $("#sp-check").onclick=()=>{ let r=0; const ins=$$("#sp input"); ins.forEach(i=>{ const a=norm(i.dataset.a); const ok=norm(i.dataset.a[0]+i.value)===a||norm(i.value)===a; i.classList.toggle("ok",ok); i.classList.toggle("no",!ok); if(ok) r++; }); $("#sp-score").textContent=`${r} / ${ins.length}`; };
