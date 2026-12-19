@@ -304,6 +304,10 @@
       "en": "to take air into your body",
       "form": "breathe",
       "sentence": "Hooray! I can finally [breathe]!",
+      "practice": [
+        "Take a deep breath and [breathe] slowly before your speech.",
+        "It's hard to [breathe] in a room full of smoke."
+      ],
       "location": {
         "page": 82,
         "paragraph": 1,
@@ -321,6 +325,10 @@
       "en": "to make food or drink go down your throat",
       "form": "swallowed",
       "sentence": "I [swallowed] a long and hard stick by accident.",
+      "practice": [
+        "The pill is too big. I can't [swallow] it.",
+        "Chew your food well before you [swallow] it."
+      ],
       "location": {
         "page": 82,
         "paragraph": 1,
@@ -338,6 +346,10 @@
       "en": "causing pain",
       "form": "painful",
       "sentence": "This stick went directly into my nose, and it was [painful].",
+      "practice": [
+        "My leg was very [painful] after I fell off my bike.",
+        "Saying goodbye to old friends can be [painful]."
+      ],
       "location": {
         "page": 82,
         "paragraph": 1,
@@ -355,6 +367,10 @@
       "en": "making you a little angry",
       "form": "annoying",
       "sentence": "Seven days passed, and that [annoying] thing was still there.",
+      "practice": [
+        "The noise from the construction site is really [annoying].",
+        "It's [annoying] when people talk loudly in the movie theater."
+      ],
       "location": {
         "page": 82,
         "paragraph": 2,
@@ -372,6 +388,10 @@
       "en": "something very bad that happens",
       "form": "disaster",
       "sentence": "My life was a [disaster].",
+      "practice": [
+        "The earthquake was a terrible [disaster] for the small town.",
+        "I forgot my homework and my lunch. Today is a [disaster]!"
+      ],
       "location": {
         "page": 82,
         "paragraph": 2,
@@ -389,6 +409,10 @@
       "en": "to stay alive",
       "form": "survive",
       "sentence": "...and I knew I would [survive]!",
+      "practice": [
+        "Plants cannot [survive] without water and sunlight.",
+        "Only a few people [survived] the plane crash."
+      ],
       "location": {
         "page": 82,
         "paragraph": 2,
@@ -406,6 +430,10 @@
       "en": "a living animal",
       "form": "creatures",
       "sentence": "...and harm ocean [creatures] as well as the environment.",
+      "practice": [
+        "The octopus is a smart sea [creature].",
+        "Many strange [creatures] live in the deep ocean."
+      ],
       "location": {
         "page": 83,
         "paragraph": 3,
@@ -423,6 +451,10 @@
       "en": "the natural world",
       "form": "environment",
       "sentence": "...and harm ocean creatures as well as the [environment].",
+      "practice": [
+        "We should recycle to protect the [environment].",
+        "Cars and factories are harming the [environment]."
+      ],
       "location": {
         "page": 83,
         "paragraph": 3,
@@ -440,6 +472,10 @@
       "en": "to make air, water or land dirty",
       "form": "polluted",
       "sentence": "Today, plastic trash has seriously [polluted] the environment.",
+      "practice": [
+        "The smoke from the factory [pollutes] the air.",
+        "Don't throw trash into the river, or you will [pollute] the water."
+      ],
       "location": {
         "page": 83,
         "paragraph": 4,
@@ -457,6 +493,10 @@
       "en": "to stay on the surface of water",
       "form": "floats",
       "sentence": "In the oceans, plastic waste [floats] everywhere.",
+      "practice": [
+        "Wood [floats] on water, but stones sink.",
+        "We watched the clouds [float] across the sky."
+      ],
       "location": {
         "page": 83,
         "paragraph": 4,
@@ -474,6 +514,10 @@
       "en": "an event, often a bad one",
       "form": "Incidents",
       "sentence": "[Incidents] like these are becoming more and more common.",
+      "practice": [
+        "The police are looking into the [incident] at the night market.",
+        "No one was hurt in the [incident]."
+      ],
       "location": {
         "page": 83,
         "paragraph": 4,
@@ -491,6 +535,10 @@
       "en": "needing action right away",
       "form": "urgent",
       "sentence": "Therefore, there is an [urgent] need to reduce our use of plastic products.",
+      "practice": [
+        "Please call me back. It's [urgent]!",
+        "The patient needs [urgent] help from a doctor."
+      ],
       "location": {
         "page": 83,
         "paragraph": 4,
@@ -508,6 +556,10 @@
       "en": "to make something smaller or less",
       "form": "reduce",
       "sentence": "There is an urgent need to [reduce] our use of plastic products.",
+      "practice": [
+        "Turning off the lights can [reduce] your electricity bill.",
+        "The store [reduced] the price of the shoes by 30%."
+      ],
       "location": {
         "page": 83,
         "paragraph": 4,
@@ -525,6 +577,10 @@
       "en": "hard work to do something",
       "form": "efforts",
       "sentence": "People are making [efforts] to deal with this crisis.",
+      "practice": [
+        "She made a big [effort] to finish the report on time.",
+        "Thanks to everyone's [efforts], the party was a success."
+      ],
       "location": {
         "page": 84,
         "paragraph": 5,
@@ -542,6 +598,10 @@
       "en": "a time of great danger or difficulty",
       "form": "crisis",
       "sentence": "People are making efforts to deal with this [crisis].",
+      "practice": [
+        "The country is facing a water [crisis] because it hasn't rained for months.",
+        "The company had a money [crisis] and almost closed."
+      ],
       "location": {
         "page": 84,
         "paragraph": 5,
@@ -559,6 +619,10 @@
       "en": "at the same time",
       "form": "Meanwhile",
       "sentence": "[Meanwhile] in London, plastic straws were banned at Wimbledon.",
+      "practice": [
+        "Dad cooked dinner. [Meanwhile], Mom cleaned the living room.",
+        "I'll go buy the tickets. [Meanwhile], you can find our seats."
+      ],
       "location": {
         "page": 84,
         "paragraph": 5,
@@ -576,6 +640,10 @@
       "en": "to officially stop something",
       "form": "banned",
       "sentence": "Meanwhile in London, plastic straws were [banned] at Wimbledon.",
+      "practice": [
+        "Smoking is [banned] in all restaurants in Taiwan.",
+        "Our school [bans] phones during class."
+      ],
       "location": {
         "page": 84,
         "paragraph": 5,
@@ -593,6 +661,10 @@
       "en": "now",
       "form": "currently",
       "sentence": "Many people are [currently] making changes to save the environment.",
+      "practice": [
+        "My sister is [currently] studying in Japan.",
+        "The museum is [currently] closed for repairs."
+      ],
       "location": {
         "page": 84,
         "paragraph": 6,
@@ -610,6 +682,10 @@
       "en": "to want to know",
       "form": "wondering",
       "sentence": "You may be [wondering] how to cut down on your daily plastic waste.",
+      "practice": [
+        "I [wonder] what my life will be like in ten years.",
+        "Mia was [wondering] why her friend didn't reply."
+      ],
       "location": {
         "page": 84,
         "paragraph": 6,
@@ -627,6 +703,10 @@
       "en": "not on purpose",
       "form": "by accident",
       "sentence": "I swallowed a long and hard stick [by accident].",
+      "practice": [
+        "I deleted my photos [by accident]. Can I get them back?",
+        "He met his old teacher [by accident] at the station."
+      ],
       "location": {
         "page": 82,
         "paragraph": 1,
@@ -644,6 +724,10 @@
       "en": "to bring food back up from your stomach",
       "form": "throw it up",
       "sentence": "I tried to [throw it up] but failed.",
+      "practice": [
+        "The bus ride was so bumpy that I felt like I was going to [throw up].",
+        "The baby [threw up] after drinking too much milk."
+      ],
       "location": {
         "page": 82,
         "paragraph": 1,
@@ -661,6 +745,10 @@
       "en": "to become smaller pieces naturally over time",
       "form": "broken down",
       "sentence": "Because plastic products cannot be [broken down] easily...",
+      "practice": [
+        "Bacteria help [break down] food waste into soil.",
+        "Plastic bags take hundreds of years to [break down]."
+      ],
       "location": {
         "page": 83,
         "paragraph": 3,
@@ -678,6 +766,10 @@
       "en": "to use or do less of something",
       "form": "cut down on",
       "sentence": "You may be wondering how to [cut down on] your daily plastic waste.",
+      "practice": [
+        "The doctor told my dad to [cut down on] salt.",
+        "I'm trying to [cut down on] sugary drinks."
+      ],
       "location": {
         "page": 84,
         "paragraph": 6,

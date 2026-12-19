@@ -479,6 +479,10 @@
       "en": "to include or have something inside",
       "form": "contains",
       "sentence": "It usually [contains] everything in a short page.",
+      "practice": [
+        "This bottle [contains] one liter of water.",
+        "Does this snack [contain] peanuts? I'm allergic to them."
+      ],
       "location": {
         "page": 110,
         "paragraph": 1,
@@ -496,6 +500,10 @@
       "en": "to think of something",
       "form": "cross your mind",
       "sentence": "Does the choice of a Lan Ren Bao also [cross your mind] very often?",
+      "practice": [
+        "The idea of quitting never [crossed my mind].",
+        "It never [crossed her mind] that the store might be closed."
+      ],
       "location": {
         "page": 110,
         "paragraph": 2,
@@ -513,6 +521,10 @@
       "en": "a word or phrase",
       "form": "term",
       "sentence": "Lan Ren Bao is a Chinese [term] for a large amount of information.",
+      "practice": [
+        "“AI” is a [term] that people use a lot these days.",
+        "The teacher explained the difficult [terms] in the article."
+      ],
       "location": {
         "page": 110,
         "paragraph": 2,
@@ -530,6 +542,10 @@
       "en": "a quantity of something",
       "form": "amount",
       "sentence": "Lan Ren Bao is a Chinese term for a large [amount] of information.",
+      "practice": [
+        "You only need a small [amount] of sugar for this cake.",
+        "He spends a huge [amount] of time playing games."
+      ],
       "location": {
         "page": 110,
         "paragraph": 2,
@@ -547,6 +563,10 @@
       "en": "to fully understand something",
       "form": "digest",
       "sentence": "…information that has been organized to help people [digest] it easily.",
+      "practice": [
+        "There was too much new information. I needed time to [digest] it.",
+        "Some people can't [digest] milk easily."
+      ],
       "location": {
         "page": 110,
         "paragraph": 2,
@@ -564,6 +584,10 @@
       "en": "to spend time finding out what has happened",
       "form": "catching up on",
       "sentence": "Many newcomers often had trouble [catching up on] the discussions.",
+      "practice": [
+        "After the trip, I read the news to [catch up on] what happened.",
+        "I need to [catch up on] my homework this weekend."
+      ],
       "location": {
         "page": 110,
         "paragraph": 3,
@@ -581,6 +605,10 @@
       "en": "different kinds of something",
       "form": "variety",
       "sentence": "Also, there are a [variety] of themes for Lan Ren Baos.",
+      "practice": [
+        "The night market sells a wide [variety] of snacks.",
+        "Our school offers a [variety] of clubs for students."
+      ],
       "location": {
         "page": 111,
         "paragraph": 4,
@@ -598,6 +626,10 @@
       "en": "moving pictures, shown at a theater or on television",
       "form": "film",
       "sentence": "You may want to try watching a Marvel [film] for the first time.",
+      "practice": [
+        "Let's watch a [film] at the theater this Friday.",
+        "This [film] is based on a true story."
+      ],
       "location": {
         "page": 111,
         "paragraph": 4,
@@ -615,6 +647,10 @@
       "en": "the events that form a story",
       "form": "plots",
       "sentence": "…can help you understand the [plots] of more than twenty Marvel movies.",
+      "practice": [
+        "The [plot] of the movie was so exciting that I couldn't look away.",
+        "Can you tell me the [plot] of the book without the ending?"
+      ],
       "location": {
         "page": 111,
         "paragraph": 4,
@@ -632,6 +668,10 @@
       "en": "to see the difference between two people or things",
       "form": "tell",
       "sentence": "An inexperienced janitor can use a Lan Ren Bao image to [tell] different types of light bulbs apart.",
+      "practice": [
+        "The twins look the same. I can't [tell] them [apart].",
+        "Can you [tell] real money and fake money [apart]?"
+      ],
       "location": {
         "page": 111,
         "paragraph": 4,
@@ -649,6 +689,10 @@
       "en": "definitely",
       "form": "Without a doubt",
       "sentence": "[Without a doubt], getting information from a Lan Ren Bao is a lot more convenient.",
+      "practice": [
+        "[Without a doubt], she is the best player on our team.",
+        "This is [without a doubt] the best beef noodle soup in town."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -666,6 +710,10 @@
       "en": "a feeling of not being sure",
       "form": "doubt",
       "sentence": "Without a [doubt], getting information from a Lan Ren Bao is a lot more convenient.",
+      "practice": [
+        "There is no [doubt] that exercise is good for your health.",
+        "If you have any [doubts], please ask me."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -683,6 +731,10 @@
       "en": "hard to understand or deal with",
       "form": "complicated",
       "sentence": "Organizations like the government also make Lan Ren Baos to explain [complicated] policies.",
+      "practice": [
+        "The rules of this game are too [complicated] for kids.",
+        "Fixing a car engine is [complicated] work."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -700,6 +752,10 @@
       "en": "a set of plans by an organization",
       "form": "policies",
       "sentence": "…to explain complicated [policies] or to correct misunderstandings.",
+      "practice": [
+        "Our school has a new [policy] on phone use.",
+        "The store's [policy] says you can return items within seven days."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -717,6 +773,10 @@
       "en": "a failure to understand correctly",
       "form": "misunderstandings",
       "sentence": "…to explain complicated policies or to correct [misunderstandings].",
+      "practice": [
+        "I'm sorry. It was just a [misunderstanding].",
+        "Clear words can help avoid [misunderstandings]."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -734,6 +794,10 @@
       "en": "someone who made something",
       "form": "creators'",
       "sentence": "Lan Ren Baos may be influenced by their [creators'] personal preferences.",
+      "practice": [
+        "The [creator] of this game is only twenty years old.",
+        "Walt Disney was the [creator] of Mickey Mouse."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -751,6 +815,10 @@
       "en": "a greater interest in something",
       "form": "preferences",
       "sentence": "Lan Ren Baos may be influenced by their creators' personal [preferences].",
+      "practice": [
+        "Do you have a [preference] for tea or coffee?",
+        "My [preference] is to study in the morning."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -768,6 +836,10 @@
       "en": "considering everything equally",
       "form": "balanced",
       "sentence": "Some people worry that the information they contain may not be truly [balanced].",
+      "practice": [
+        "You should eat a [balanced] diet with fruit and vegetables.",
+        "A good news report gives a [balanced] view of both sides."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -785,6 +857,10 @@
       "en": "involving danger or failure",
       "form": "risky",
       "sentence": "As a result, it can be [risky] to rely on Lan Ren Baos as the only way to learn something new.",
+      "practice": [
+        "Riding a scooter without a helmet is [risky].",
+        "Putting all your money into one thing is a [risky] decision."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -802,6 +878,10 @@
       "en": "to trust or need someone or something",
       "form": "rely on",
       "sentence": "It can be risky to [rely on] Lan Ren Baos as the only way to learn something new.",
+      "practice": [
+        "Many people [rely on] their phones to find their way.",
+        "You can always [rely on] me when you need help."
+      ],
       "location": {
         "page": 112,
         "paragraph": 5,
@@ -819,6 +899,10 @@
       "en": "doing something or happening often",
       "form": "frequent",
       "sentence": "Are you a [frequent] user of Lan Ren Baos?",
+      "practice": [
+        "He is a [frequent] customer at this coffee shop.",
+        "There are [frequent] earthquakes in Taiwan."
+      ],
       "location": {
         "page": 112,
         "paragraph": 6,
@@ -836,6 +920,10 @@
       "en": "to remember",
       "form": "keep in mind",
       "sentence": "If so, [keep in mind] that while Lan Ren Baos can be useful…, you should double-check them.",
+      "practice": [
+        "[Keep in mind] that the store closes at 9 p.m.",
+        "Please [keep in mind] that the test is next Monday."
+      ],
       "location": {
         "page": 112,
         "paragraph": 6,

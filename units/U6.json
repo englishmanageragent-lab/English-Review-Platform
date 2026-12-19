@@ -518,6 +518,10 @@
       "en": "the scientific study of living things",
       "form": "biology",
       "sentence": "He used to teach [biology] at a university, but he retired last year.",
+      "practice": [
+        "In [biology] class, we learned how plants make food.",
+        "My sister wants to study marine [biology] in college."
+      ],
       "location": {
         "page": 138,
         "paragraph": 4,
@@ -535,6 +539,10 @@
       "en": "unusual, very special; belonging to one person or place",
       "form": "unique",
       "sentence": "…people who want to have such a [unique] experience.",
+      "practice": [
+        "Each person's fingerprint is [unique].",
+        "This little café has a [unique] style."
+      ],
       "location": {
         "page": 136,
         "paragraph": 1,
@@ -552,6 +560,10 @@
       "en": "all of the workers in an organization",
       "form": "staff",
       "sentence": "…such as watching the [staff] feed animals…",
+      "practice": [
+        "The hotel [staff] were very friendly and helpful.",
+        "All [staff] must wear a name card at work."
+      ],
       "location": {
         "page": 136,
         "paragraph": 1,
@@ -569,6 +581,10 @@
       "en": "to talk or spend time with someone",
       "form": "interacting",
       "sentence": "…such as watching the staff feed animals or [interacting] with ocean creatures…",
+      "practice": [
+        "Teachers should [interact] with students in class.",
+        "At this zoo, visitors can [interact] with the animals."
+      ],
       "location": {
         "page": 136,
         "paragraph": 1,
@@ -586,6 +602,10 @@
       "en": "to ask someone to be quicker",
       "form": "hurry up",
       "sentence": "The discounted tickets are likely to be sold out quickly, so [hurry up]!",
+      "practice": [
+        "[Hurry up]! The bus is leaving!",
+        "We have to [hurry up], or we'll be late for school."
+      ],
       "location": {
         "page": 136,
         "paragraph": 1,
@@ -603,6 +623,10 @@
       "en": "ordinary or usual",
       "form": "Regular",
       "sentence": "[Regular] fee: NT$2,480 / adult; NT$1,190 / child",
+      "practice": [
+        "The [regular] price is NT$500, but today it's on sale.",
+        "I'll have a [regular] coffee, please."
+      ],
       "location": {
         "page": 137,
         "paragraph": 2,
@@ -620,6 +644,10 @@
       "en": "money paid for something",
       "form": "fee",
       "sentence": "Regular [fee]: NT$2,480 / adult; NT$1,190 / child",
+      "practice": [
+        "There is a small [fee] for using the parking lot.",
+        "The school club [fee] is NT$300 a year."
+      ],
       "location": {
         "page": 137,
         "paragraph": 2,
@@ -637,6 +665,10 @@
       "en": "a reduction in the price of something",
       "form": "discount",
       "sentence": "Early-bird [discount]: NT$2,080 / adult; NT$790 / child",
+      "practice": [
+        "Students can get a 20% [discount] with a student card.",
+        "The store is giving a big [discount] on winter clothes."
+      ],
       "location": {
         "page": 137,
         "paragraph": 2,
@@ -654,6 +686,10 @@
       "en": "a list of planned activities or times",
       "form": "Schedule",
       "sentence": "[Schedule]: 16:20 Arrival at the museum…",
+      "practice": [
+        "Let me check my [schedule] before I say yes.",
+        "The train [schedule] has changed this month."
+      ],
       "location": {
         "page": 137,
         "paragraph": 2,
@@ -671,6 +707,10 @@
       "en": "the moment when people get to a place",
       "form": "Arrival",
       "sentence": "16:20 [Arrival] at the museum",
+      "practice": [
+        "We waited for the [arrival] of our guests.",
+        "Please check the [arrival] time of your flight."
+      ],
       "location": {
         "page": 137,
         "paragraph": 2,
@@ -688,6 +728,10 @@
       "en": "an underground passage",
       "form": "Tunnel",
       "sentence": "16:30 Guided tour begins: Underwater [Tunnel], Whale Pool",
+      "practice": [
+        "The train went through a long [tunnel] under the mountain.",
+        "It was dark inside the [tunnel], so we turned on the lights."
+      ],
       "location": {
         "page": 137,
         "paragraph": 2,
@@ -705,6 +749,10 @@
       "en": "showing what was true in the past but is not true now",
       "form": "used to",
       "sentence": "He [used to] teach biology at a university, but he retired last year.",
+      "practice": [
+        "I [used to] be afraid of dogs, but now I love them.",
+        "My dad [used to] play basketball every day when he was young."
+      ],
       "location": {
         "page": 138,
         "paragraph": 4,
@@ -722,6 +770,10 @@
       "en": "a place where people study for a degree or do academic research",
       "form": "university",
       "sentence": "He used to teach biology at a [university], but he retired last year.",
+      "practice": [
+        "My cousin goes to a [university] in Taipei.",
+        "She wants to study art at [university]."
+      ],
       "location": {
         "page": 138,
         "paragraph": 4,
@@ -739,6 +791,10 @@
       "en": "to stop working, usually because you are older",
       "form": "retired",
       "sentence": "He used to teach biology at a university, but he [retired] last year.",
+      "practice": [
+        "My grandma [retired] after working as a teacher for 30 years.",
+        "Most people in Taiwan [retire] at around 65."
+      ],
       "location": {
         "page": 138,
         "paragraph": 4,
@@ -756,6 +812,10 @@
       "en": "to continue happening",
       "form": "lasted",
       "sentence": "The guided tour [lasted] one and a half hours.",
+      "practice": [
+        "The movie [lasted] three hours.",
+        "These batteries can [last] for a long time."
+      ],
       "location": {
         "page": 138,
         "paragraph": 4,
@@ -773,6 +833,10 @@
       "en": "something someone remembers from the past; the ability to remember things",
       "form": "memory",
       "sentence": "My favorite [memory] of the tour was our visit to the Penguin Island.",
+      "practice": [
+        "I have many happy [memories] of my school trip.",
+        "My grandpa has a very good [memory]."
+      ],
       "location": {
         "page": 138,
         "paragraph": 4,
@@ -790,6 +854,10 @@
       "en": "something that can remind someone of a place or an event",
       "form": "souvenir",
       "sentence": "It was a [souvenir] of this unforgettable experience.",
+      "practice": [
+        "I bought a key chain as a [souvenir] from Japan.",
+        "Don't forget to buy some [souvenirs] for your family."
+      ],
       "location": {
         "page": 138,
         "paragraph": 4,
@@ -807,6 +875,10 @@
       "en": "hard to forget",
       "form": "unforgettable",
       "sentence": "It was a souvenir of this [unforgettable] experience.",
+      "practice": [
+        "Seeing the sunrise on the mountain was an [unforgettable] experience.",
+        "Our graduation trip was [unforgettable]."
+      ],
       "location": {
         "page": 138,
         "paragraph": 4,
@@ -824,6 +896,10 @@
       "en": "to start sleeping",
       "form": "fell asleep",
       "sentence": "I watched the whale dance in the water for a few minutes before I [fell asleep].",
+      "practice": [
+        "I [fell asleep] in front of the TV last night.",
+        "The baby finally [fell asleep] at midnight."
+      ],
       "location": {
         "page": 138,
         "paragraph": 5,
@@ -841,6 +917,10 @@
       "en": "exciting and sometimes dangerous activities",
       "form": "adventure",
       "sentence": "This [adventure] made me realize the beauty of marine life…",
+      "practice": [
+        "Camping in the mountains was a big [adventure] for us.",
+        "The boy loves reading [adventure] stories."
+      ],
       "location": {
         "page": 138,
         "paragraph": 5,
@@ -858,6 +938,10 @@
       "en": "to protect or to care for",
       "form": "watching over",
       "sentence": "…the importance of [watching over] our oceans for future generations.",
+      "practice": [
+        "Lifeguards [watch over] the swimmers at the beach.",
+        "Can you [watch over] my bag while I buy a drink?"
+      ],
       "location": {
         "page": 138,
         "paragraph": 5,
@@ -875,6 +959,10 @@
       "en": "all the people of a similar age",
       "form": "generations",
       "sentence": "…the importance of watching over our oceans for future [generations].",
+      "practice": [
+        "Young [generations] use social media more than their parents.",
+        "This recipe has been passed down for three [generations]."
+      ],
       "location": {
         "page": 138,
         "paragraph": 5,

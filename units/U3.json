@@ -543,6 +543,10 @@
       "en": "a lack of success",
       "form": "failures",
       "sentence": "These products are actually very cool, but they ended up as [failures]...",
+      "practice": [
+        "Don't be afraid of [failure]. Everyone makes mistakes when they learn something new.",
+        "The school concert was a total [failure] because the speakers stopped working."
+      ],
       "location": {
         "page": 57,
         "paragraph": 3,
@@ -560,6 +564,10 @@
       "en": "funny and enjoyable",
       "form": "amusing",
       "sentence": "The other reason is that it is [amusing].",
+      "practice": [
+        "My little brother told an [amusing] story, and the whole family laughed.",
+        "The cat videos are so [amusing] that I can't stop watching them."
+      ],
       "location": {
         "page": 56,
         "paragraph": 1,
@@ -577,6 +585,10 @@
       "en": "to collect things together",
       "form": "gathering",
       "sentence": "Dr. Samuel West was interested in [gathering] some of these failed products in one place.",
+      "practice": [
+        "The students [gathered] in the gym for the morning meeting.",
+        "Before the trip, we need to [gather] all the information about the hotel."
+      ],
       "location": {
         "page": 56,
         "paragraph": 1,
@@ -594,6 +606,10 @@
       "en": "a group such as a company or club",
       "form": "organizations",
       "sentence": "Dr. West wanted to know how [organizations] come up with ideas for new products.",
+      "practice": [
+        "The Red Cross is an [organization] that helps people in need.",
+        "Our school works with a local [organization] to clean the beach every month."
+      ],
       "location": {
         "page": 56,
         "paragraph": 2,
@@ -611,6 +627,10 @@
       "en": "careful study to find new facts",
       "form": "research",
       "sentence": "So he started to do some [research] on this topic.",
+      "practice": [
+        "Before buying a new phone, I did some [research] online.",
+        "Scientists are doing [research] on how to make plastic break down faster."
+      ],
       "location": {
         "page": 56,
         "paragraph": 2,
@@ -628,6 +648,10 @@
       "en": "to put something where people can see it",
       "form": "displays",
       "sentence": "...a museum that [displays] objects from failed relationships...",
+      "practice": [
+        "The bakery [displays] its fresh cakes in the front window.",
+        "Our class projects will be [displayed] in the library next week."
+      ],
       "location": {
         "page": 57,
         "paragraph": 2,
@@ -645,6 +669,10 @@
       "en": "to say firmly that something must happen",
       "form": "insisted",
       "sentence": "Dr. West [insisted] on putting them on display.",
+      "practice": [
+        "My mom always [insists] on eating breakfast before school.",
+        "Tom [insisted] on paying for dinner, so I let him."
+      ],
       "location": {
         "page": 57,
         "paragraph": 2,
@@ -662,6 +690,10 @@
       "en": "something you want to achieve",
       "form": "goal",
       "sentence": "For him, the [goal] of the museum was not to laugh at failed products.",
+      "practice": [
+        "My [goal] this year is to pass the English test.",
+        "Our team's [goal] is to win the basketball game next week."
+      ],
       "location": {
         "page": 57,
         "paragraph": 2,
@@ -679,6 +711,10 @@
       "en": "especially",
       "form": "particularly",
       "sentence": "Among them, three products [particularly] attract a lot of attention.",
+      "practice": [
+        "I like all kinds of fruit, but I [particularly] love mangoes.",
+        "It was [particularly] cold this morning, so I wore two jackets."
+      ],
       "location": {
         "page": 57,
         "paragraph": 3,
@@ -696,6 +732,10 @@
       "en": "made very cold so it becomes hard",
       "form": "frozen",
       "sentence": "The other is a [frozen] dinner which was made by Colgate.",
+      "practice": [
+        "We bought some [frozen] dumplings at the supermarket.",
+        "The lake was [frozen], so people could walk on the ice."
+      ],
       "location": {
         "page": 57,
         "paragraph": 3,
@@ -713,6 +753,10 @@
       "en": "a combination of different things",
       "form": "mix",
       "sentence": "Coca-Cola BlāK was a [mix] of Coke and coffee.",
+      "practice": [
+        "This drink is a [mix] of orange juice and soda.",
+        "The class is a [mix] of students from different schools."
+      ],
       "location": {
         "page": 58,
         "paragraph": 4,
@@ -730,6 +774,10 @@
       "en": "the taste of food or drink",
       "form": "flavor",
       "sentence": "...but few people liked its [flavor].",
+      "practice": [
+        "Which ice cream [flavor] do you like best, chocolate or strawberry?",
+        "This soup has a strong [flavor] of garlic."
+      ],
       "location": {
         "page": 58,
         "paragraph": 4,
@@ -747,6 +795,10 @@
       "en": "a length of time",
       "form": "period",
       "sentence": "Some other items at the Museum of Failure mark the end of a [period] of history.",
+      "practice": [
+        "I lived in Tainan for a short [period] when I was a child.",
+        "The store will be closed for a [period] of two weeks."
+      ],
       "location": {
         "page": 58,
         "paragraph": 4,
@@ -764,6 +816,10 @@
       "en": "to be a sign of something",
       "form": "represents",
       "sentence": "It [represents] a once-successful company that fell behind the times.",
+      "practice": [
+        "The red color on the map [represents] hot weather.",
+        "Ken will [represent] our class in the speech contest."
+      ],
       "location": {
         "page": 58,
         "paragraph": 4,
@@ -781,6 +837,10 @@
       "en": "giving pleasure",
       "form": "enjoyable",
       "sentence": "A visit to the Museum of Failure is certainly an [enjoyable] and educational experience.",
+      "practice": [
+        "We had an [enjoyable] day at the beach with our friends.",
+        "Learning English can be [enjoyable] if you watch movies you like."
+      ],
       "location": {
         "page": 58,
         "paragraph": 5,
@@ -798,6 +858,10 @@
       "en": "happy to do something",
       "form": "willing",
       "sentence": "People may be more [willing] to embrace their failures.",
+      "practice": [
+        "Are you [willing] to help me move these boxes?",
+        "He is [willing] to work on weekends to save money."
+      ],
       "location": {
         "page": 58,
         "paragraph": 5,
@@ -815,6 +879,10 @@
       "en": "to accept something gladly",
       "form": "embrace",
       "sentence": "People may be more willing to [embrace] their failures.",
+      "practice": [
+        "Our school [embraces] new ideas from students.",
+        "Try to [embrace] the changes in your life instead of being afraid of them."
+      ],
       "location": {
         "page": 58,
         "paragraph": 5,
@@ -832,6 +900,10 @@
       "en": "a way that leads somewhere",
       "form": "path",
       "sentence": "...and become braver on their [path] to success!",
+      "practice": [
+        "We walked along a narrow [path] through the forest.",
+        "Hard work is the [path] to a good future."
+      ],
       "location": {
         "page": 58,
         "paragraph": 5,
@@ -849,6 +921,10 @@
       "en": "to share the same features or interests",
       "form": "have in common",
       "sentence": "What do an iPhone, an LED light bulb, and a Rubik's Cube [have in common]?",
+      "practice": [
+        "My best friend and I [have] a lot [in common]; we both love music and games.",
+        "Cats and tigers [have] some things [in common]."
+      ],
       "location": {
         "page": 56,
         "paragraph": 1,
@@ -866,6 +942,10 @@
       "en": "to think of an idea or a plan",
       "form": "come up with",
       "sentence": "...how organizations [come up with] ideas for new products.",
+      "practice": [
+        "Can you [come up with] a good name for our team?",
+        "She [came up with] a great idea for the school fair."
+      ],
       "location": {
         "page": 56,
         "paragraph": 2,
@@ -883,6 +963,10 @@
       "en": "to become bored with something",
       "form": "got tired of",
       "sentence": "However, he soon [got tired of] boring success stories.",
+      "practice": [
+        "I [got tired of] eating instant noodles every day.",
+        "Kids easily [get tired of] the same toys."
+      ],
       "location": {
         "page": 56,
         "paragraph": 2,
@@ -900,6 +984,10 @@
       "en": "because of",
       "form": "due to",
       "sentence": "They ended up as failures [due to] the wrong business strategies.",
+      "practice": [
+        "The baseball game was canceled [due to] the heavy rain.",
+        "Many shops closed early [due to] the typhoon."
+      ],
       "location": {
         "page": 57,
         "paragraph": 3,
@@ -917,6 +1005,10 @@
       "en": "old-fashioned; not modern",
       "form": "behind the times",
       "sentence": "...a once-successful company that fell [behind the times]...",
+      "practice": [
+        "My grandpa's phone is so old. It's really [behind the times].",
+        "Some people think paper maps are [behind the times]."
+      ],
       "location": {
         "page": 58,
         "paragraph": 4,
@@ -934,6 +1026,10 @@
       "en": "to close because a company has failed",
       "form": "went out of business",
       "sentence": "...and [went out of business] in the end.",
+      "practice": [
+        "The bookstore near my house [went out of business] last year.",
+        "If a restaurant has no customers, it may [go out of business]."
+      ],
       "location": {
         "page": 58,
         "paragraph": 4,
