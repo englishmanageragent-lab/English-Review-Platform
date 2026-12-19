@@ -123,7 +123,7 @@ export function save(key, val) {
 /** 單字在課文的位置文字，例如「U3 第 2 段・第 11 行（p.56）」 */
 export function locText(v) {
   const l = v.location || {};
-  return `${v.unit} 第 ${l.paragraph ?? '?'} 段・第 ${l.line ?? '?'} 行（p.${l.page ?? '?'}）`;
+  return `${v.unit} 第 ${l.paragraph ?? '?'} 段${l.line ? `・第 ${l.line} 行` : ''}（p.${l.page ?? '?'}）`;
 }
 
 /** 完成時間文字 */
