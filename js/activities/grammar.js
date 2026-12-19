@@ -123,8 +123,20 @@ export function render(root, { data, units, unitIds }) {
     clearInterval(totalTimer);
     totalTimer = setInterval(() => { const el = $('gTotal'); if (el) el.textContent = fmt((Date.now() - tStart) / 1000); }, 500);
     $('gHintBtn').onclick = () => { if (answered) return; usedHint = true; sfx.click(); $('gHint').classList.remove('hidden'); $('gHintBtn').disabled = true; };
-    $('gNext').onclick = () => { if (!answered) return; sfx.click(); i++; if (i < set.length) { show(); scrollTo(0, 0); } else finish(); };
-    show(); scrollTo(0, 0);
+    $('gNext').onclick = () => { if (!answered) return; sfx.click(); i++; if (i < set.length) { show(); fitQ(); } else finish(); };
+    show(); fitQ();
+  }
+
+  /** 新題目出現時，讓 A–D 選項整組都在畫面內（不用自己往下滑） */
+  function fitQ() {
+    scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      const last = document.querySelector('#gOpts .opt:last-child');
+      const bar = document.querySelector('#quiz > .row:last-child');
+      if (!last) return;
+      const over = last.getBoundingClientRect().bottom - (innerHeight - (bar ? bar.offsetHeight : 0) - 8);
+      if (over > 0) scrollTo(0, Math.min(over, document.querySelector('#quiz').getBoundingClientRect().top + scrollY - 4));
+    });
   }
 
   function show() {

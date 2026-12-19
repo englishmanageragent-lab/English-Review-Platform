@@ -37,7 +37,7 @@ export function render(root, { units, unitIds }) {
 
   /** 為一個單字出一題（題型隨機，比例與舊版相同） */
   function makeQ(v) {
-    const types = ['ctx', 'ctx', 'ctx', 'ctx', 'cloze', 'cloze', 'zh2en', 'en2zh', 'en2zh', 'spell'];
+    const types = ['ctx', 'ctx', 'ctx', 'cloze', 'cloze', 'cloze', 'cloze', 'zh2en', 'en2zh', 'spell'];
     let t = pick(types);
     if (t === 'spell' && /…|\.\.\./.test(v.word)) t = 'cloze';
     if ((t === 'cloze' || t === 'ctx') && !v.sentence) t = 'en2zh';
@@ -45,17 +45,36 @@ export function render(root, { units, unitIds }) {
     if (t === 'loc' && (locKeys.length < 4 || !v.location)) t = 'en2zh';
     const sameKind = x => isPhrase(x) === isPhrase(v);
 
+    // 例句：課本原句＋活用例句（practice）。活用例句出現機率較高，讓學生練習在新句子裡用字
+    const textSent = { s: v.sentence, book: true };
+    const prac = (v.practice || []).map(x => ({ s: x, book: false }));
+    const pickSent = one => { const pool = [textSent, ...prac, ...prac].filter(x => x.s && (!one || (x.s.match(/\[/g) || []).length === 1)); return pool.length ? pick(pool) : textSent; };
+
     if (t === 'ctx') {
-      const d = distractors(v, 3, x => sameKind(x) && (isPhrase(v) || (x.pos || '')[0] === (v.pos || '')[0]), x => x.zh);
-      return { t, v, prompt: `What does the underlined word mean here?<div class="bs">${hl(v.sentence)}</div><span class="loc">📍 ${esc(locText(v))}</span>`,
-        text: `句中字義：${plain(v.sentence)}（${inS(v)}）`,
-        opts: shuffle([v.zh, ...d.map(x => x.zh)]), ans: v.zh, hint: v.en ? `Meaning: ${v.en}` : `Base form: ${v.word}`, say: plain(v.sentence) };
+      // 句中字義：選項一半是中文、一半是英英解釋
+      const x = pickSent(false);
+      const sameType = y => sameKind(y) && (isPhrase(v) || (y.pos || '')[0] === (v.pos || '')[0]);
+      let key = y => y.zh;
+      let opts = [v.zh, ...distractors(v, 3, sameType, key).map(key)];
+      if (v.en && Math.random() < 0.5) {
+        const keyEn = y => y.en || '';
+        const optsEn = [...new Set([v.en, ...distractors(v, 3, y => y.en && sameType(y), keyEn).map(keyEn)])].filter(Boolean);
+        if (optsEn.length === 4) { key = keyEn; opts = optsEn; }
+      }
+      const other = [textSent, ...prac].find(y => y.s && y.s !== x.s);
+      const isEn = key(v) === v.en && key(v) !== v.zh;
+      return { t, v, sent: x, prompt: `${isEn ? 'Which meaning fits the underlined word?' : 'What does the underlined word mean here?'}<div class="bs">${hl(x.s)}</div>`,
+        text: `句中字義：${plain(x.s)}（${(x.s.match(/\[(.+?)\]/) || [])[1] || v.word}）`,
+        opts: shuffle(opts), ans: key(v),
+        hint: isEn ? (other ? `Another example: ${plain(other.s)}` : `Base form: ${v.word}`) : `Meaning: ${v.en || v.word}`, say: plain(x.s) };
     }
     if (t === 'cloze') {
-      const d = distractors(v, 3, x => sameKind(x) && (isPhrase(v) || (x.pos || '')[0] === (v.pos || '')[0]), x => lower(inS(x)));
-      return { t, v, prompt: `Choose the best word for the blank:<div class="bs">${blankHtml(v.sentence)}</div><span class="loc">📍 ${esc(locText(v))}</span>`,
-        text: `選出適合填入空格的字：${blankText(v.sentence)}`,
-        opts: shuffle([inS(v), ...d.map(inS)].map(lower)), ans: lower(inS(v)), hint: v.en ? `Meaning: ${v.en}` : `It starts with “${lower(inS(v))[0]}”.` };
+      const x = pickSent(true);
+      const a = (x.s.match(/\[(.+?)\]/) || [])[1] || inS(v);
+      const d = distractors(v, 3, y => sameKind(y) && (isPhrase(v) || (y.pos || '')[0] === (v.pos || '')[0]) && lower(inS(y)) !== lower(a), y => lower(inS(y)));
+      return { t, v, sent: x, prompt: `Choose the best word for the blank:<div class="bs">${blankHtml(x.s)}</div>`,
+        text: `選出適合填入空格的字：${blankText(x.s)}`,
+        opts: shuffle([...new Set([a, ...d.map(inS)].map(lower))]), ans: lower(a), hint: v.en ? `Meaning: ${v.en}` : `It starts with “${lower(a)[0]}”.` };
     }
     if (t === 'zh2en') {
       const d = distractors(v, 3, sameKind, x => lower(x.word));
@@ -146,8 +165,20 @@ export function render(root, { units, unitIds }) {
     clearInterval(totalT);
     totalT = setInterval(() => { const el = $('vTotal'); if (el) el.textContent = fmt((Date.now() - tStart) / 1000); }, 500);
     $('vHintBtn').onclick = () => { if (answered) return; usedHint = true; sfx.click(); $('vHint').classList.remove('hidden'); $('vHintBtn').disabled = true; };
-    $('vNext').onclick = () => { if (!answered) return; sfx.click(); qi++; if (qi < qs.length) { show(); scrollTo(0, 0); } else finish(); };
-    show(); scrollTo(0, 0);
+    $('vNext').onclick = () => { if (!answered) return; sfx.click(); qi++; if (qi < qs.length) { show(); fitQ(); } else finish(); };
+    show(); fitQ();
+  }
+
+  /** 新題目出現時，讓 A–D 選項整組都在畫面內（不用自己往下滑） */
+  function fitQ() {
+    scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      const last = document.querySelector('#vBody .opt:last-child, #vBody .spell');
+      const bar = document.querySelector('#qCard > .row:last-child');
+      if (!last) return;
+      const over = last.getBoundingClientRect().bottom - (innerHeight - (bar ? bar.offsetHeight : 0) - 8);
+      if (over > 0) scrollTo(0, Math.min(over, document.querySelector('#qCard').getBoundingClientRect().top + scrollY - 4));
+    });
   }
 
   function show() {
@@ -160,8 +191,10 @@ export function render(root, { units, unitIds }) {
     const body = $('vBody'); body.innerHTML = '';
     if (cur.say) {
       const s = document.createElement('button');
-      s.className = 'say'; s.textContent = '🔊'; s.style.marginBottom = '10px'; s.onclick = () => speak(cur.say);
-      body.appendChild(s);
+      s.className = 'say'; s.textContent = '🔊'; s.onclick = () => speak(cur.say);
+      const host = $('vPrompt').querySelector('.bs');
+      if (host) { s.style.cssText = 'float:right;margin:-2px 0 0 8px;width:32px;height:32px'; host.prepend(s); }
+      else { s.style.marginLeft = '8px'; s.style.verticalAlign = 'middle'; $('vPrompt').appendChild(s); }
     }
     if (cur.t === 'spell') {
       body.insertAdjacentHTML('beforeend', `<div class="spell"><input id="vSp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="輸入英文…"><button class="btn" id="vSpGo">送出</button></div>`);
@@ -234,9 +267,9 @@ export function render(root, { units, unitIds }) {
       fb.className = 'fb bad'; fb.innerHTML = `<strong>${timeout ? '⏰ 時間到！' : '差一點！'} 正確答案：${esc(cur.ans)}</strong>`;
     }
     fb.insertAdjacentHTML('beforeend', `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:4px">
-      <div><b>${esc(v.word)}</b> <span class="muted">${esc(v.pos || '')}</span> ${esc(v.zh)}${v.en ? `<br><span class="muted">${esc(v.en)}</span>` : ''}<br><span class="loc">📍 ${esc(locText(v))}</span></div>
-      <button class="say" id="vFbSay">🔊</button></div>${v.sentence ? `<div class="bs" style="margin:8px 0 0">${hl(v.sentence)}</div>` : ''}`);
-    $('vFbSay').onclick = () => speak(plain(v.sentence || v.word));
+      <div><b>${esc(v.word)}</b> <span class="muted">${esc(v.pos || '')}</span> ${esc(v.zh)}${v.en ? `<br><span class="muted">${esc(v.en)}</span>` : ''}<br><span class="loc">${cur.sent && !cur.sent.book ? '📝 活用例句' : '📍 ' + esc(locText(v))}</span></div>
+      <button class="say" id="vFbSay">🔊</button></div>${(cur.sent?.s || v.sentence) ? `<div class="bs" style="margin:8px 0 0">${hl(cur.sent?.s || v.sentence)}</div>` : ''}`);
+    $('vFbSay').onclick = () => speak(plain(cur.sent?.s || v.sentence || v.word));
     records.push({ q: cur, given: timeout ? '' : given, ok, usedHint, timedOut: timeout, timeSec: (Date.now() - qStart) / 1000 });
     $('vPts').textContent = pts; $('vCombo').textContent = combo;
     $('vNext').disabled = false; $('vHintBtn').disabled = true;
