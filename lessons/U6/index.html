@@ -364,6 +364,13 @@ sup{color:var(--accent);font-weight:700;margin-right:2px}
   </div>
 
   <div class="block">
+    <h2>句中字義</h2>
+    <p class="hint">看句子中畫底線的單字，選出它在這個句子裡的中文意思。</p>
+    <div id="cm"></div>
+    <div class="row" style="margin-top:12px"><span class="score" id="cm-score"></span><button class="btn ghost" id="cm-reset">換一組</button></div>
+  </div>
+
+  <div class="block">
     <h2>拼字挑戰</h2>
     <p class="hint">看中文和第一個字母，拼出完整單字，按 Enter 或「檢查」。</p>
     <div id="sp"></div>
@@ -722,10 +729,26 @@ const VQ=[
 const vqInit=()=>mcq("#vq",shuffle(VQ),"#vq-score",{fill:true}); vqInit(); $("#vq-reset").onclick=vqInit;
 
 /* ---------- spelling ---------- */
+/* ---------- 句中字義：看例句中畫底線的字，選出中文意思 ---------- */
+const cmEsc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function ctxMatch(v){ const s=String(v.ex||""); if(!s) return null;
+  const ws=String(v.w).replace(/\(.*?\)/g," ").split(/[\s….\/]+/).map(x=>x.replace(/[^A-Za-z'-]/g,"")).filter(Boolean);
+  if(!ws.length) return null;
+  const part=x=>x.length<=4?x:x.slice(0,x.length-2);
+  const re=new RegExp("(^|[^A-Za-z])("+ws.map(x=>part(x).replace(/[-']/g,"\\$&")+"[A-Za-z'-]*").join("(?:\\s+[A-Za-z']+){0,2}?\\s+")+")","i");
+  const m=s.match(re); if(!m) return null; const st=m.index+m[1].length; return [s.slice(0,st),m[2],s.slice(st+m[2].length)]; }
+const CMK=Object.keys(V).filter(k=>V[k].set!=="rec"&&ctxMatch(V[k]));
+function cmItems(){ return shuffle(CMK).slice(0,10).map(k=>{ const v=V[k], p=ctxMatch(v), ph=v.set==="ph";
+  const others=shuffle(Object.keys(V).filter(x=>x!==k&&(V[x].set==="ph")===ph&&V[x].zh!==v.zh));
+  const same=others.filter(x=>String(V[x].pos||"")[0]===String(v.pos||"")[0]);
+  const pick=[...new Set([...same,...others].map(x=>V[x].zh))].slice(0,3);
+  return {k, q:cmEsc(p[0])+'<u style="text-decoration-thickness:2px;text-underline-offset:3px"><b>'+cmEsc(p[1])+'</b></u>'+cmEsc(p[2]), o:[v.zh,...pick], a:v.zh, fb:v.w+"（"+(v.pos||"")+"）："+v.zh}; }); }
+const cmInit=()=>mcq("#cm",cmItems(),"#cm-score");
+if(CMK.length>=4){ cmInit(); $("#cm-reset").onclick=cmInit; } else $("#cm").closest(".block").remove();
 const SP=Object.keys(V).filter(k=>V[k].set==="prod"||["unforgettable","adventure","generation"].includes(k));
 function spInit(){
   const box=$("#sp"); box.innerHTML=""; $("#sp-score").textContent="";
-  shuffle(SP).slice(0,8).forEach((k,i)=>{
+  shuffle(SP).slice(0,5).forEach((k,i)=>{
     const v=V[k]; const d=el("div",{class:"qitem"});
     d.innerHTML=`<div class="qtext"><span class="num">${i+1}</span>${v.zh} <span class="hint">(${v.pos})</span>　<b>${v.w[0]}</b><input class="fill" data-a="${v.w}" aria-label="${v.zh}" autocomplete="off" autocapitalize="off" spellcheck="false"> <button class="say" aria-label="聽發音">${SPK}</button></div>`;
     d.querySelector(".say").onclick=()=>play("w:"+k);
